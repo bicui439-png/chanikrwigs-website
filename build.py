@@ -26,7 +26,7 @@ def head(title, desc):
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261130c">
+<link rel="stylesheet" href="css/site.css?v=20261130d">
 </head>
 <body>
 """
@@ -146,8 +146,8 @@ def footer():
   <form class="chat-who" data-chat-who><p>So we can answer you by text too, please tell us:</p><input name="first" placeholder="First name" autocomplete="given-name" required maxlength="40"><input name="phone" type="tel" placeholder="Mobile phone" autocomplete="tel" required maxlength="20"><input name="email" type="email" placeholder="Email (optional)" autocomplete="email" maxlength="120"><button>Start chat</button><p class="fine">We'll also text our answers to your phone (and email them if you add your email). Msg &amp; data rates may apply. <a href="terms-conditions/">Terms</a> &middot; <a href="privacy-policy-2/">Privacy</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261130c"></script>
-<script src="js/live.js?v=20261130c"></script>
+<script src="js/site.js?v=20261130d"></script>
+<script src="js/live.js?v=20261130d"></script>
 """
 
 
@@ -371,7 +371,7 @@ def book():
 </div>
 </main>
 """
-        + footer() + '<script src="js/book.js?v=20261130c"></script>\n</body>\n</html>\n')
+        + footer() + '<script src="js/book.js?v=20261130d"></script>\n</body>\n</html>\n')
 
 
 

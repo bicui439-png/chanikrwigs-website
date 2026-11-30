@@ -125,7 +125,7 @@ window.SITE = window.SITE || {
   if (!document.querySelector(".sale-topbar")) {
     const bar = document.createElement("div");
     bar.className = "sale-topbar";
-    bar.innerHTML = '<b>Chanukah Sale &middot; Wed Dec 2 only</b><span class="sep">|</span>$400 off Rina wigs in stock + free cut &amp; lace fill' +
+    bar.innerHTML = '<b>Chanukah Sale &middot; Wed Dec 2 only</b><span class="sep">|</span>$400 off Rina wigs in stock &middot; cut &amp; lace fill included' +
       '<span class="sep">|</span><span class="hours">10am&ndash;2pm &amp; 8&ndash;10:30pm &middot; walk-ins welcome</span>' +
       '<a href="book.html#consultation">Book your spot</a>';
     document.body.insertBefore(bar, document.body.firstChild);
@@ -150,7 +150,7 @@ window.SITE = window.SITE || {
           '<div class="sale-pop-kicker">Wednesday, December 2 only</div>' +
           '<div class="sale-pop-title">Chanukah Sale</div>' +
           '<div class="sale-pop-offer">$400 off Rina wigs in stock</div>' +
-          '<div class="sale-pop-extra">Free cut &amp; lace fill included</div>' +
+          '<div class="sale-pop-extra">Cut &amp; lace fill included</div>' +
           '<div class="sale-pop-hours">10am&ndash;2pm &amp; 8&ndash;10:30pm<br>Walk-ins welcome &middot; book to save your spot</div>' +
           '<a class="btn sale-pop-btn" href="book.html#consultation">Book your spot</a>' +
         '</div>' +
