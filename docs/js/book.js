@@ -190,6 +190,8 @@
     const digits = (data.phone || "").replace(/\D/g, "");
     if (!data.first || !data.last) { err.textContent = "Please enter your first and last name."; return; }
     if (digits.length < 10) { err.textContent = "Please enter a valid mobile number."; return; }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test((data.email || "").trim())) { err.textContent = "Please enter your email address."; return; }
+    data.email = data.email.trim();
     if (!data.heard_from) { err.textContent = "Please tell us how you heard about us."; return; }
     err.textContent = "";
     const svc = SERVICES[state.service];
