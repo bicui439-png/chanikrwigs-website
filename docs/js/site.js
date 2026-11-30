@@ -115,3 +115,15 @@ window.SITE = window.SITE || {
     }
   }));
 })();
+
+// Rina Wednesday Sale top bar on every page. Removes itself Wed Dec 2, 2026 at 10:30 PM New York.
+(function () {
+  const END = Date.parse("2026-12-03T03:30:00Z");
+  if (Date.now() > END || document.querySelector(".sale-topbar")) return;
+  const bar = document.createElement("div");
+  bar.className = "sale-topbar";
+  bar.innerHTML = '<b>Wednesday Dec 2 only</b><span class="sep">|</span>$400 off Rina wigs in stock' +
+    '<span class="sep">|</span><span class="hours">10am&ndash;2pm &amp; 8&ndash;10:30pm &middot; walk-ins welcome</span>' +
+    '<a href="book.html#consultation">Book your spot</a>';
+  document.body.insertBefore(bar, document.body.firstChild);
+})();
