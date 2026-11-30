@@ -38,7 +38,7 @@ window.salonApi = async function (path, opts = {}) {
     const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
     // "skip": dates a sale is not shown (Dec 2 is the Chanukah Sale only - no Kallah Sale that day).
     const LOCAL_SALES = [
-      { text: "Chanukah Sale: $400 off Rina wigs in stock, cut & lace fill included, Wednesday Dec 2 only. 10am-2pm & 8-10:30pm, walk-ins welcome.", ends: "2026-12-02", starts: "2026-11-30" },
+      { text: "Chanukah Sale: $400 off Rina wigs in stock, cut & fill lace included, Wednesday Dec 2 only. 10am-2pm & 8-10:30pm, walk-ins welcome.", ends: "2026-12-02", starts: "2026-11-30" },
       { text: "Kallah Sale: buy 2 Rina wigs at full price, get a fall wig for $500 ($1,825 value).", ends: "2026-12-31", skip: ["2026-12-02"] }
     ].filter(s => (!s.ends || s.ends >= today) && (!s.starts || s.starts <= today) && !(s.skip || []).includes(today));
     salonApi("/sales").catch(() => []).then(sales => {
