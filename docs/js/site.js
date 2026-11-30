@@ -116,14 +116,48 @@ window.SITE = window.SITE || {
   }));
 })();
 
-// Rina Wednesday Sale top bar on every page. Removes itself Wed Dec 2, 2026 at 10:30 PM New York.
+// Chanukah Sale (Wed Dec 2, 2026): top bar on every page + video pop-up once per visit.
+// Both remove themselves Wed Dec 2 at 10:30 PM New York.
 (function () {
   const END = Date.parse("2026-12-03T03:30:00Z");
-  if (Date.now() > END || document.querySelector(".sale-topbar")) return;
-  const bar = document.createElement("div");
-  bar.className = "sale-topbar";
-  bar.innerHTML = '<b>Wednesday Dec 2 only</b><span class="sep">|</span>$400 off Rina wigs in stock' +
-    '<span class="sep">|</span><span class="hours">10am&ndash;2pm &amp; 8&ndash;10:30pm &middot; walk-ins welcome</span>' +
-    '<a href="book.html#consultation">Book your spot</a>';
-  document.body.insertBefore(bar, document.body.firstChild);
+  if (Date.now() > END) return;
+
+  if (!document.querySelector(".sale-topbar")) {
+    const bar = document.createElement("div");
+    bar.className = "sale-topbar";
+    bar.innerHTML = '<b>Chanukah Sale &middot; Wed Dec 2 only</b><span class="sep">|</span>$400 off Rina wigs in stock' +
+      '<span class="sep">|</span><span class="hours">10am&ndash;2pm &amp; 8&ndash;10:30pm &middot; walk-ins welcome</span>' +
+      '<a href="book.html#consultation">Book your spot</a>';
+    document.body.insertBefore(bar, document.body.firstChild);
+  }
+
+  // Pop-up: not on the booking page, once per browser session.
+  if (/book(\.html)?$/.test(location.pathname)) return;
+  let seen = false;
+  try { seen = sessionStorage.getItem("chanukahSalePopup") === "1"; } catch (e) {}
+  if (seen) return;
+  const show = () => {
+    try { sessionStorage.setItem("chanukahSalePopup", "1"); } catch (e) {}
+    const pop = document.createElement("div");
+    pop.className = "sale-pop";
+    pop.setAttribute("role", "dialog");
+    pop.setAttribute("aria-label", "Chanukah Sale");
+    pop.innerHTML =
+      '<div class="sale-pop-card">' +
+        '<button class="sale-pop-x" aria-label="Close">&times;</button>' +
+        '<video src="video/chanukah-sale.mp4" poster="video/chanukah-sale-poster.jpg" autoplay muted loop playsinline></video>' +
+        '<div class="sale-pop-text">' +
+          '<div class="sale-pop-kicker">Wednesday, December 2 only</div>' +
+          '<div class="sale-pop-title">Chanukah Sale</div>' +
+          '<div class="sale-pop-offer">$400 off Rina wigs in stock</div>' +
+          '<div class="sale-pop-hours">10am&ndash;2pm &amp; 8&ndash;10:30pm<br>Walk-ins welcome &middot; book to save your spot</div>' +
+          '<a class="btn sale-pop-btn" href="book.html#consultation">Book your spot</a>' +
+        '</div>' +
+      '</div>';
+    const close = () => pop.remove();
+    pop.addEventListener("click", e => { if (e.target === pop || e.target.closest(".sale-pop-x")) close(); });
+    document.addEventListener("keydown", e => { if (e.key === "Escape") close(); }, { once: true });
+    document.body.appendChild(pop);
+  };
+  setTimeout(show, 1200);
 })();
