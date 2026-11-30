@@ -36,7 +36,7 @@ window.salonApi = async function (path, opts = {}) {
     // Sales typed here on the website (shown until their end date), plus any the salon system sends.
     const today = new Date().toISOString().slice(0, 10);
     const LOCAL_SALES = [
-      { text: "Kallah Sale: buy 2 Rina wigs at full price, get a fall wig for $500 ($1,825 value).", ends: "2026-11-30" }
+      { text: "Kallah Sale: buy 2 Rina wigs at full price, get a fall wig for $500 ($1,825 value).", ends: "2026-12-31" }
     ].filter(s => !s.ends || s.ends >= today);
     salonApi("/sales").catch(() => []).then(sales => {
       // Show only the customer-facing website text. The campaign NAME is an internal
