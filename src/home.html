@@ -1,0 +1,288 @@
+{{HEAD}}<style>
+.reviews2{padding:110px 20px 60px;text-align:center}
+.rv-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1150px;margin:34px auto 0}
+.rv{background:#fff;margin:0;padding:30px 26px;border:1px solid #eadcd8;text-align:left;box-shadow:0 4px 18px rgba(0,0,0,.05)}
+.rv .q{width:28px;margin-bottom:12px}.rv blockquote{margin:0;font-size:16px;line-height:1.6}
+.rv figcaption{margin-top:16px;font-weight:600;letter-spacing:.04em}.rv:nth-child(n+4){display:none}
+.rina-coll{padding:90px 20px 50px;text-align:center;background:#7a2a3a;color:#fff}
+.rina-coll .section-title{color:#fff}.rc-sub{margin:12px auto 30px;max-width:620px;opacity:.9}
+.rc-row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 4px 12px;max-width:1300px;margin:0 auto}
+.rc{flex:0 0 220px;aspect-ratio:3/4;overflow:hidden;scroll-snap-align:start}.rc img,.rc video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}.rc{background:#e9dcd9}.rc:hover img{transform:scale(1.04)}
+.rina-coll .cta{margin-top:26px}.rina-coll .btn{background:#fff;color:#4a4a4a}
+.wa-pill{width:auto!important;height:auto!important;border-radius:28px!important;padding:11px 18px 11px 14px;display:flex!important;align-items:center;gap:8px;color:#fff;font-weight:600;font-size:15px;text-decoration:none}
+@media (max-width:760px){
+ .rv-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding-bottom:10px}
+ .rv{flex:0 0 82%;scroll-snap-align:center}.rv:nth-child(n+4){display:block}
+ .rc{flex-basis:42%}
+ .wa-pill{padding:12px!important}.wa-pill span{display:none}.wa-pill svg{width:28px!important;height:28px!important}
+}
+</style><style>
+.sale-pop{position:fixed;inset:0;z-index:2000;background:rgba(47,46,45,.6);display:flex;align-items:center;justify-content:center;padding:16px;animation:fade .4s}
+.sale-pop[hidden]{display:none}
+.sale-pop-card{position:relative;display:flex;background:var(--white);max-width:760px;width:100%;max-height:92vh;box-shadow:-8px 8px 0 var(--blush)}
+.nlp-vid{flex:0 0 42%;position:relative;background:#000;overflow:hidden}.nlp-vid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
+.sale-pop-text{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:28px 24px;color:var(--charcoal)}
+.sale-pop-kicker{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#b9918a}
+.sale-pop-title{font-family:var(--serif);font-size:36px;line-height:1.15;text-transform:uppercase;letter-spacing:.08em;margin:12px 0 10px;color:var(--ink);border-top:1px solid var(--blush);border-bottom:1px solid var(--blush);padding:10px 0;width:100%}
+.sale-pop-extra{font-size:17px;color:#b9918a;letter-spacing:.04em;margin-bottom:16px;line-height:1.4}
+.sale-pop-x{position:absolute;top:6px;right:10px;border:0;background:none;font-size:30px;line-height:1;color:var(--charcoal);cursor:pointer;z-index:2}
+.nlp-form{width:100%;max-width:330px}
+.nlp-form input{width:100%;box-sizing:border-box;padding:10px 12px;border:1px solid var(--blush);background:#fff;font:inherit;font-size:15px;margin-bottom:10px;color:var(--charcoal)}
+.nlp-row{display:flex;gap:10px}
+.nlp-form .sale-pop-btn{margin-top:6px}
+.nlp-msg{min-height:16px;font-size:14px;margin:8px 0 0}.nlp-msg.ok{color:#3c7a52}.nlp-msg.err{color:#a03030}
+.nlp-fine{font-size:10.5px;line-height:1.4;color:#8a8684;margin:6px 0 0}.nlp-fine a{color:inherit}
+@media(max-width:700px){.sale-pop{padding:10px}.sale-pop-card{max-width:420px;box-shadow:-6px 6px 0 var(--blush)}.nlp-vid{flex-basis:40%}.sale-pop-text{padding:14px 12px 12px}.sale-pop-kicker{font-size:10.5px}.sale-pop-title{font-size:19px;margin:6px 0;padding:5px 0;letter-spacing:.05em}.sale-pop-extra{font-size:12.5px;margin-bottom:8px}.nlp-row{flex-direction:column;gap:0}.nlp-form input{padding:7px 8px;margin-bottom:6px;font-size:14px}.nlp-form .sale-pop-btn{padding:8px 14px;font-size:14px;margin-top:2px}.nlp-msg{font-size:12px}.nlp-fine{font-size:9px}.sale-pop-x{top:2px;right:4px;font-size:26px}}
+</style><style>
+.naya-coll{padding:90px 20px 60px;text-align:center;background:var(--blush-soft)}
+.nv-row{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;max-width:1100px;margin:0 auto}
+.nv{aspect-ratio:3/4;overflow:hidden;display:block;background:#e9dcd9}.nv video{width:100%;height:100%;object-fit:cover;display:block}
+.naya-coll .cta{margin-top:28px}
+@media(max-width:760px){.nv-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:10px}.nv{flex:0 0 60%;scroll-snap-align:start}}
+</style><style>.nechami-coll{padding:90px 20px 60px;text-align:center;background:#efe7df}.nechami-coll .cta{margin-top:28px}.nv img{width:100%;height:100%;object-fit:cover;display:block}</style><style>.rochi-coll{padding:90px 20px 60px;text-align:center;background:#fff}.rochi-coll .cta{margin-top:28px}</style><style>.sary-coll{padding:90px 20px 60px;text-align:center;background:var(--blush-soft)}.sary-coll .cta{margin-top:26px}</style><style>.bk-coll{padding:90px 20px 60px;text-align:center;background:#fff}.bk-coll .cta{margin-top:26px}.zahava-coll{padding:90px 20px 60px;text-align:center;background:var(--blush-soft)}.zahava-coll .cta{margin-top:26px}</style></head>
+<body>
+{{HEADER}}<main>
+<section class="hero photo-bg" style="background-image:url('img/hero-lounge.webp')">
+  <div class="script">it&rsquo;s fun, it&rsquo;s chic</div>
+  <h1 class="display">It&rsquo;s the Chani K experience</h1>
+  <a class="btn big light" href="book.html">Book an appointment</a>
+</section>
+
+<div class="sales-strip" data-sales hidden></div>
+
+<section class="intro marble">
+  <div class="inner">
+    <img class="quote" src="img/quote.svg" alt="">
+    <h2>Where wig care is self-care.</h2>
+    <p>A warm and welcoming place, where styles and smiles are formed.</p>
+    <a class="btn" href="book.html">Visit our salon</a>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true"><div class="track"><span>A wig doesn&rsquo;t make the woman, but a good wig definitely helps.</span><span>A wig doesn&rsquo;t make the woman, but a good wig definitely helps.</span><span>A wig doesn&rsquo;t make the woman, but a good wig definitely helps.</span><span>A wig doesn&rsquo;t make the woman, but a good wig definitely helps.</span><span>A wig doesn&rsquo;t make the woman, but a good wig definitely helps.</span><span>A wig doesn&rsquo;t make the woman, but a good wig definitely helps.</span><span>A wig doesn&rsquo;t make the woman, but a good wig definitely helps.</span><span>A wig doesn&rsquo;t make the woman, but a good wig definitely helps.</span><span>A wig doesn&rsquo;t make the woman, but a good wig definitely helps.</span><span>A wig doesn&rsquo;t make the woman, but a good wig definitely helps.</span><span>A wig doesn&rsquo;t make the woman, but a good wig definitely helps.</span><span>A wig doesn&rsquo;t make the woman, but a good wig definitely helps.</span></div></div>
+
+
+<section class="looks">
+  <div class="head"><h2 class="section-title">Discover why 93% of our customers keep coming back for more.</h2></div>
+  <div class="carousel" data-carousel>
+    <button class="arrow prev" aria-label="Previous">&#8249;</button>
+    <div class="viewport"><div class="strip"><a class="look" href="https://www.instagram.com/reel/DIKjgh3MXQr/" target="_blank" rel="noopener" aria-label="See this customer look on Instagram"><img src="img/cust-1.webp" alt="Chani Kramer Wigs customer in her new wig" loading="lazy"><span class="play"></span></a><a class="look" href="https://www.instagram.com/reel/DX4RmkWzWqZ/" target="_blank" rel="noopener" aria-label="See this customer look on Instagram"><img src="img/cust-2.webp" alt="Chani Kramer Wigs customer in her new wig" loading="lazy"><span class="play"></span></a><a class="look" href="https://www.instagram.com/p/DEgDvJNIBLV/" target="_blank" rel="noopener" aria-label="See this customer look on Instagram"><img src="img/cust-3.webp" alt="Chani Kramer Wigs customer in her new wig" loading="lazy"></a><a class="look" href="https://www.instagram.com/p/DF5fuWfoa5Q/" target="_blank" rel="noopener" aria-label="See this customer look on Instagram"><img src="img/cust-4.webp" alt="Chani Kramer Wigs customer in her new wig" loading="lazy"></a><a class="look" href="https://www.instagram.com/reel/DfAmXL4z0uZ/" target="_blank" rel="noopener" aria-label="See this customer look on Instagram"><img src="img/cust-5.webp" alt="Chani Kramer Wigs customer in her new wig" loading="lazy"><span class="play"></span></a><a class="look" href="https://www.instagram.com/reel/DGHKmkIoPDl/" target="_blank" rel="noopener" aria-label="See this customer look on Instagram"><img src="img/cust-6.webp" alt="Chani Kramer Wigs customer in her new wig" loading="lazy"><span class="play"></span></a><a class="look" href="https://www.instagram.com/p/DE0IwrCsPYu/" target="_blank" rel="noopener" aria-label="See this customer look on Instagram"><img src="img/cust-7.webp" alt="Chani Kramer Wigs customer in her new wig" loading="lazy"></a><a class="look" href="https://www.instagram.com/reel/DRkJHW5iFyB/" target="_blank" rel="noopener" aria-label="See this customer look on Instagram"><img src="img/cust-8.webp" alt="Chani Kramer Wigs customer in her new wig" loading="lazy"><span class="play"></span></a><a class="look" href="https://www.instagram.com/p/DRSLeljCOwj/" target="_blank" rel="noopener" aria-label="See this customer look on Instagram"><img src="img/cust-9.webp" alt="Chani Kramer Wigs customer in her new wig" loading="lazy"></a><a class="look" href="https://www.instagram.com/reel/DfvVDHOzvFm/" target="_blank" rel="noopener" aria-label="See this customer look on Instagram"><img src="img/cust-10.webp" alt="Chani Kramer Wigs customer in her new wig" loading="lazy"><span class="play"></span></a><a class="look" href="https://www.instagram.com/reel/DFDefzwoLM1/" target="_blank" rel="noopener" aria-label="See this customer look on Instagram"><img src="img/cust-11.webp" alt="Chani Kramer Wigs customer in her new wig" loading="lazy"><span class="play"></span></a><a class="look" href="https://www.instagram.com/reel/DT8W50RlcuD/" target="_blank" rel="noopener" aria-label="See this customer look on Instagram"><img src="img/cust-12.webp" alt="Chani Kramer Wigs customer in her new wig" loading="lazy"><span class="play"></span></a></div></div>
+    <button class="arrow next" aria-label="Next">&#8250;</button>
+  </div>
+  <div class="cta"><a class="btn" href="https://www.instagram.com/chanikr/" target="_blank" rel="noopener">Visit our Instagram</a></div>
+</section>
+
+<section class="beauty photo-bg" style="background-image:url('img/hero-station.webp')">
+  <div class="script">beauty is in the eye of the beholder.</div>
+  <p>At Chani Kramer Wigs, we want you to see your beauty every time you look in the mirror.</p>
+</section>
+
+<section class="reviews2 marble m1"><h2 class="section-title">What our customers say</h2><div class="rv-row"><figure class="rv"><img class="q" src="img/quote.svg" alt=""><blockquote>Chanie and Co. were so helpful and honest and weren't trying to just make money off of me but really making sure I got the best fit, and most comfortable with for me! Highly recommend!</blockquote><figcaption>Naomi Samberg</figcaption></figure><figure class="rv"><img class="q" src="img/quote.svg" alt=""><blockquote>I have no words! My daughter is a kallah and wig shopping is always hard. Chani and all her wonderful staff made this such a great experience. My daughter was so thrilled. And the new salon feels like a spa!</blockquote><figcaption>Renee Pruzansky</figcaption></figure><figure class="rv"><img class="q" src="img/quote.svg" alt=""><blockquote>Chani is a real artist. I love my Rina. Thanks so much for making me feel beautiful with my new wig!!</blockquote><figcaption>Anaëlle Adler</figcaption></figure><figure class="rv"><img class="q" src="img/quote.svg" alt=""><blockquote>I highly recommend Chani Kr Wigs for anyone looking for a top-notch experience. The combination of skilled stylists, a welcoming atmosphere, and quality products makes Chani Kr a cut above the rest.</blockquote><figcaption>Brucha Fischman</figcaption></figure><figure class="rv"><img class="q" src="img/quote.svg" alt=""><blockquote>Not only was Chani and her staff calm and patient, everyone was friendly. And made sure I left extremely happy!! I cannot say enough nice things. Everyone needs a Chani Kramer wig!!!</blockquote><figcaption>Avital Ruzohorsky</figcaption></figure></div></section>
+<div class="after-testimonials" style="margin-top:0;padding-bottom:30px"><a class="btn" href="book.html">Visit our salon</a> <a class="link-google" href="https://www.google.com/maps?cid=11406666481372628110" target="_blank" rel="noopener">Read our reviews on Google &rarr;</a></div>
+
+<section class="rina-coll">
+  <h2 class="section-title">The Rina collection</h2>
+  <p class="rc-sub">Lace Top, Skin Top, Feather &amp; Elite &mdash; our signature Rina wigs, in every length and shade.</p>
+  <div class="rc-row"><a class="rc" href="collections.html#rina"><img src="img/rina-look-1.webp" alt="Rina wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/reel/DRkJHW5iFyB/" target="_blank" rel="noopener" aria-label="Watch this Rina wig on Instagram"><video data-src="video/rina/rina-v1.mp4" poster="video/rina/rina-v1.jpg" muted loop playsinline preload="none"></video></a><a class="rc" href="collections.html#rina"><img src="img/rina-look-2.webp" alt="Rina wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/reel/CwAly7DP6Fv/" target="_blank" rel="noopener" aria-label="Watch this Rina wig on Instagram"><video data-src="video/rina/rina-v2.mp4" poster="video/rina/rina-v2.jpg" muted loop playsinline preload="none"></video></a><a class="rc" href="collections.html#rina"><img src="img/rina-look-3.webp" alt="Rina wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/reel/C2u4eZyLoAA/" target="_blank" rel="noopener" aria-label="Watch this Rina wig on Instagram"><video data-src="video/rina/rina-v3.mp4" poster="video/rina/rina-v3.jpg" muted loop playsinline preload="none"></video></a><a class="rc" href="collections.html#rina"><img src="img/rina-look-4.webp" alt="Rina wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/reel/DF3Zm5HIxge/" target="_blank" rel="noopener" aria-label="Watch this Rina wig on Instagram"><video data-src="video/rina/rina-v4.mp4" poster="video/rina/rina-v4.jpg" muted loop playsinline preload="none"></video></a><a class="rc" href="collections.html#rina"><img src="img/rina-look-5.webp" alt="Rina wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/reel/DYKdkF7z4Gk/" target="_blank" rel="noopener" aria-label="Watch this Rina wig on Instagram"><video data-src="video/rina/rina-v5.mp4" poster="video/rina/rina-v5.jpg" muted loop playsinline preload="none"></video></a><a class="rc" href="collections.html#rina"><img src="img/rina-look-6.webp" alt="Rina wig" loading="lazy"></a></div>
+  <div class="cta"><a class="btn" href="collections.html#rina">See the Rina collection</a></div>
+</section>
+<section class="naya-coll">
+  <h2 class="section-title">The Naya collection</h2>
+  <p class="rc-sub">Beautifully made. Beautifully priced. Very natural lace-top wigs at a friendlier price.</p>
+  <div class="rc-row"><a class="rc" href="collections.html#naya"><img src="video/naya/naya-photo.jpg" alt="Naya wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/reel/DboUql1hokd/" target="_blank" rel="noopener" aria-label="Watch this Naya wig on Instagram"><video data-src="video/naya/naya-1.mp4" poster="video/naya/naya-1.jpg" muted loop playsinline preload="none"></video></a><a class="rc" href="collections.html#naya"><img src="img/naya-p2.webp" alt="Naya wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/p/DdRX-1doBni/" target="_blank" rel="noopener" aria-label="Watch this Naya wig on Instagram"><video data-src="video/naya/naya-2.mp4" poster="video/naya/naya-2.jpg" muted loop playsinline preload="none"></video></a><a class="rc" href="collections.html#naya"><img src="img/naya-p3.webp" alt="Naya wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/reel/DfP4WxwTqNh/" target="_blank" rel="noopener" aria-label="Watch this Naya wig on Instagram"><video data-src="video/naya/naya-3.mp4" poster="video/naya/naya-3.jpg" muted loop playsinline preload="none"></video></a><a class="rc" href="collections.html#naya"><img src="img/naya-p4.webp" alt="Naya wig" loading="lazy"></a></div>
+  <div class="cta"><a class="btn" href="collections.html#naya">See the Naya collection</a></div>
+</section>
+
+<section class="rochi-coll">
+  <h2 class="section-title">Rochi Lipsker wigs</h2>
+  <p class="rc-sub">We carry Rochi Lipsker wigs at the salon. Come in, try them on, and find the one that feels like you.</p>
+  <div class="rc-row"><a class="rc" href="https://www.instagram.com/p/Bj04qLiHI2A/" target="_blank" rel="noopener"><img src="img/rochi-p1.webp" alt="Customer in a Rochi Lipsker wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/reel/DRrzuZYiBRb/" target="_blank" rel="noopener" aria-label="Rochi Lipsker wigs on Instagram"><video data-src="video/rochi/rochi-1.mp4" poster="video/rochi/rochi-1.jpg" muted loop playsinline preload="none"></video></a><a class="rc" href="https://www.instagram.com/p/CTJAnO2MS5c/" target="_blank" rel="noopener"><img src="img/rochi-p2.webp" alt="Customer in a Rochi Lipsker wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/rochiwigs/" target="_blank" rel="noopener" aria-label="Rochi Lipsker wigs on Instagram"><video data-src="video/rochi/rochi-2.mp4" poster="video/rochi/rochi-2.jpg" muted loop playsinline preload="none"></video></a><a class="rc" href="https://www.instagram.com/p/CLsRneTHaov/" target="_blank" rel="noopener"><img src="img/rochi-p3.webp" alt="Customer in a Rochi Lipsker wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/rochiwigs/" target="_blank" rel="noopener" aria-label="Rochi Lipsker wigs on Instagram"><video data-src="video/rochi/rochi-3.mp4" poster="video/rochi/rochi-3.jpg" muted loop playsinline preload="none"></video></a><a class="rc" href="https://www.instagram.com/p/BqbB0N5nYsU/" target="_blank" rel="noopener"><img src="img/rochi-p4.webp" alt="Customer in a Rochi Lipsker wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/rochiwigs/" target="_blank" rel="noopener" aria-label="Rochi Lipsker wigs on Instagram"><video data-src="video/rochi/rochi-4.mp4" poster="video/rochi/rochi-4.jpg" muted loop playsinline preload="none"></video></a></div>
+  <div class="cta"><a class="btn" href="book.html#consultation">Book a consultation</a></div>
+</section>
+<section class="sary-coll">
+  <h2 class="section-title">Sary wigs</h2>
+  <p class="rc-sub">We carry Sary full wigs and falls. Come in and try them on.</p>
+  <div class="rc-row"><a class="rc" href="https://www.instagram.com/p/CJrmbiUnVaI/" target="_blank" rel="noopener" aria-label="See this Sary wig on Instagram"><img src="img/sary-1.webp" alt="Customer in a Sary wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/p/B__V6qvA2iT/" target="_blank" rel="noopener" aria-label="Watch this Sary wig on Instagram"><video data-src="video/sary/sary-v1.mp4" poster="video/sary/sary-v1.jpg" muted loop playsinline preload="none"></video></a><a class="rc" href="https://www.instagram.com/p/CBb5-Xpn7gw/" target="_blank" rel="noopener" aria-label="See this Sary wig on Instagram"><img src="img/sary-2.webp" alt="Customer in a Sary wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/p/CMN6c21AXuo/" target="_blank" rel="noopener" aria-label="Watch this Sary wig on Instagram"><video data-src="video/sary/sary-v2.mp4" poster="video/sary/sary-v2.jpg" muted loop playsinline preload="none"></video></a><a class="rc" href="https://www.instagram.com/p/B6HPXeBnXn0/" target="_blank" rel="noopener" aria-label="See this Sary wig on Instagram"><img src="img/sary-3.webp" alt="Customer in a Sary wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/p/B74oV0onHUT/" target="_blank" rel="noopener" aria-label="Watch this Sary wig on Instagram"><video data-src="video/sary/sary-v3.mp4" poster="video/sary/sary-v3.jpg" muted loop playsinline preload="none"></video></a><a class="rc" href="https://www.instagram.com/p/CD7tBb7Hd01/" target="_blank" rel="noopener" aria-label="See this Sary wig on Instagram"><img src="img/sary-4.webp" alt="Customer in a Sary wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/p/B0OwojRntSF/" target="_blank" rel="noopener" aria-label="Watch this Sary wig on Instagram"><video data-src="video/sary/sary-v4.mp4" poster="video/sary/sary-v4.jpg" muted loop playsinline preload="none"></video></a><a class="rc" href="https://www.instagram.com/p/BviDrCugXVZ/" target="_blank" rel="noopener" aria-label="See this Sary wig on Instagram"><img src="img/sary-5.webp" alt="Customer in a Sary wig" loading="lazy"></a></div>
+  <div class="cta"><a class="btn" href="book.html#consultation">Book a consultation</a></div>
+</section>
+<section class="bk-coll">
+  <h2 class="section-title">BK wigs</h2>
+  <p class="rc-sub">We carry BK wigs. Come in and try them on.</p>
+  <div class="rc-row"><a class="rc" href="https://www.instagram.com/reel/C0SCPbpgkGU/" target="_blank" rel="noopener" aria-label="See this BK wig on Instagram"><img src="img/bk-1.jpg" alt="Customer in a BK wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/p/BqGfC7UnKF_/" target="_blank" rel="noopener" aria-label="See this BK wig on Instagram"><img src="img/bk-2.jpg" alt="Customer in a BK wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/p/BclHTrmnM1e/" target="_blank" rel="noopener" aria-label="See this BK wig on Instagram"><img src="img/bk-3.jpg" alt="Customer in a BK wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/p/BQLogPoBW7L/" target="_blank" rel="noopener" aria-label="See this BK wig on Instagram"><img src="img/bk-4.jpg" alt="Customer in a BK wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/p/BP8Vqm4hwMX/" target="_blank" rel="noopener" aria-label="See this BK wig on Instagram"><img src="img/bk-5.jpg" alt="Customer in a BK wig" loading="lazy"></a><a class="rc" href="https://www.instagram.com/p/BSKER7MjdbP/" target="_blank" rel="noopener" aria-label="See this BK wig on Instagram"><img src="img/bk-6.jpg" alt="Customer in a BK wig" loading="lazy"></a></div>
+  <div class="cta"><a class="btn" href="book.html#consultation">Book a consultation</a></div>
+</section>
+<section class="zahava-coll">
+  <h2 class="section-title">Zahava wigs</h2>
+  <p class="rc-sub">The place for red hair. European hair in any length, color and style.</p>
+  <div class="rc-row"><a class="rc" href="https://www.instagram.com/p/Ch-rlrhrzSI/" target="_blank" rel="noopener" aria-label="See this Zahava wig on Instagram"><img src="img/zahava-1.jpg" alt="Zahava wig in red hair" loading="lazy"></a><a class="rc" href="https://www.instagram.com/p/CrzDzPErtmH/" target="_blank" rel="noopener" aria-label="See this Zahava wig on Instagram"><img src="img/zahava-2.jpg" alt="Zahava wig in red hair" loading="lazy"></a><a class="rc" href="https://www.instagram.com/p/Ch-rlrhrzSI/" target="_blank" rel="noopener" aria-label="See this Zahava wig on Instagram"><img src="img/zahava-3.jpg" alt="Zahava wig in red hair" loading="lazy"></a><a class="rc" href="https://www.instagram.com/p/C718L3yR8Eh/" target="_blank" rel="noopener" aria-label="See this Zahava wig on Instagram"><img src="img/zahava-4.jpg" alt="Zahava wig in red hair" loading="lazy"></a><a class="rc" href="https://www.instagram.com/p/ChskF55vKbf/" target="_blank" rel="noopener" aria-label="See this Zahava wig on Instagram"><img src="img/zahava-5.jpg" alt="Zahava wig in red hair" loading="lazy"></a><a class="rc" href="https://www.instagram.com/p/Cc3NPJIrx0a/" target="_blank" rel="noopener" aria-label="See this Zahava wig on Instagram"><img src="img/zahava-6.jpg" alt="Zahava wig in red hair" loading="lazy"></a></div>
+  <div class="cta"><a class="btn" href="book.html#consultation">Book a consultation</a></div>
+</section>
+<script>
+(function(){var vs=document.querySelectorAll('video[data-src]');
+if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.src=v.dataset.src;v.play()});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:0.35});
+vs.forEach(function(v){io.observe(v)});})();
+</script>
+<section class="help"><h2 class="section-title">How can we help you today?</h2></section>
+<section class="services">
+  <div class="grid">
+    <a class="service" href="book.html#consultation"><div class="num">01</div><div class="t">Buy a new wig.<br>Buy a new look.</div><span class="go">Book a consultation</span></a>
+    <a class="service" href="book.html#repair"><div class="num">02</div><div class="t">Repair a wig.<br>Repair a dream.</div><span class="go">Book a repair</span></a>
+    <a class="service" href="book.html#wash-set"><div class="num">03</div><div class="t">Style a wig.<br>Style a vision.</div><span class="go">Book a wash &amp; set</span></a>
+  </div>
+</section>
+
+<section class="about-stats">
+  <h2 class="section-title">About us</h2>
+  <div class="stats"><div class="stat"><div class="n" data-count="93" data-suffix="%">0%</div><div class="l">Repeat clients</div></div><div class="stat"><div class="n" data-count="2000" data-suffix="+">0+</div><div class="l">Satisfied customers in 2023</div></div><div class="stat"><div class="n" data-count="32" data-suffix="">0</div><div class="l">Years combined experience</div></div><div class="stat"><div class="n" data-count="15" data-suffix="">0</div><div class="l">Wig companies</div></div><div class="stat"><div class="n" data-count="100" data-suffix="%">0%</div><div class="l">Satisfaction</div></div><div class="stat"><div class="n" data-count="1" data-suffix="">0</div><div class="l">Woman at a time</div></div></div>
+  <div class="cta"><a class="btn" href="book.html">Visit our salon</a></div>
+</section>
+
+<section class="contact marble m3" id="contact">
+  <h2 class="section-title">Contact us</h2>
+  <div class="grid">
+    <div class="framed"><img src="img/contact.webp" alt="The salon lounge" loading="lazy"></div>
+    <form class="form" data-form="contact" novalidate>
+  <h3>Have a question? We're here to help</h3>
+  <div class="row"><input name="name" placeholder="Name" autocomplete="name" required></div>
+  <div class="row"><input name="email" type="email" placeholder="Email" autocomplete="email"></div>
+  <div class="row"><input name="phone" type="tel" placeholder="Phone" autocomplete="tel" required></div>
+  <div class="row"><textarea name="message" placeholder="Message" required></textarea></div>
+  <div class="actions"><button class="btn" type="submit">Send</button></div>
+  <p class="note" role="status"></p>
+</form>
+  </div>
+</section>
+</main>
+<section class="subscribe" id="subscribe"><div class="wrap">
+  <div class="sub-head">
+    <h2>Be the first to know</h2>
+    <p>Sales, new collections and exclusive promotions &mdash; straight to your phone.</p>
+  </div>
+  <form data-form="subscribe" novalidate>
+    <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="sub-grid">
+      <input name="first" placeholder="First name" autocomplete="given-name" required>
+      <input name="last" placeholder="Last name" autocomplete="family-name" required>
+      <input name="phone" type="tel" placeholder="Mobile phone" autocomplete="tel" required>
+      <input name="email" type="email" placeholder="Email (optional)" autocomplete="email">
+      <div class="bday"><span>Birthday <small>(optional)</small></span>
+        <select name="bmonth" aria-label="Birthday month"><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select>
+        <select name="bday" aria-label="Birthday day"><option value="">Day</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select>
+      </div>
+      <button class="btn" type="submit">Subscribe</button>
+    </div>
+    <p class="fine">By subscribing you agree to receive promotional texts from Chani Kr Wigs Salon. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to unsubscribe. <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a></p>
+    <p class="err" data-sub-msg></p>
+  </form>
+</div></section>
+<footer class="footer"><div class="grid">
+  <a class="flogo" href="index.html"><img src="img/logo-white.png" alt="Chani Kramer Wigs Salon" width="366" height="251"></a>
+  <div class="contact-col">
+    <div class="icons">
+      <a href="https://wa.me/17186766003" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path fill="currentColor" d="M8.6 7.4c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.2 1.7 2.1 2.3.3.2.6.3.8.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .6-.3 1.4-.9 1.8-.6.4-1.6.6-3.3-.1-2-.9-3.6-2.6-4.4-4.3-.6-1.4-.4-2.6.2-3.2z"/></svg></a>
+      <a href="https://www.instagram.com/chanikr/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor"/></svg></a>
+      <a href="https://www.facebook.com/Chani-kramer-wigs-salon-134208143738070/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 22v-8.4h2.9l.5-3.4h-3.4V8.1c0-1 .4-1.7 1.8-1.7H17V3.3c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.4v2.6H7.2v3.4h2.9V22h3.5z"/></svg></a>
+    </div>
+    <div class="addr">
+      <a href="tel:+17186766003">718-676-6003</a><br>
+      1474 60th Street<br>
+      Brooklyn, New York<br>
+      11219
+    </div>
+    <div class="hours" data-hours hidden></div>
+  </div>
+</div></footer>
+<div class="copy"><div class="wrap">
+  <span>Copyright <span data-year>2026</span> &copy; All rights reserved.</span>
+  <span><a href="faq.html">FAQ</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms &amp; Conditions</a></span>
+</div></div>
+
+<a class="wa-float wa-pill" href="https://wa.me/17186766003?text=Hi!%20I%20have%20a%20question" target="_blank" rel="noopener" aria-label="Chat on WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path fill="currentColor" d="M8.6 7.4c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.2 1.7 2.1 2.3.3.2.6.3.8.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .6-.3 1.4-.9 1.8-.6.4-1.6.6-3.3-.1-2-.9-3.6-2.6-4.4-4.3-.6-1.4-.4-2.6.2-3.2z"/></svg><span>WhatsApp us</span></a>
+
+<div class="modal" id="visit" role="dialog" aria-modal="true" aria-label="Visit the salon">
+  <div class="box marble">
+    <button class="close" aria-label="Close">&times;</button>
+    <div class="body">
+      <img class="mlogo" src="img/logo-white.png" alt="Chani Kramer Wigs Salon">
+      <div class="cols">
+        <div>
+          <div class="framed"><img src="img/contact.webp" alt="The salon lounge" loading="lazy"></div>
+          <div class="book-cta center"><a class="btn" href="book.html">Book an appointment</a></div>
+          <div class="hours" data-hours hidden></div>
+        </div>
+        <form class="form" data-form="contact" novalidate>
+  <h3>Have a question? We're here to help</h3>
+  <div class="row"><input name="name" placeholder="Name" autocomplete="name" required></div>
+  <div class="row"><input name="email" type="email" placeholder="Email" autocomplete="email"></div>
+  <div class="row"><input name="phone" type="tel" placeholder="Phone" autocomplete="tel" required></div>
+  <div class="row"><textarea name="message" placeholder="Message" required></textarea></div>
+  <div class="actions"><button class="btn" type="submit">Send</button></div>
+  <p class="note" role="status"></p>
+</form>
+      </div>
+    </div>
+    <div class="bar">
+      <span><a href="https://wa.me/17186766003" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path fill="currentColor" d="M8.6 7.4c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.2 1.7 2.1 2.3.3.2.6.3.8.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .6-.3 1.4-.9 1.8-.6.4-1.6.6-3.3-.1-2-.9-3.6-2.6-4.4-4.3-.6-1.4-.4-2.6.2-3.2z"/></svg></a><a href="https://www.instagram.com/chanikr/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.4" r="1.2" fill="currentColor"/></svg></a><a href="https://www.facebook.com/Chani-kramer-wigs-salon-134208143738070/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.6 22v-8.4h2.9l.5-3.4h-3.4V8.1c0-1 .4-1.7 1.8-1.7H17V3.3c-.3 0-1.4-.1-2.6-.1-2.6 0-4.3 1.6-4.3 4.4v2.6H7.2v3.4h2.9V22h3.5z"/></svg></a></span>
+      <a href="tel:+17186766003">718-676-6003</a>
+      <span>1474 60th street</span>
+      <span>BK, NY, 11219</span>
+    </div>
+  </div>
+</div>
+<button class="chat-float" data-chat-open aria-label="Chat with us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span>Chat with us</span></button>
+<div class="chat-box" data-chat hidden role="dialog" aria-label="Chat with Chani Kramer Wigs Salon">
+  <div class="chat-head"><b>Chani Kramer Wigs</b><small>Usually answers in seconds</small><button data-chat-close aria-label="Close chat">&times;</button></div>
+  <div class="chat-log" data-chat-log><div class="msg bot">Hi! Ask me anything &mdash; booking, wig care, repairs, our collections.</div></div>
+  <form class="chat-who" data-chat-who><p>So we can answer you by text too, please tell us:</p><input name="first" placeholder="First name" autocomplete="given-name" required maxlength="40"><input name="phone" type="tel" placeholder="Mobile phone" autocomplete="tel" required maxlength="20"><input name="email" type="email" placeholder="Email (optional)" autocomplete="email" maxlength="120"><button>Start chat</button><p class="fine">We'll also text our answers to your phone (and email them if you add your email). Msg &amp; data rates may apply. <a href="terms-conditions/">Terms</a> &middot; <a href="privacy-policy-2/">Privacy</a></p></form>
+  <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
+</div>
+<script src="js/site.js?v=20261203a"></script>
+<script src="js/live.js?v=20261203a"></script>
+
+<div class="sale-pop nlp" id="nlPop" role="dialog" aria-modal="true" aria-label="Sign up for sales and offers" hidden>
+  <div class="sale-pop-card">
+    <button class="sale-pop-x" aria-label="Close">&times;</button>
+    <div class="nlp-vid"><video src="video/salon-signup.mp4" poster="video/salon-signup-poster.jpg" muted loop playsinline preload="none"></video></div>
+    <div class="sale-pop-text">
+      <div class="sale-pop-kicker">Members only</div>
+      <div class="sale-pop-title">Be the first to know</div>
+      <div class="sale-pop-extra">Sales, new Rina arrivals &amp; private offers, straight to your phone</div>
+      <form class="nlp-form" novalidate>
+        <div class="nlp-row"><input name="first" placeholder="First name" autocomplete="given-name"><input name="last" placeholder="Last name" autocomplete="family-name"></div>
+        <input name="phone" type="tel" placeholder="Mobile phone" autocomplete="tel">
+        <button class="btn sale-pop-btn" type="submit">Sign me up</button>
+        <p class="nlp-msg" aria-live="polite"></p>
+        <p class="nlp-fine">By subscribing you agree to receive promotional texts from Chani Kr Wigs Salon. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to unsubscribe. <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a></p>
+      </form>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var pop=document.getElementById('nlPop');if(!pop)return;
+  if(/book(\.html)?$/.test(location.pathname))return;
+  var KEY='ck_nl_pop',st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
+  if(!window.NL_PREVIEW&&(st.done||(st.closed&&Date.now()-st.closed<7*864e5)))return;
+  var v=pop.querySelector('video');
+  function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
+  function close(){pop.hidden=true;v.pause();if(!st.done)save({closed:Date.now()})}
+  setTimeout(function(){pop.hidden=false;v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})},5000);
+  pop.querySelector('.sale-pop-x').onclick=close;
+  pop.addEventListener('click',function(e){if(e.target===pop)close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)close()});
+  var f=pop.querySelector('.nlp-form'),msg=pop.querySelector('.nlp-msg');
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var main=document.querySelector('[data-form="subscribe"]');if(!main)return;
+    ['first','last','phone'].forEach(function(n){var a=main.querySelector('[name='+n+']');if(a)a.value=f.querySelector('[name='+n+']').value});
+    var em=main.querySelector('[name=email]');if(em)em.value='';
+    var m=main.querySelector('[data-sub-msg]');if(m)m.textContent='';
+    main.dispatchEvent(new Event('submit',{cancelable:true}));
+    var t=0,iv=setInterval(function(){t++;if(m&&m.textContent){msg.textContent=m.textContent;msg.className='nlp-msg '+(m.className||'');
+      if(m.className==='ok'){st.done=1;save({done:1});f.querySelector('button').disabled=true;setTimeout(close,2500)}clearInterval(iv)}else if(t>40)clearInterval(iv)},150);
+  });
+})();
+</script>
+</body>
+</html>

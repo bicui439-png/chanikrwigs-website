@@ -1,0 +1,114 @@
+{{HEAD}}<style>
+.coll .good{text-transform:none;font-size:17px;margin:-14px 0 26px}
+.coll .lines{display:grid;grid-template-columns:1fr 1fr;gap:14px 22px;margin:0 0 30px}
+.coll .lines div{border-top:1px solid var(--blush);padding-top:10px}
+.coll .lines b{display:block;text-transform:uppercase;letter-spacing:.08em;font-weight:600;margin-bottom:4px}
+.coll .lines span{font-size:15px;line-height:1.5}
+.cstrip{max-width:1100px;margin:-60px auto 110px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}
+.ct{flex:0 0 170px;aspect-ratio:3/4;overflow:hidden;display:block;scroll-snap-align:start;background:#eee}
+.ct img,.ct video{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}.ct:hover img{transform:scale(1.04)}
+@media(max-width:760px){.coll .lines{grid-template-columns:1fr}.cstrip{margin:-20px auto 80px}.ct{flex-basis:42%}}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){var vs=document.querySelectorAll('video[data-src]');
+if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.src=v.dataset.src;v.play()});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:0.3});
+vs.forEach(function(v){io.observe(v)})});
+</script></head>
+<body>
+{{HEADER}}<main>
+<section class="page-hero photo-bg" style="background-image:url('img/about-hero.webp')"><h1 class="section-title">Our collections</h1></section>
+<div class="sales-strip" data-sales hidden></div>
+<section class="colls marble">
+  <div class="brands" data-brands hidden><h2 class="section-title">Brands we carry</h2><div class="chips"></div></div>
+  <p class="lead">Every woman is different, so we carry seven brands. Come try them on, and we'll help you find the one that suits your style, your look and your budget. Don't see your color? We can usually get it for you.</p>
+  
+  <article class="coll" id="rina">
+    <img src="img/cust-3.webp" alt="A customer wearing a Rina wig" loading="lazy">
+    <div>
+      <div class="script">rina</div>
+      <h2>Our own collection, designed by Chani Kramer.</h2>
+      <p>Rina is the line we're proudest of: beautiful, natural wigs that are made to last. If you're choosing between collections, this is the one we recommend trying on first.</p>
+      <p class="good"><b>Best for:</b> a natural look that lasts, in the style that suits you.</p>
+      <div class="lines">
+        <div><b>Lace Top</b><span>A full lace top, with the hairline filled in to match yours. Our most natural part and hairline.</span></div>
+        <div><b>Skin Top</b><span>A classic silk top with no lace and a touch of baby hair at the front.</span></div>
+        <div><b>Feather</b><span>A lace top with every hair hand-sewn straight onto a super-soft stretch cap. It molds to your head and looks great down or up in a ponytail.</span></div>
+        <div><b>Elite</b><span>100% virgin hair, never colored or treated. Our top of the line.</span></div>
+      </div>
+      <a class="btn" href="book.html#consultation">Book a Rina consultation</a>
+    </div>
+  </article>
+  <div class="cstrip"><a class="ct" href="https://www.instagram.com/p/DF5fuWfoa5Q/" target="_blank" rel="noopener"><img src="img/cust-4.webp" alt="Customer in a Rina wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/reel/DRkJHW5iFyB/" target="_blank" rel="noopener" aria-label="Watch this Rina wig on Instagram"><video data-src="video/rina/rina-v1.mp4" poster="video/rina/rina-v1.jpg" muted loop playsinline preload="none"></video></a><a class="ct" href="https://www.instagram.com/reel/DGHKmkIoPDl/" target="_blank" rel="noopener"><img src="img/cust-6.webp" alt="Customer in a Rina wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/reel/CwAly7DP6Fv/" target="_blank" rel="noopener" aria-label="Watch this Rina wig on Instagram"><video data-src="video/rina/rina-v2.mp4" poster="video/rina/rina-v2.jpg" muted loop playsinline preload="none"></video></a><a class="ct" href="https://www.instagram.com/p/DE0IwrCsPYu/" target="_blank" rel="noopener"><img src="img/cust-7.webp" alt="Customer in a Rina wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/reel/C2u4eZyLoAA/" target="_blank" rel="noopener" aria-label="Watch this Rina wig on Instagram"><video data-src="video/rina/rina-v3.mp4" poster="video/rina/rina-v3.jpg" muted loop playsinline preload="none"></video></a><a class="ct" href="https://www.instagram.com/p/DRSLeljCOwj/" target="_blank" rel="noopener"><img src="img/cust-9.webp" alt="Customer in a Rina wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/reel/DF3Zm5HIxge/" target="_blank" rel="noopener" aria-label="Watch this Rina wig on Instagram"><video data-src="video/rina/rina-v4.mp4" poster="video/rina/rina-v4.jpg" muted loop playsinline preload="none"></video></a><a class="ct" href="https://www.instagram.com/reel/DfvVDHOzvFm/" target="_blank" rel="noopener"><img src="img/cust-10.webp" alt="Customer in a Rina wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/reel/DYKdkF7z4Gk/" target="_blank" rel="noopener" aria-label="Watch this Rina wig on Instagram"><video data-src="video/rina/rina-v5.mp4" poster="video/rina/rina-v5.jpg" muted loop playsinline preload="none"></video></a><a class="ct" href="https://www.instagram.com/reel/DFDefzwoLM1/" target="_blank" rel="noopener"><img src="img/cust-11.webp" alt="Customer in a Rina wig" loading="lazy"></a></div>
+  <article class="coll" id="naya">
+    <img src="video/naya/naya-photo.jpg" alt="A Naya wig at Chani Kramer Wigs Salon" loading="lazy">
+    <div>
+      <div class="script">naya</div>
+      <h2>Beautifully made. Beautifully priced.</h2>
+      <p>Naya is built like a Rina and designed by us, using a different hair grade. You get a very natural lace-top wig at a friendlier price, sold only at our salon.</p>
+      <p class="good"><b>Best for:</b> the look and feel of a lace top without stretching your budget.</p>
+      <a class="btn" href="book.html#consultation">Book a Naya consultation</a>
+    </div>
+  </article>
+  <div class="cstrip"><a class="ct" href="https://www.instagram.com/chanikr/" target="_blank" rel="noopener"><img src="img/naya-p2.webp" alt="Naya wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/reel/DboUql1hokd/" target="_blank" rel="noopener"><video data-src="video/naya/naya-1.mp4" poster="video/naya/naya-1.jpg" muted loop playsinline preload="none"></video></a><a class="ct" href="https://www.instagram.com/chanikr/" target="_blank" rel="noopener"><img src="img/naya-p3.webp" alt="Naya wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/p/DdRX-1doBni/" target="_blank" rel="noopener"><video data-src="video/naya/naya-2.mp4" poster="video/naya/naya-2.jpg" muted loop playsinline preload="none"></video></a><a class="ct" href="https://www.instagram.com/chanikr/" target="_blank" rel="noopener"><img src="img/naya-p4.webp" alt="Naya wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/reel/DfP4WxwTqNh/" target="_blank" rel="noopener"><video data-src="video/naya/naya-3.mp4" poster="video/naya/naya-3.jpg" muted loop playsinline preload="none"></video></a></div>
+  <article class="coll" id="nechami">
+    <img src="img/coll-nechami.webp" alt="A customer wearing a Nechami wig" loading="lazy">
+    <div>
+      <div class="script">nechami</div>
+      <h2>Virgin hair from Israel, ready to wear.</h2>
+      <p>An Israeli brand of 100% virgin-hair wigs, ready-made and very well priced. Choose from what we have in the salon, or we can order a piece in for you. Straight, wavy or curly, and they can be highlighted.</p>
+      <p class="good"><b>Best for:</b> a virgin-hair wig without waiting for a custom order.</p>
+      <a class="btn" href="book.html#consultation">Book a Nechami consultation</a>
+    </div>
+  </article>
+  
+  <article class="coll" id="rochi">
+    <img src="video/rochi/rochi-1.jpg" alt="A customer wearing a Rochi Lipsker wig" loading="lazy">
+    <div>
+      <div class="script">rochi lipsker</div>
+      <h2>Custom wigs from Israel, known for curls.</h2>
+      <p>Rochi Lipsker custom-makes her wigs in Israel. Customers love how natural her curls look, and she has visited our salon in person to help women choose.</p>
+      <p class="good"><b>Best for:</b> curly and textured wigs.</p>
+      <a class="btn" href="book.html#consultation">Book a consultation</a>
+    </div>
+  </article>
+  <div class="cstrip"><a class="ct" href="https://www.instagram.com/p/Bj04qLiHI2A/" target="_blank" rel="noopener"><img src="img/rochi-p1.webp" alt="Customer in a Rochi Lipsker wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/rochiwigs/" target="_blank" rel="noopener"><video data-src="video/rochi/rochi-2.mp4" poster="video/rochi/rochi-2.jpg" muted loop playsinline preload="none"></video></a><a class="ct" href="https://www.instagram.com/p/CTJAnO2MS5c/" target="_blank" rel="noopener"><img src="img/rochi-p2.webp" alt="Customer in a Rochi Lipsker wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/rochiwigs/" target="_blank" rel="noopener"><video data-src="video/rochi/rochi-3.mp4" poster="video/rochi/rochi-3.jpg" muted loop playsinline preload="none"></video></a><a class="ct" href="https://www.instagram.com/p/CLsRneTHaov/" target="_blank" rel="noopener"><img src="img/rochi-p3.webp" alt="Customer in a Rochi Lipsker wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/rochiwigs/" target="_blank" rel="noopener"><video data-src="video/rochi/rochi-4.mp4" poster="video/rochi/rochi-4.jpg" muted loop playsinline preload="none"></video></a><a class="ct" href="https://www.instagram.com/p/BqbB0N5nYsU/" target="_blank" rel="noopener"><img src="img/rochi-p4.webp" alt="Customer in a Rochi Lipsker wig" loading="lazy"></a></div>
+  <article class="coll" id="sary">
+    <img src="img/sary-1.webp" alt="A customer wearing a Sary wig" loading="lazy">
+    <div>
+      <div class="script">sary</div>
+      <h2>The wig you can count on.</h2>
+      <p>Sary is known for comfort. Many women say a Sary was the first truly comfortable wig they ever wore. We carry Sary full wigs and falls.</p>
+      <p class="good"><b>Best for:</b> all-day comfort at a great price.</p>
+      <a class="btn" href="book.html#consultation">Book a consultation</a>
+    </div>
+  </article>
+  <div class="cstrip"><a class="ct" href="https://www.instagram.com/p/CBb5-Xpn7gw/" target="_blank" rel="noopener"><img src="img/sary-2.webp" alt="Customer in a Sary wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/p/B__V6qvA2iT/" target="_blank" rel="noopener" aria-label="Watch this Sary wig on Instagram"><video data-src="video/sary/sary-v1.mp4" poster="video/sary/sary-v1.jpg" muted loop playsinline preload="none"></video></a><a class="ct" href="https://www.instagram.com/p/B6HPXeBnXn0/" target="_blank" rel="noopener"><img src="img/sary-3.webp" alt="Customer in a Sary wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/p/CMN6c21AXuo/" target="_blank" rel="noopener" aria-label="Watch this Sary wig on Instagram"><video data-src="video/sary/sary-v2.mp4" poster="video/sary/sary-v2.jpg" muted loop playsinline preload="none"></video></a><a class="ct" href="https://www.instagram.com/p/CD7tBb7Hd01/" target="_blank" rel="noopener"><img src="img/sary-4.webp" alt="Customer in a Sary wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/p/B74oV0onHUT/" target="_blank" rel="noopener" aria-label="Watch this Sary wig on Instagram"><video data-src="video/sary/sary-v3.mp4" poster="video/sary/sary-v3.jpg" muted loop playsinline preload="none"></video></a><a class="ct" href="https://www.instagram.com/p/BviDrCugXVZ/" target="_blank" rel="noopener"><img src="img/sary-5.webp" alt="Customer in a Sary wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/p/B0OwojRntSF/" target="_blank" rel="noopener" aria-label="Watch this Sary wig on Instagram"><video data-src="video/sary/sary-v4.mp4" poster="video/sary/sary-v4.jpg" muted loop playsinline preload="none"></video></a><a class="ct" href="https://www.instagram.com/p/B-IqMR2H7F6/" target="_blank" rel="noopener"><img src="img/sary-6.webp" alt="Customer in a Sary wig" loading="lazy"></a></div>
+  <article class="coll" id="bk">
+    <img src="img/bk-1.jpg" alt="A customer wearing a BK wig" loading="lazy">
+    <div>
+      <div class="script">bk wigs</div>
+      <h2>Handmade in Israel, one of a kind.</h2>
+      <p>BK, by Breindy Kaminer, is one of Israel's top wig brands. Every wig is handmade with its own hair blend, so no two are exactly alike. Customers love the silky hair and the natural hairline.</p>
+      <p class="good"><b>Best for:</b> a very natural look that holds a style.</p>
+      <a class="btn" href="book.html#consultation">Book a consultation</a>
+    </div>
+  </article>
+  <div class="cstrip"><a class="ct" href="https://www.instagram.com/p/BqGfC7UnKF_/" target="_blank" rel="noopener"><img src="img/bk-2.jpg" alt="Customer in a BK wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/p/BclHTrmnM1e/" target="_blank" rel="noopener"><img src="img/bk-3.jpg" alt="Customer in a BK wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/p/BQLogPoBW7L/" target="_blank" rel="noopener"><img src="img/bk-4.jpg" alt="Customer in a BK wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/p/BP8Vqm4hwMX/" target="_blank" rel="noopener"><img src="img/bk-5.jpg" alt="Customer in a BK wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/p/BSKER7MjdbP/" target="_blank" rel="noopener"><img src="img/bk-6.jpg" alt="Customer in a BK wig" loading="lazy"></a></div>
+  <article class="coll" id="zahava">
+    <img src="img/zahava-1.jpg" alt="A customer wearing a red Zahava wig" loading="lazy">
+    <div>
+      <div class="script">zahava</div>
+      <h2>The place for red hair.</h2>
+      <p>Zahava makes European-hair wigs in any length, color and style, with coloring done in-house. When a customer wants red, Zahava is where we go.</p>
+      <p class="good"><b>Best for:</b> red and custom colors.</p>
+      <a class="btn" href="book.html#consultation">Book a consultation</a>
+    </div>
+  </article>
+  <div class="cstrip"><a class="ct" href="https://www.instagram.com/thezahavawig_/" target="_blank" rel="noopener"><img src="img/zahava-2.jpg" alt="Customer in a Zahava wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/thezahavawig_/" target="_blank" rel="noopener"><img src="img/zahava-3.jpg" alt="Customer in a Zahava wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/thezahavawig_/" target="_blank" rel="noopener"><img src="img/zahava-4.jpg" alt="Customer in a Zahava wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/thezahavawig_/" target="_blank" rel="noopener"><img src="img/zahava-5.jpg" alt="Customer in a Zahava wig" loading="lazy"></a><a class="ct" href="https://www.instagram.com/thezahavawig_/" target="_blank" rel="noopener"><img src="img/zahava-6.jpg" alt="Customer in a Zahava wig" loading="lazy"></a></div>
+</section>
+<div class="marquee" aria-hidden="true"><div class="track"><span>Beautifully made. Beautifully priced.</span><span>Beautifully made. Beautifully priced.</span><span>Beautifully made. Beautifully priced.</span><span>Beautifully made. Beautifully priced.</span><span>Beautifully made. Beautifully priced.</span><span>Beautifully made. Beautifully priced.</span><span>Beautifully made. Beautifully priced.</span><span>Beautifully made. Beautifully priced.</span><span>Beautifully made. Beautifully priced.</span><span>Beautifully made. Beautifully priced.</span><span>Beautifully made. Beautifully priced.</span><span>Beautifully made. Beautifully priced.</span></div></div>
+
+</main>
+{{FOOTER}}</body>
+</html>

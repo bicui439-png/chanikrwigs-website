@@ -26,7 +26,7 @@ def head(title, desc):
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261202a">
+<link rel="stylesheet" href="css/site.css?v=20261203a">
 </head>
 <body>
 """
@@ -146,8 +146,8 @@ def footer():
   <form class="chat-who" data-chat-who><p>So we can answer you by text too, please tell us:</p><input name="first" placeholder="First name" autocomplete="given-name" required maxlength="40"><input name="phone" type="tel" placeholder="Mobile phone" autocomplete="tel" required maxlength="20"><input name="email" type="email" placeholder="Email (optional)" autocomplete="email" maxlength="120"><button>Start chat</button><p class="fine">We'll also text our answers to your phone (and email them if you add your email). Msg &amp; data rates may apply. <a href="terms-conditions/">Terms</a> &middot; <a href="privacy-policy-2/">Privacy</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261202a"></script>
-<script src="js/live.js?v=20261202a"></script>
+<script src="js/site.js?v=20261203a"></script>
+<script src="js/live.js?v=20261203a"></script>
 """
 
 
@@ -168,94 +168,21 @@ TESTIMONIALS = [
 ]
 
 
+HOME_TITLE = "Chani Kramer Wigs Salon | Brooklyn"
+HOME_DESC = "A boutique wig salon in Brooklyn. New wigs, repairs, wash & set and styling. Book your appointment online."
+
+
+def page_from(name, title, desc, active):
+    """Page kept as an HTML template in src/: shared head, header and footer are filled in at build time."""
+    t = (Path(__file__).parent / "src" / f"{name}.html").read_text(encoding="utf-8")
+    h = head(title, desc)
+    return (t.replace("{{HEAD}}", h[:h.index("</head>")])
+             .replace("{{HEADER}}", header(active))
+             .replace("{{FOOTER}}", footer()))
+
+
 def home():
-    import json
-    reels = json.loads((Path(__file__).parent / "looks.json").read_text())
-    looks = "".join(
-        f'<a class="look" href="https://www.instagram.com/reel/{rid}/" target="_blank" rel="noopener" aria-label="Watch this look on Instagram"><img src="img/look-{i}.webp" alt="Customer wearing her new wig" loading="lazy"><span class="play"></span></a>'
-        for i, rid in enumerate(reels, 1)
-    )
-    testi = "".join(
-        f'<div class="testimonial{" on" if i == 0 else ""}"><p>{t}</p><div class="name">{n}</div></div>'
-        for i, (t, n) in enumerate(TESTIMONIALS)
-    )
-    stats = [("93", "%", "Repeat clients"), ("2000", "+", "Satisfied customers in 2023"), ("32", "", "Years combined experience"),
-             ("15", "", "Wig companies"), ("100", "%", "Satisfaction"), ("1", "", "Woman at a time")]
-    stats_html = "".join(
-        f'<div class="stat"><div class="n" data-count="{v}" data-suffix="{s}">0{s}</div><div class="l">{l}</div></div>' for v, s, l in stats
-    )
-    return (head("Chani Kramer Wigs Salon | Brooklyn", "A boutique wig salon in Brooklyn. New wigs, repairs, wash & set and styling. Book your appointment online.")
-        + header("home")
-        + f"""<main>
-<section class="hero photo-bg" style="background-image:url('img/hero-lounge.webp')">
-  <div class="script">it&rsquo;s fun, it&rsquo;s chic</div>
-  <h1 class="display">It&rsquo;s the Chani K experience</h1>
-  <a class="btn big light" href="book.html">Book an appointment</a>
-</section>
-
-<div class="sales-strip" data-sales hidden></div>
-
-<section class="intro marble">
-  <div class="inner">
-    <img class="quote" src="img/quote.svg" alt="">
-    <h2>Where wig care is self-care.</h2>
-    <p>A warm and welcoming place, where styles and smiles are formed.</p>
-    <a class="btn" href="book.html">Visit our salon</a>
-  </div>
-</section>
-
-{marquee("A wig doesn&rsquo;t make the woman, but a good wig definitely helps.")}
-
-<section class="looks">
-  <div class="head"><h2 class="section-title">Discover why 93% of our customers keep coming back for more.</h2></div>
-  <div class="carousel" data-carousel>
-    <button class="arrow prev" aria-label="Previous">&#8249;</button>
-    <div class="viewport"><div class="strip">{looks}</div></div>
-    <button class="arrow next" aria-label="Next">&#8250;</button>
-  </div>
-  <div class="cta"><a class="btn" href="{IG_LINK}" target="_blank" rel="noopener">Visit our Instagram</a></div>
-</section>
-
-<section class="beauty photo-bg" style="background-image:url('img/hero-station.webp')">
-  <div class="script">beauty is in the eye of the beholder.</div>
-  <p>At Chani Kramer Wigs, we want you to see your beauty every time you look in the mirror.</p>
-</section>
-
-<section class="testimonials marble m1">
-  <div class="slider" data-testimonials>
-    <button class="arrow prev" aria-label="Previous review">&#8249;</button>
-    {testi}
-    <img class="quote" src="img/quote.svg" alt="">
-    <button class="arrow next" aria-label="Next review">&#8250;</button>
-  </div>
-</section>
-<div class="after-testimonials"><a class="btn" href="book.html">Visit our salon</a> <a class="link-google" href="https://www.google.com/maps?cid=11406666481372628110" target="_blank" rel="noopener">Read our reviews on Google &rarr;</a></div>
-
-<section class="help"><h2 class="section-title">How can we help you today?</h2></section>
-<section class="services">
-  <div class="grid">
-    <a class="service" href="book.html#consultation"><div class="num">01</div><div class="t">Buy a new wig.<br>Buy a new look.</div><span class="go">Book a consultation</span></a>
-    <a class="service" href="book.html#repair"><div class="num">02</div><div class="t">Repair a wig.<br>Repair a dream.</div><span class="go">Book a repair</span></a>
-    <a class="service" href="book.html#wash-set"><div class="num">03</div><div class="t">Style a wig.<br>Style a vision.</div><span class="go">Book a wash &amp; set</span></a>
-  </div>
-</section>
-
-<section class="about-stats">
-  <h2 class="section-title">About us</h2>
-  <div class="stats">{stats_html}</div>
-  <div class="cta"><a class="btn" href="book.html">Visit our salon</a></div>
-</section>
-
-<section class="contact marble m3" id="contact">
-  <h2 class="section-title">Contact us</h2>
-  <div class="grid">
-    <div class="framed"><img src="img/contact.webp" alt="The salon lounge" loading="lazy"></div>
-    {CONTACT_FORM}
-  </div>
-</section>
-</main>
-"""
-        + footer() + "</body>\n</html>\n")
+    return page_from("home", HOME_TITLE, HOME_DESC, "home")
 
 
 def about():
@@ -371,45 +298,13 @@ def book():
 </div>
 </main>
 """
-        + footer() + '<script src="js/book.js?v=20261202a"></script>\n</body>\n</html>\n')
+        + footer() + '<script src="js/book.js?v=20261203a"></script>\n</body>\n</html>\n')
 
 
 
 def collections():
-    cards = [
-        ("rina", "Rina", "coll-rina.webp", "Our signature collection.",
-         "Rina is the line we're proudest of: beautiful, natural wigs that are made to last. If you're choosing between collections, this is the one we recommend trying on first.",
-         "Book a Rina consultation"),
-        ("naya", "Naya", "naya.webp", "Beautifully made. Beautifully priced.",
-         "Very natural lace-top wigs at a friendlier price. Naya is for the woman who wants the look and feel of a lace top without stretching her budget.",
-         "Book a Naya consultation"),
-        ("nechami", "Nechami", "coll-nechami.webp", "Virgin hair from Israel, ready to wear.",
-         "Ready-made virgin-hair wigs from Israel, very well priced. Choose from what we have in the salon, or we can order a piece in for you.",
-         "Book a Nechami consultation"),
-    ]
-    body = "".join(f"""
-  <article class="coll" id="{k}">
-    <img src="img/{img}" alt="A customer wearing a {name} wig" loading="lazy">
-    <div>
-      <div class="script">{name.lower()}</div>
-      <h2>{tag}</h2>
-      <p>{txt}</p>
-      <a class="btn" href="book.html#consultation">{cta}</a>
-    </div>
-  </article>""" for k, name, img, tag, txt, cta in cards)
-    return (head("Wig collections | Chani Kramer Wigs Salon", "Rina, Naya and Nechami wigs at Chani Kramer Wigs Salon in Brooklyn.")
-        + header("collections")
-        + f"""<main>
-<section class="page-hero photo-bg" style="background-image:url('img/about-hero.webp')"><h1 class="section-title">Our collections</h1></section>
-<div class="sales-strip" data-sales hidden></div>
-<section class="colls marble">
-  <div class="brands" data-brands hidden><h2 class="section-title">Brands we carry</h2><div class="chips"></div></div>
-  <p class="lead">Every woman is different, so we carry more than one line. Come try them on, and we'll help you find the one that suits your style, your look and your budget. Don't see your color? We can usually get it for you.</p>
-  {body}
-</section>
-{marquee("Beautifully made. Beautifully priced.")}
-</main>
-""" + footer() + "</body>\n</html>\n")
+    return page_from("collections", "Wig collections | Chani Kramer Wigs Salon",
+                     "Rina, Naya, Nechami, Rochi Lipsker, Sary, BK and Zahava wigs at Chani Kramer Wigs Salon in Brooklyn.", "collections")
 
 
 def kallah():
@@ -452,7 +347,7 @@ FAQS = [
     ("How do I book an appointment?", 'Book online on our <a href="book.html">booking page</a>, or call or WhatsApp us at 718-676-6003. Our assistant answers 24 hours a day, so you never wait on hold.'),
     ("What are your opening hours?", 'Our hours change with the season and the holidays. The <a href="book.html">booking page</a> always shows the days and times we\'re open.'),
     ("How does Wash &amp; Set drop-off work?", "Please drop off your wig 3 business days before your appointment. You can drop it off any time, day or night, through the mail slot in our door. Just attach your name, phone number and instructions."),
-    ("Which wigs do you carry?", 'We carry <a href="collections.html#rina">Rina</a>, <a href="collections.html#naya">Naya</a> and <a href="collections.html#nechami">Nechami</a>, plus wigs from other companies. Come try them on at a consultation.'),
+    ("Which wigs do you carry?", 'We carry <a href="collections.html#rina">Rina</a>, <a href="collections.html#naya">Naya</a>, <a href="collections.html#nechami">Nechami</a>, <a href="collections.html#rochi">Rochi Lipsker</a>, <a href="collections.html#sary">Sary</a>, <a href="collections.html#bk">BK</a> and <a href="collections.html#zahava">Zahava</a>. Come try them on at a consultation.'),
     ("What if the color I want isn't in the salon?", "We carry a big variety of stock, and we can usually get a color for you even if it isn't in the salon. Just ask."),
     ("How does paying for a new wig work?", "You put down a deposit to hold your wig. The balance is paid when your wig is cut."),
     ("Do you repair wigs?", 'Yes. <a href="book.html#repair">Book a repair</a> and tell us what needs fixing, and we\'ll take care of it.'),
