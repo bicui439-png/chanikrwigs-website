@@ -142,21 +142,55 @@ window.salonApi = async function (path, opts = {}) {
   const history = [];
   // Who she is: first name + mobile (+ optional email). Asked once before the first message
   // so the salon system files the chat under her customer profile and texts/emails the answer.
-  const who = box.querySelector("[data-chat-who]");
+  const who = box.querySelector("[data-chat-who]"), codeForm = box.querySelector("[data-chat-code]");
   let me = null; try { me = JSON.parse(localStorage.getItem("chat_who") || "null"); } catch {}
-  const showChat = () => { who.hidden = true; form.hidden = false; };
-  if (me && me.phone) showChat();
-  who.addEventListener("submit", e => {
+  const save = () => { try { localStorage.setItem("chat_who", JSON.stringify(me)); } catch {} };
+  const verified = () => me && me.phone && me.token && me.exp > Date.now();
+  const show = step => { who.hidden = step !== "who"; codeForm.hidden = step !== "code"; form.hidden = step !== "chat"; };
+  if (verified()) show("chat");
+  else if (me && me.phone && me.pending) { show("code"); }
+  const sendCode = async () => {
+    const msg = codeForm.querySelector("[data-code-msg]");
+    try {
+      await salonApi("/chat/verify-start", { body: { phone: me.phone, first_name: me.first_name, website: who.website ? who.website.value || null : null } });
+      msg.textContent = `We texted a 6-digit code to (${me.phone.slice(0,3)}) ${me.phone.slice(3,6)}-${me.phone.slice(6)}. Please enter it:`;
+      me.pending = true; save(); show("code"); codeForm.code.value = ""; codeForm.code.focus();
+    } catch (ex) {
+      if (ex && ex.status === 400) { show("who"); who.phone.setCustomValidity(ex.message); who.phone.reportValidity(); return; }
+      // System unreachable: let her chat anyway (answers on screen only).
+      me.pending = false; save(); show("chat"); add("bot", `Thanks, ${esc(me.first_name)}! What can I help you with?`); form.message.focus();
+    }
+  };
+  who.addEventListener("submit", async e => {
     e.preventDefault();
     const digits = who.phone.value.replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
     if (digits.length !== 10) { who.phone.setCustomValidity("Please enter a 10-digit US mobile number"); who.phone.reportValidity(); return; }
     me = { first_name: who.first.value.trim(), phone: digits, email: who.email.value.trim() || null };
-    try { localStorage.setItem("chat_who", JSON.stringify(me)); } catch {}
-    showChat(); add("bot", `Thanks, ${esc(me.first_name)}! What can I help you with?`); form.message.focus();
+    save();
+    if (!window.SITE || !SITE.live) { show("chat"); add("bot", `Thanks, ${esc(me.first_name)}! What can I help you with?`); return; }
+    const b = who.querySelector("button"); b.disabled = true; await sendCode(); b.disabled = false;
+  });
+  codeForm.addEventListener("submit", async e => {
+    e.preventDefault();
+    const msg = codeForm.querySelector("[data-code-msg]"), b = codeForm.querySelector("button");
+    b.disabled = true;
+    try {
+      const r = await salonApi("/chat/verify-check", { body: { phone: me.phone, code: codeForm.code.value.trim() } });
+      me.token = r.token; me.exp = Date.now() + (r.expires_in_hours || 24) * 3600e3 - 60e3; me.pending = false; save();
+      show("chat"); add("bot", `Thanks, ${esc(me.first_name)}! You're verified. What can I help you with?`); form.message.focus();
+    } catch (ex) {
+      msg.textContent = (ex && ex.message && !/^HTTP/.test(ex.message)) ? ex.message : "Something went wrong. Please try again.";
+    }
+    b.disabled = false;
+  });
+  codeForm.querySelector("[data-code-resend]").addEventListener("click", e => { e.preventDefault(); sendCode(); });
+  codeForm.querySelector("[data-code-change]").addEventListener("click", e => {
+    e.preventDefault(); me = null; try { localStorage.removeItem("chat_who"); } catch {}
+    show("who"); who.phone.value = ""; who.phone.focus();
   });
   who.phone.addEventListener("input", () => who.phone.setCustomValidity(""));
   const add = (cls, html) => { const d = document.createElement("div"); d.className = "msg " + cls; d.innerHTML = html; log.appendChild(d); log.scrollTop = log.scrollHeight; return d; };
-  open.addEventListener("click", () => { box.hidden = false; open.hidden = true; (form.hidden ? who.first : form.message).focus(); });
+  open.addEventListener("click", () => { box.hidden = false; open.hidden = true; (!form.hidden ? form.message : !codeForm.hidden ? codeForm.code : who.first).focus(); });
   box.querySelector("[data-chat-close]").addEventListener("click", () => { box.hidden = true; open.hidden = false; });
   form.addEventListener("submit", async e => {
     e.preventDefault();
@@ -168,7 +202,8 @@ window.salonApi = async function (path, opts = {}) {
       if (!window.SITE || !SITE.live) reply = "Preview only: on the live site the salon's assistant answers here.";
       else {
         const r = await salonApi("/chat", { body: { message: text, session_id: sid, history: history.slice(-8), website: form.website.value || null,
-          first_name: me && me.first_name, phone: me && me.phone, email: me && me.email } });
+          first_name: me && me.first_name, phone: me && me.phone, email: me && me.email,
+          verify_token: verified() ? me.token : null } });
         reply = r.reply;
       }
     } catch (ex) {
