@@ -403,3 +403,6 @@ button{font:inherit;cursor:pointer}
 .chat-who .fine{font-size:11px;color:#8a7a75}
 
 
+.modal .map{margin-top:18px}
+.modal .map iframe{width:100%;height:220px;border:0;display:block;filter:grayscale(.2)}
+.modal .link-dir{display:inline-block;margin-top:8px;font-size:14px;text-decoration:underline}
