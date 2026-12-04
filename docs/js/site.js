@@ -99,10 +99,7 @@ window.SITE = window.SITE || {
     return { ok: true };
   };
 
-  // TEST SWITCH: the new contact form runs only on chanikrwigs.com/?test=1 (kept for the visit)
-  // until Abe approves it; everyone else keeps the old email-only form.
-  try { if (/[?&]test=1\b/.test(location.search)) sessionStorage.setItem('ck_test', '1'); } catch {}
-  try { SITE.newForms = sessionStorage.getItem('ck_test') === '1'; } catch { SITE.newForms = false; }
+  SITE.newForms = true; // new contact form + booking retry, live for everyone since Dec 4, 2026
   if (SITE.newForms) {
   // Contact form -> the salon system. She confirms her mobile with a texted 6-digit code
   // (same check as the chat bubble, and the same saved token), then the message goes to
@@ -179,21 +176,5 @@ window.SITE = window.SITE || {
       } finally { sendBtn.disabled = false; }
     });
   });
-  } else {
-  $$('[data-form="contact"]').forEach(f => f.addEventListener("submit", async e => {
-    e.preventDefault();
-    const note = $(".note", f);
-    const data = Object.fromEntries(new FormData(f));
-    if (!data.name || !data.phone || !data.message) { note.textContent = "Please fill in your name, phone and message."; return; }
-    try {
-      const r = await sendForm("contact", data);
-      note.textContent = r.preview
-        ? "Preview only: this message was not sent. On the live site it goes to the salon."
-        : "Thank you! We'll get back to you soon.";
-      if (!r.preview) f.reset();
-    } catch {
-      note.textContent = "Sorry, that didn't go through. Please call or WhatsApp us at 718-676-6003.";
-    }
-  }));
   }
 })();
