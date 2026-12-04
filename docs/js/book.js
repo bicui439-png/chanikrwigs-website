@@ -42,10 +42,10 @@
   let recheck = null;
   const ready = (async () => {
     if (!SITE.live) return;
-    if (await tryLive(3, 12000)) return;
+    if (SITE.newForms ? await tryLive(3, 12000) : await tryLive(1, 6000)) return;
     state.mode = "request";
     if (note) note.textContent = "Pick your preferred day and time, and we'll text you to confirm.";
-    recheck = setInterval(async () => {
+    if (SITE.newForms) recheck = setInterval(async () => {
       if (state.mode !== "request") { clearInterval(recheck); return; }
       if (await tryLive(1, 10000)) { clearInterval(recheck); backToLive(); }
     }, 20000);
@@ -223,7 +223,7 @@
     const when = `${fmtDate(state.date)} at ${fmtTime(state.time)}`;
     try {
       if (state.mode === "live") {
-        const result = await salonApi("/book", { timeout: 30000, body: {
+        const result = await salonApi("/book", { timeout: SITE.newForms ? 30000 : 10000, body: {
           service: svc.system,
           datetime: `${iso(state.date)}T${pad(Math.floor(state.time / 60))}:${pad(state.time % 60)}`,
           first_name: data.first, last_name: data.last, phone: data.phone,
@@ -243,7 +243,7 @@
         $("[data-done-text]").innerHTML = `You're booked for <b>${svc.name}</b> on <b>${when}</b>.` +
           " We'll text you a confirmation." + dropoffLine();
       } else {
-        if (await tryLive(1, 10000)) { clearInterval(recheck); backToLive(); return; }
+        if (SITE.newForms && await tryLive(1, 10000)) { clearInterval(recheck); backToLive(); return; }
         const r = await sendForm("booking-request", { service: svc.name, date: iso(state.date), time: fmtTime(state.time),
           first: data.first, last: data.last, phone: data.phone, email: data.email || "", notes: data.notes || "",
           heard_from: data.heard_from, promotions: data.promos === "yes" ? "YES" : "no" });
