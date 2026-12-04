@@ -99,19 +99,79 @@ window.SITE = window.SITE || {
     return { ok: true };
   };
 
-  $$('[data-form="contact"]').forEach(f => f.addEventListener("submit", async e => {
-    e.preventDefault();
-    const note = $(".note", f);
-    const data = Object.fromEntries(new FormData(f));
-    if (!data.name || !data.phone || !data.message) { note.textContent = "Please fill in your name, phone and message."; return; }
-    try {
-      const r = await sendForm("contact", data);
-      note.textContent = r.preview
-        ? "Preview only: this message was not sent. On the live site it goes to the salon."
-        : "Thank you! We'll get back to you soon.";
-      if (!r.preview) f.reset();
-    } catch {
-      note.textContent = "Sorry, that didn't go through. Please call or WhatsApp us at 718-676-6003.";
-    }
-  }));
+  // Contact form -> the salon system. She confirms her mobile with a texted 6-digit code
+  // (same check as the chat bubble, and the same saved token), then the message goes to
+  // POST /website/chat: the system finds or creates her customer profile, files the message
+  // there and in the Inbox, and texts her the assistant's first answer. An email copy still
+  // goes to chani@ (Web3Forms) as a safety net. If the system can't be reached, email only.
+  const cleanPhone = v => (v || "").replace(/\D/g, "").replace(/^1(?=\d{10}$)/, "");
+  const chatWho = () => { try { return JSON.parse(localStorage.getItem("chat_who") || "null"); } catch { return null; } };
+  const tokenFor = phone => { const w = chatWho(); return w && w.phone === phone && w.token && w.exp > Date.now() ? w.token : null; };
+  const saveToken = (data, r) => { try { localStorage.setItem("chat_who", JSON.stringify({ first_name: data.first, phone: data.phoneDigits, email: data.email || null,
+    token: r.token, exp: Date.now() + (r.expires_in_hours || 24) * 3600e3 - 60e3, pending: false })); } catch {} };
+
+  async function fileInSystem(data, token) {
+    const r = await salonApi("/chat", { timeout: 30000, body: {
+      message: (`[Website contact form] ${data.message}`).slice(0, 790), session_id: "contact-" + Date.now(), history: [],
+      first_name: data.first, phone: data.phoneDigits, email: data.email || null, verify_token: token, website: null } });
+    return r && r.reply;
+  }
+  async function emailCopy(data, filed) {
+    try { await sendForm("contact", { name: data.name, email: data.email || "", phone: data.phone, message: data.message,
+      filed_in_salon_system: filed ? "YES (customer profile + Inbox)" : "NO - please add her by hand" }); } catch {}
+  }
+
+  $$('[data-form="contact"]').forEach(f => {
+    const note = $(".note", f), sendBtn = $('button[type="submit"]', f);
+    // the code row is added here so every page's form gets it without touching the page HTML
+    const codeRow = document.createElement("div");
+    codeRow.className = "row"; codeRow.hidden = true;
+    codeRow.innerHTML = '<input name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" placeholder="6-digit code we texted you">';
+    $(".actions", f).before(codeRow);
+    let pending = null; // the message waiting for its code
+    if (f.message) f.message.maxLength = 760; // the salon system takes up to 800 characters
+
+    const done = async (data, token) => {
+      let filed = false, reply = null;
+      try { reply = await fileInSystem(data, token); filed = true; } catch {}
+      await emailCopy(data, filed);
+      note.textContent = filed ? "Thank you! Your message is with the salon. We've texted you our first answer."
+                               : "Thank you! We'll get back to you soon.";
+      f.reset(); codeRow.hidden = true; pending = null; sendBtn.textContent = "Send";
+    };
+
+    f.addEventListener("submit", async e => {
+      e.preventDefault();
+      sendBtn.disabled = true;
+      try {
+        if (pending) { // step 2: check the code
+          const code = (f.code.value || "").trim();
+          if (!/^\d{6}$/.test(code)) { note.textContent = "Please enter the 6-digit code we texted you."; return; }
+          let r;
+          try { r = await salonApi("/chat/verify-check", { body: { phone: pending.phoneDigits, code } }); }
+          catch (ex) { note.textContent = (ex && ex.message && !/^HTTP/.test(ex.message)) ? ex.message : "That code didn't work. Please try again."; return; }
+          saveToken(pending, r); await done(pending, r.token); return;
+        }
+        const data = Object.fromEntries(new FormData(f));
+        if (!data.name || !data.phone || !data.message) { note.textContent = "Please fill in your name, phone and message."; return; }
+        data.phoneDigits = cleanPhone(data.phone);
+        if (data.phoneDigits.length !== 10) { note.textContent = "Please enter a 10-digit US mobile number."; return; }
+        data.first = data.name.trim().split(/\s+/)[0];
+        if (!SITE.live) { note.textContent = "Preview only: this message was not sent. On the live site it goes into the salon system."; return; }
+        const token = tokenFor(data.phoneDigits);
+        if (token) { await done(data, token); return; } // already confirmed this mobile in the last 24 h
+        try {
+          await salonApi("/chat/verify-start", { body: { phone: data.phoneDigits, first_name: data.first, website: null } });
+        } catch (ex) {
+          if (ex && ex.status === 400) { note.textContent = ex.message; return; }
+          // salon system unreachable: email only, as before
+          await emailCopy(data, false);
+          note.textContent = "Thank you! We'll get back to you soon."; f.reset(); return;
+        }
+        pending = data; codeRow.hidden = false; f.code.value = ""; f.code.focus();
+        sendBtn.textContent = "Confirm & send";
+        note.textContent = `To make sure we reach you, we texted a 6-digit code to (${data.phoneDigits.slice(0,3)}) ${data.phoneDigits.slice(3,6)}-${data.phoneDigits.slice(6)}. Enter it above.`;
+      } finally { sendBtn.disabled = false; }
+    });
+  });
 })();

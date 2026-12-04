@@ -23,20 +23,32 @@
   const note = $("[data-preview-note]");
 
   // ---------- which mode are we in? ----------
+  // The system can be slow to wake up, so try a few times before falling back. Even in
+  // REQUEST mode it keeps checking in the background and switches to LIVE as soon as it answers.
+  const goLive = list => {
+    for (const s of list || []) {
+      const key = Object.keys(SERVICES).find(k => SERVICES[k].system === s.name);
+      if (key) SERVICES[key].dropoff = !!s.dropoff_required;
+    }
+    state.mode = "live";
+    if (note) note.textContent = "Times shown are live from our salon calendar.";
+  };
+  const tryLive = async (tries, timeout) => {
+    for (let i = 0; i < tries; i++) {
+      try { goLive(await salonApi("/services", { timeout })); return true; } catch {}
+    }
+    return false;
+  };
+  let recheck = null;
   const ready = (async () => {
     if (!SITE.live) return;
-    try {
-      const list = await salonApi("/services", { timeout: 6000 });
-      for (const s of list || []) {
-        const key = Object.keys(SERVICES).find(k => SERVICES[k].system === s.name);
-        if (key) SERVICES[key].dropoff = !!s.dropoff_required;
-      }
-      state.mode = "live";
-      if (note) note.textContent = "Times shown are live from our salon calendar.";
-    } catch {
-      state.mode = "request";
-      if (note) note.textContent = "Pick your preferred day and time, and we'll text you to confirm.";
-    }
+    if (await tryLive(3, 12000)) return;
+    state.mode = "request";
+    if (note) note.textContent = "Pick your preferred day and time, and we'll text you to confirm.";
+    recheck = setInterval(async () => {
+      if (state.mode !== "request") { clearInterval(recheck); return; }
+      if (await tryLive(1, 10000)) { clearInterval(recheck); backToLive(); }
+    }, 20000);
   })();
 
   // ---------- helpers ----------
@@ -149,6 +161,18 @@
     });
   }
 
+  // The calendar came back while she was on the backup form: show the real open times instead.
+  function backToLive() {
+    const onPanel = (+($(".panel.on") || {}).dataset?.panel) || 1;
+    closedDays.clear(); lastBookable = null;
+    if (onPanel >= 2 && state.service) {
+      state.time = null; $('[data-next="3"]').disabled = true; $("[data-times]").innerHTML = "";
+      showStep(2); renderMonth().then(() => { if (state.date && !isClosed(state.date)) pickDate(state.date); });
+      const err = $("[data-err]"); if (err) err.textContent = "";
+      if (note) note.textContent = "Our live calendar is back. Please pick from the open times.";
+    }
+  }
+
   // ---------- step 3: details ----------
   function dropoffLine() {
     if (!SERVICES[state.service].dropoff) return "";
@@ -199,7 +223,7 @@
     const when = `${fmtDate(state.date)} at ${fmtTime(state.time)}`;
     try {
       if (state.mode === "live") {
-        const result = await salonApi("/book", { body: {
+        const result = await salonApi("/book", { timeout: 30000, body: {
           service: svc.system,
           datetime: `${iso(state.date)}T${pad(Math.floor(state.time / 60))}:${pad(state.time % 60)}`,
           first_name: data.first, last_name: data.last, phone: data.phone,
@@ -219,6 +243,7 @@
         $("[data-done-text]").innerHTML = `You're booked for <b>${svc.name}</b> on <b>${when}</b>.` +
           " We'll text you a confirmation." + dropoffLine();
       } else {
+        if (await tryLive(1, 10000)) { clearInterval(recheck); backToLive(); return; }
         const r = await sendForm("booking-request", { service: svc.name, date: iso(state.date), time: fmtTime(state.time),
           first: data.first, last: data.last, phone: data.phone, email: data.email || "", notes: data.notes || "",
           heard_from: data.heard_from, promotions: data.promos === "yes" ? "YES" : "no" });
