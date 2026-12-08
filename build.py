@@ -408,7 +408,7 @@ WIGCARE_PRODUCTS = [
     ("Wig Brush", "$15", "Our Chani Kramer vent brush &mdash; the one we use in the salon. Detangles gently without frizz or pulling.",
      "Hold the hair in your hand and brush from the ends first, then work your way up. Never brush hard from the top down."),
     ("Macadamia Deep Repair Masque", "$35", "A rich wash-day treatment (16 oz) that keeps the hair soft, shiny and manageable between washes.",
-     "After shampoo, smooth it through the lengths and ends, leave it for a few minutes, then rinse well. Keep it off the lace and the part."),
+     "After shampoo, smooth it through the lengths and ends, leave it for a few minutes, then rinse well. Keep it off the lace and the part. For in-between days we also carry the Macadamia Weightless Repair Leave-In Conditioning Mist &mdash; a light spray on the lengths for shine and softness."),
     ("Wax Stick", "$10", "Our own Chani Kramer wax stick. Smooths flyaways at the part and hairline for a sleek, fresh-from-the-salon finish.",
      "Glide it lightly along the part or over any flyaways, then smooth with your finger. A little goes a long way."),
 ]
