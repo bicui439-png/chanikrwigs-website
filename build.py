@@ -405,11 +405,11 @@ WC_CSS = "<style>" + (Path(__file__).parent / "src" / "wigcare.css").read_text(e
 WIGCARE_PRODUCTS = [
     ("Milano Lace Band", "$25", "Keeps your wig secure and comfortable all day &mdash; no clips, no pressure.",
      "Slip it on just behind your hairline before you put on your wig. It grips the wig gently so it stays in place from morning to night."),
-    ("Wig Brush", "$15", "The brush we use in the salon. Detangles gently without frizz or pulling.",
+    ("Wig Brush", "$15", "Our Chani Kramer vent brush &mdash; the one we use in the salon. Detangles gently without frizz or pulling.",
      "Hold the hair in your hand and brush from the ends first, then work your way up. Never brush hard from the top down."),
-    ("Macadamia Hair Mist", "$35", "A light mist for instant shine and softness. Tames frizz and refreshes the style.",
-     "Spray from about 8 inches away on the lengths and ends, then run your fingers or the brush through. Keep it off the lace and the part."),
-    ("Wax Stick", "$10", "Smooths flyaways at the part and hairline for a sleek, fresh-from-the-salon finish.",
+    ("Macadamia Deep Repair Masque", "$35", "A rich wash-day treatment (16 oz) that keeps the hair soft, shiny and manageable between washes.",
+     "After shampoo, smooth it through the lengths and ends, leave it for a few minutes, then rinse well. Keep it off the lace and the part."),
+    ("Wax Stick", "$10", "Our own Chani Kramer wax stick. Smooths flyaways at the part and hairline for a sleek, fresh-from-the-salon finish.",
      "Glide it lightly along the part or over any flyaways, then smooth with your finger. A little goes a long way."),
 ]
 
@@ -424,7 +424,7 @@ def wigcare():
       <p class="wc-how"><b>How to use:</b> {how}</p>
     </article>""" for i, (n, pr, what, how) in enumerate(WIGCARE_PRODUCTS))
     return (head("Wig care: our top 4 products | Chani Kramer Wigs Salon",
-                 "The 4 products we use to keep a wig looking great all day: Milano lace band, wig brush, Macadamia hair mist and wax stick. Available at the salon in Brooklyn.").replace("</head>", WC_CSS, 1)
+                 "The 4 products we use to keep a wig looking great all day: Milano lace band, wig brush, Macadamia Deep Repair Masque and wax stick. Available at the salon in Brooklyn.").replace("</head>", WC_CSS, 1)
         + header("")
         + f"""<main>
 <section class="page-hero photo-bg" style="background-image:url('img/hero-station.webp')">
@@ -439,8 +439,9 @@ def wigcare():
   <div class="wc-routine">
     <h2 class="section-title">Your everyday routine</h2>
     <ol>
-      <li><b>Morning:</b> put on the Milano lace band, then your wig. Brush the ends gently and add 2&ndash;3 sprays of the hair mist.</li>
+      <li><b>Morning:</b> put on the Milano lace band, then your wig. Brush gently from the ends up.</li>
       <li><b>During the day:</b> smooth any flyaways at the part with the wax stick.</li>
+      <li><b>Wash day:</b> use the Macadamia Deep Repair Masque after shampoo for soft, shiny hair all week.</li>
       <li><b>At night:</b> take the wig off, brush it gently and keep it on a wig head. No sleeping, swimming or blow drying in your wig.</li>
     </ol>
   </div>
@@ -459,7 +460,7 @@ def top4():
     rows = "".join(f'<li><span class="n">{i+1}</span><span class="t">{n}</span><span class="p">{pr}</span></li>'
                    for i, (n, pr, _, _) in enumerate(WIGCARE_PRODUCTS))
     return (head("Top 4 wig care products | Chani Kramer Wigs Salon",
-                 "Milano lace band, wig brush, Macadamia hair mist and wax stick. Available at Chani Kramer Wigs Salon, Brooklyn.").replace("</head>", WC_CSS, 1)
+                 "Milano lace band, wig brush, Macadamia Deep Repair Masque and wax stick. Available at Chani Kramer Wigs Salon, Brooklyn.").replace("</head>", WC_CSS, 1)
         + f"""<main class="t4 marble">
   <a class="t4-logo" href="index.html"><img src="img/logo.png" alt="Chani Kramer Wigs Salon" width="232" height="87"></a>
   <h1>Our top 4 wig care products</h1>
