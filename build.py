@@ -400,6 +400,83 @@ def legal(title, body):
             + f'<main class="legal marble"><div class="legal-box">{body}</div></main>\n' + footer() + "</body>\n</html>\n")
 
 
+# ---- "Comment WIG" pages (the Instagram auto-DM sends people here). Page styles are inline (WC_CSS) ----
+WC_CSS = "<style>" + (Path(__file__).parent / "src" / "wigcare.css").read_text(encoding="utf-8") + "</style>\n</head>"
+WIGCARE_PRODUCTS = [
+    ("Milano Lace Band", "$25", "Keeps your wig secure and comfortable all day &mdash; no clips, no pressure.",
+     "Slip it on just behind your hairline before you put on your wig. It grips the wig gently so it stays in place from morning to night."),
+    ("Wig Brush", "$15", "The brush we use in the salon. Detangles gently without frizz or pulling.",
+     "Hold the hair in your hand and brush from the ends first, then work your way up. Never brush hard from the top down."),
+    ("Macadamia Hair Mist", "$35", "A light mist for instant shine and softness. Tames frizz and refreshes the style.",
+     "Spray from about 8 inches away on the lengths and ends, then run your fingers or the brush through. Keep it off the lace and the part."),
+    ("Wax Stick", "$10", "Smooths flyaways at the part and hairline for a sleek, fresh-from-the-salon finish.",
+     "Glide it lightly along the part or over any flyaways, then smooth with your finger. A little goes a long way."),
+]
+
+
+def wigcare():
+    cards = "".join(f"""
+    <article class="wc-card">
+      <div class="wc-num">{i+1}</div>
+      <h3>{n}</h3>
+      <div class="wc-price">{pr}</div>
+      <p>{what}</p>
+      <p class="wc-how"><b>How to use:</b> {how}</p>
+    </article>""" for i, (n, pr, what, how) in enumerate(WIGCARE_PRODUCTS))
+    return (head("Wig care: our top 4 products | Chani Kramer Wigs Salon",
+                 "The 4 products we use to keep a wig looking great all day: Milano lace band, wig brush, Macadamia hair mist and wax stick. Available at the salon in Brooklyn.").replace("</head>", WC_CSS, 1)
+        + header("")
+        + f"""<main>
+<section class="page-hero photo-bg" style="background-image:url('img/hero-station.webp')">
+  <div><div class="script wc-script">keep it looking great</div><h1 class="section-title">Our top 4 wig care products</h1></div>
+</section>
+
+<section class="wc marble">
+  <p class="wc-intro">These are the 4 things we reach for every day to keep a wig looking fresh from morning to night. All four are available at the salon &mdash; just ask at the front desk.</p>
+  <div class="wc-grid">{cards}
+  </div>
+
+  <div class="wc-routine">
+    <h2 class="section-title">Your everyday routine</h2>
+    <ol>
+      <li><b>Morning:</b> put on the Milano lace band, then your wig. Brush the ends gently and add 2&ndash;3 sprays of the hair mist.</li>
+      <li><b>During the day:</b> smooth any flyaways at the part with the wax stick.</li>
+      <li><b>At night:</b> take the wig off, brush it gently and keep it on a wig head. No sleeping, swimming or blow drying in your wig.</li>
+    </ol>
+  </div>
+
+  <div class="wc-cta">
+    <p>All four products are sold at the salon.<br>1474 60th Street, Brooklyn NY 11219 &middot; <a href="tel:+17186766003">{PHONE}</a></p>
+    <a class="btn big" href="#visit" data-open-visit>Visit the salon</a>
+    <a class="btn big light" href="book.html">Book an appointment</a>
+  </div>
+</section>
+</main>
+""" + footer() + "</body>\n</html>\n")
+
+
+def top4():
+    rows = "".join(f'<li><span class="n">{i+1}</span><span class="t">{n}</span><span class="p">{pr}</span></li>'
+                   for i, (n, pr, _, _) in enumerate(WIGCARE_PRODUCTS))
+    return (head("Top 4 wig care products | Chani Kramer Wigs Salon",
+                 "Milano lace band, wig brush, Macadamia hair mist and wax stick. Available at Chani Kramer Wigs Salon, Brooklyn.").replace("</head>", WC_CSS, 1)
+        + f"""<main class="t4 marble">
+  <a class="t4-logo" href="index.html"><img src="img/logo.png" alt="Chani Kramer Wigs Salon" width="232" height="87"></a>
+  <h1>Our top 4 wig care products</h1>
+  <p class="t4-sub">The ones from the video &mdash; to keep your wig looking great all day.</p>
+  <ol class="t4-list">{rows}</ol>
+  <p class="t4-note">All available at the salon. Just ask at the front desk.</p>
+  <a class="btn big" href="wigcare/">How to use each one</a>
+  <a class="btn big light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chani%20Kramer%20Wigs%20Salon%2C%201474%2060th%20St%2C%20Brooklyn%2C%20NY%2011219" target="_blank" rel="noopener">Get directions</a>
+  <a class="btn big light" href="tel:+17186766003">Call {PHONE}</a>
+  <a class="btn big light" href="book.html">Book an appointment</a>
+  <p class="t4-addr">1474 60th Street, Brooklyn NY 11219</p>
+</main>
+</body>
+</html>
+""")
+
+
 if __name__ == "__main__":
     (OUT / "collections.html").write_text(collections(), encoding="utf-8")
     (OUT / "kallah.html").write_text(kallah(), encoding="utf-8")
@@ -419,10 +496,14 @@ if __name__ == "__main__":
     # old WordPress legal URLs (10DLC registration points to them): same content, same address
     at("privacy-policy-2", legal("Privacy Policy", PRIVACY))
     at("terms-conditions", legal("Terms & Conditions", TERMS))
+    # Instagram "Comment WIG" pages: /wigcare (full guide) and /top4 (quick list); /top3 kept as an alias
+    at("wigcare", wigcare())
+    at("top4", top4())
+    at("top3", top4())
     (OUT / "404.html").write_text('<!doctype html><meta charset="utf-8"><title>Chani Kramer Wigs</title><meta http-equiv="refresh" content="0; url=/"><a href="/">Go to the home page</a>', encoding="utf-8")
     # ---- Google: sitemap + robots ----
     base = "https://chanikrwigs.com"
-    urls = ["/", "/about", "/collections", "/kallah", "/book", "/faq", "/privacy-policy-2/", "/terms-conditions/"]
+    urls = ["/", "/about", "/collections", "/kallah", "/book", "/faq", "/privacy-policy-2/", "/terms-conditions/", "/wigcare/"]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{base}{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /__forms.html\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
