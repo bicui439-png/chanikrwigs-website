@@ -45,6 +45,7 @@ def header(active):
     {a("collections.html", "Collections", "collections")}
     {a("kallah.html", "Kallah", "kallah")}
     {a("faq.html", "FAQ", "faq")}
+    {a("shop/", "Shop", "shop")}
     <a href="{IG_LINK}" target="_blank" rel="noopener">Gallery</a>
     <a href="#visit" data-open-visit>Visit</a>
     <a class="btn" href="book.html">Book now</a>
@@ -407,11 +408,14 @@ WIGCARE_PRODUCTS = [
      "Slip it on just behind your hairline before you put on your wig. It grips the wig gently so it stays in place from morning to night."),
     ("Wig Brush", "$15", "Our Chani Kramer vent brush &mdash; the one we use in the salon. Detangles gently without frizz or pulling.",
      "Hold the hair in your hand and brush from the ends first, then work your way up. Never brush hard from the top down."),
-    ("Macadamia Deep Repair Masque", "$35", "A rich wash-day treatment (16 oz) that keeps the hair soft, shiny and manageable between washes.",
-     "After shampoo, smooth it through the lengths and ends, leave it for a few minutes, then rinse well. Keep it off the lace and the part. For in-between days we also carry the Macadamia Weightless Repair Leave-In Conditioning Mist &mdash; a light spray on the lengths for shine and softness."),
+    ("Macadamia Hair Mist", "$35", "A light leave-in conditioning spray (Macadamia Weightless Repair) that keeps the hair soft, shiny and easy to brush between washes.",
+     "Spray lightly on the lengths and ends &mdash; never on the lace or the part &mdash; then brush through gently."),
     ("Wax Stick", "$10", "Our own Chani Kramer wax stick. Smooths flyaways at the part and hairline for a sleek, fresh-from-the-salon finish.",
      "Glide it lightly along the part or over any flyaways, then smooth with your finger. A little goes a long way."),
 ]
+
+
+WC_ORDER = {'Milano Lace Band': 'Milano Lace Band ($25), color: nude / brown', 'Wig Brush': 'Wig Brush ($15)', 'Macadamia Hair Mist': 'Macadamia Hair Mist ($35)', 'Wax Stick': 'Wax Stick ($10)'}
 
 
 def wigcare():
@@ -422,9 +426,10 @@ def wigcare():
       <div class="wc-price">{pr}</div>
       <p>{what}</p>
       <p class="wc-how"><b>How to use:</b> {how}</p>
+      <a class="btn sh-order" href="{wa_order(WC_ORDER[n])}" target="_blank" rel="noopener">{ICON_WA} Order on WhatsApp</a>
     </article>""" for i, (n, pr, what, how) in enumerate(WIGCARE_PRODUCTS))
     return (head("Wig care: our top 4 products | Chani Kramer Wigs Salon",
-                 "The 4 products we use to keep a wig looking great all day: Milano lace band, wig brush, Macadamia Deep Repair Masque and wax stick. Available at the salon in Brooklyn.").replace("</head>", WC_CSS, 1)
+                 "The 4 products we use to keep a wig looking great all day: Milano lace band, wig brush, Macadamia hair mist and wax stick. Available at the salon in Brooklyn.").replace("</head>", WC_CSS, 1)
         + header("")
         + f"""<main>
 <section class="page-hero photo-bg" style="background-image:url('img/hero-station.webp')">
@@ -432,7 +437,7 @@ def wigcare():
 </section>
 
 <section class="wc marble">
-  <p class="wc-intro">These are the 4 things we reach for every day to keep a wig looking fresh from morning to night. All four are available at the salon &mdash; just ask at the front desk.</p>
+  <p class="wc-intro">These are the 4 things we reach for every day to keep a wig looking fresh from morning to night. Order any of them on WhatsApp, or pick them up at the salon.</p>
   <div class="wc-grid">{cards}
   </div>
 
@@ -441,13 +446,13 @@ def wigcare():
     <ol>
       <li><b>Morning:</b> put on the Milano lace band, then your wig. Brush gently from the ends up.</li>
       <li><b>During the day:</b> smooth any flyaways at the part with the wax stick.</li>
-      <li><b>Wash day:</b> use the Macadamia Deep Repair Masque after shampoo for soft, shiny hair all week.</li>
+      <li><b>Between washes:</b> a light spray of Macadamia mist on the lengths keeps the hair soft and shiny.</li>
       <li><b>At night:</b> take the wig off, brush it gently and keep it on a wig head. No sleeping, swimming or blow drying in your wig.</li>
     </ol>
   </div>
 
   <div class="wc-cta">
-    <p>All four products are sold at the salon.<br>1474 60th Street, Brooklyn NY 11219 &middot; <a href="tel:+17186766003">{PHONE}</a></p>
+    <p>Order on WhatsApp or pick them up at the salon. <a href="shop/">See all our wig care products</a>.<br>1474 60th Street, Brooklyn NY 11219 &middot; <a href="tel:+17186766003">{PHONE}</a></p>
     <a class="btn big" href="#visit" data-open-visit>Visit the salon</a>
     <a class="btn big light" href="book.html">Book an appointment</a>
   </div>
@@ -457,17 +462,19 @@ def wigcare():
 
 
 def top4():
-    rows = "".join(f'<li><span class="n">{i+1}</span><span class="t">{n}</span><span class="p">{pr}</span></li>'
+    rows = "".join(f'<li><span class="n">{i+1}</span><span class="t">{n}</span><span class="p">{pr}</span>'
+                   f'<a class="t4-order" href="{wa_order(WC_ORDER[n])}" target="_blank" rel="noopener">{ICON_WA} Order</a></li>'
                    for i, (n, pr, _, _) in enumerate(WIGCARE_PRODUCTS))
     return (head("Top 4 wig care products | Chani Kramer Wigs Salon",
-                 "Milano lace band, wig brush, Macadamia Deep Repair Masque and wax stick. Available at Chani Kramer Wigs Salon, Brooklyn.").replace("</head>", WC_CSS, 1)
+                 "Milano lace band, wig brush, Macadamia hair mist and wax stick. Available at Chani Kramer Wigs Salon, Brooklyn.").replace("</head>", WC_CSS, 1)
         + f"""<main class="t4 marble">
   <a class="t4-logo" href="index.html"><img src="img/logo.png" alt="Chani Kramer Wigs Salon" width="232" height="87"></a>
   <h1>Our top 4 wig care products</h1>
   <p class="t4-sub">The ones from the video &mdash; to keep your wig looking great all day.</p>
   <ol class="t4-list">{rows}</ol>
-  <p class="t4-note">All available at the salon. Just ask at the front desk.</p>
-  <a class="btn big" href="wigcare/">How to use each one</a>
+  <p class="t4-note">Tap <b>Order</b> to order on WhatsApp &mdash; pick up at the salon or ask us about shipping.</p>
+  <a class="btn big" href="shop/">Shop all wig care products</a>
+  <a class="btn big light" href="wigcare/">How to use each one</a>
   <a class="btn big light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chani%20Kramer%20Wigs%20Salon%2C%201474%2060th%20St%2C%20Brooklyn%2C%20NY%2011219" target="_blank" rel="noopener">Get directions</a>
   <a class="btn big light" href="tel:+17186766003">Call {PHONE}</a>
   <a class="btn big light" href="book.html">Book an appointment</a>
@@ -476,6 +483,65 @@ def top4():
 </body>
 </html>
 """)
+
+
+# ---- Wig care shop: each product has an "Order on WhatsApp" button (message goes to the salon's WhatsApp inbox) ----
+from urllib.parse import quote as _q
+def wa_order(text):
+    return "https://wa.me/17186766003?text=" + _q(f"Hi! I'd like to order from your website: {text}")
+
+SHOP_PRODUCTS = [  # (image, name, price, description, what the WhatsApp message says)
+    ("lace-band", "Milano Lace Band", "$25", "Keeps your wig secure and comfortable all day &mdash; no clips, no pressure. Nude or brown.",
+     "Milano Lace Band ($25), color: nude / brown"),
+    ("brush", "Wig Brush", "$15", "Our Chani Kramer vent brush &mdash; the one we use in the salon. Detangles gently without frizz or pulling.",
+     "Wig Brush ($15)"),
+    ("wax-stick", "Wax Stick", "$10", "Our own Chani Kramer wax stick (75 g). Smooths flyaways at the part and hairline for a sleek finish.",
+     "Wax Stick ($10)"),
+    ("head-17", "Wig Head &ndash; 17 inch", "$20", "Long-neck foam head that keeps longer wigs in shape overnight.",
+     "17-inch Wig Head ($20)"),
+    ("head-14", "Wig Head &ndash; 14 inch", "$20", "Foam head on a round base, for shorter wigs and falls.",
+     "14-inch Wig Head ($20)"),
+    ("stand", "Adjustable Wig Stand", "$60", "Height-adjustable stand with a soft dome &mdash; for styling and storing your wig at home.",
+     "Adjustable Wig Stand ($60)"),
+    ("bag-black", "The Wig Bag", "$40 &middot; $45", "A structured travel case that keeps your wig safe on the go. Small $40, large $45. Black or dusty pink.",
+     "The Wig Bag, size: small $40 / large $45, color: black / dusty pink"),
+]
+
+
+def shop():
+    cards = "".join(f"""
+    <article class="sh-card" id="{img}">
+      <img src="img/shop-{img}.webp" alt="{name}" width="720" height="900" loading="lazy">
+      <div class="sh-body">
+        <h3>{name}</h3>
+        <div class="wc-price">{price}</div>
+        <p>{desc}</p>
+        <a class="btn sh-order" href="{wa_order(msg)}" target="_blank" rel="noopener">{ICON_WA} Order on WhatsApp</a>
+      </div>
+    </article>""" for img, name, price, desc, msg in SHOP_PRODUCTS)
+    return (head("Wig care shop | Chani Kramer Wigs Salon",
+                 "Wig care products we use in the salon: Milano lace band, Chani Kramer wig brush and wax stick, Macadamia hair mist, wig heads, wig stand and the Wig Bag. Order on WhatsApp.").replace("</head>", WC_CSS, 1)
+        + header("shop")
+        + f"""<main>
+<section class="page-hero photo-bg" style="background-image:url('img/hero-station.webp')">
+  <div><div class="script wc-script">loved in our salon</div><h1 class="section-title">Wig care shop</h1></div>
+</section>
+
+<section class="wc marble">
+  <p class="wc-intro">The products we use and trust every day. Tap <b>Order on WhatsApp</b> and we'll confirm your order &mdash; pick it up at the salon, or ask us about shipping.</p>
+  <div class="sh-grid">{cards}
+  </div>
+  <p class="sh-note sh-extra">Also available: <b>Macadamia Hair Mist</b>, a light leave-in conditioning spray &mdash; $35. <a href="{wa_order('Macadamia Hair Mist ($35)')}" target="_blank" rel="noopener">Order on WhatsApp</a></p>
+  <p class="sh-note">Prices before sales tax. Not sure what you need? <a href="wigcare/">See how we use each one</a> or just ask us on WhatsApp.</p>
+
+  <div class="wc-cta">
+    <p>1474 60th Street, Brooklyn NY 11219 &middot; <a href="tel:+17186766003">{PHONE}</a></p>
+    <a class="btn big" href="#visit" data-open-visit>Visit the salon</a>
+    <a class="btn big light" href="book.html">Book an appointment</a>
+  </div>
+</section>
+</main>
+""" + footer() + "</body>\n</html>\n")
 
 
 if __name__ == "__main__":
@@ -501,10 +567,11 @@ if __name__ == "__main__":
     at("wigcare", wigcare())
     at("top4", top4())
     at("top3", top4())
+    at("shop", shop())
     (OUT / "404.html").write_text('<!doctype html><meta charset="utf-8"><title>Chani Kramer Wigs</title><meta http-equiv="refresh" content="0; url=/"><a href="/">Go to the home page</a>', encoding="utf-8")
     # ---- Google: sitemap + robots ----
     base = "https://chanikrwigs.com"
-    urls = ["/", "/about", "/collections", "/kallah", "/book", "/faq", "/privacy-policy-2/", "/terms-conditions/", "/wigcare/"]
+    urls = ["/", "/about", "/collections", "/kallah", "/book", "/faq", "/privacy-policy-2/", "/terms-conditions/", "/wigcare/", "/shop/"]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{base}{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /__forms.html\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
