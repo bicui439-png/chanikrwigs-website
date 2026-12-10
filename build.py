@@ -472,7 +472,7 @@ def top4():
   <h1>Our top 4 wig care products</h1>
   <p class="t4-sub">The ones from the video &mdash; to keep your wig looking great all day.</p>
   <ol class="t4-list">{rows}</ol>
-  <p class="t4-note">Tap <b>Order</b> to order on WhatsApp &mdash; pick up at the salon or ask us about shipping.</p>
+  <p class="t4-note">Tap <b>Order</b> to order on WhatsApp &mdash; pick up at the salon or we'll ship it to you.</p>
   <a class="btn big" href="shop/">Shop all wig care products</a>
   <a class="btn big light" href="wigcare/">How to use each one</a>
   <a class="btn big light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chani%20Kramer%20Wigs%20Salon%2C%201474%2060th%20St%2C%20Brooklyn%2C%20NY%2011219" target="_blank" rel="noopener">Get directions</a>
@@ -490,21 +490,59 @@ from urllib.parse import quote as _q
 def wa_order(text):
     return "https://wa.me/17186766003?text=" + _q(f"Hi! I'd like to order from your website: {text}")
 
-SHOP_PRODUCTS = [  # (image, name, price, description, what the WhatsApp message says)
-    ("lace-band", "Milano Lace Band", "$25", "Keeps your wig secure and comfortable all day &mdash; no clips, no pressure. Nude or brown.",
+SHOP_PRODUCTS = [  # (image, name, price, what it's good for, how to use it, what the WhatsApp message says)
+    ("lace-band", "Milano Lace Band", "$25",
+     "Holds a lace wig securely all day with no clips or glue, protects your edges and prevents headaches. Nude for light skin, brown for medium to dark.",
+     "Put it on just behind your hairline, then put on your wig. The soft band grips the wig so it stays in place.",
      "Milano Lace Band ($25), color: nude / brown"),
-    ("brush", "Wig Brush", "$15", "Our Chani Kramer vent brush &mdash; the one we use in the salon. Detangles gently without frizz or pulling.",
+    ("brush", "Wig Brush", "$15",
+     "Our Chani Kramer vent brush, the one we use in the salon. Detangles every day without frizz or pulling.",
+     "Hold the hair in your hand and brush the ends first, then work your way up. Never brush hard from the top down.",
      "Wig Brush ($15)"),
-    ("wax-stick", "Wax Stick", "$10", "Our own Chani Kramer wax stick (75 g). Smooths flyaways at the part and hairline for a sleek finish.",
+    ("wax-stick", "Wax Stick", "$10",
+     "Our own Chani Kramer wax stick (75 g). Tames flyaways at the part and hairline for a sleek, fresh-from-the-salon look.",
+     "Glide it lightly along the part or over flyaways, then smooth with your finger. A little goes a long way.",
      "Wax Stick ($10)"),
-    ("head-17", "Wig Head &ndash; 17 inch", "$20", "Long-neck foam head that keeps longer wigs in shape overnight.",
+    ("kallah", "Kallah Package", "$100",
+     "Everything a kallah needs to care for her new wigs from day one: a Wig Bag, a wig head, our brush and a few small products.",
+     "We'll show you how to use each piece when you pick it up.",
+     "Kallah Package ($100)"),
+    ("head-17", "Wig Head &ndash; 17 inch", "$20",
+     "A long-neck foam head for longer wigs. Keeps the wig in shape overnight and between wears.",
+     "Put the wig on the head with the lace hanging a little off the front, so the lace isn't pressed or stretched.",
      "17-inch Wig Head ($20)"),
-    ("head-14", "Wig Head &ndash; 14 inch", "$20", "Foam head on a round base, for shorter wigs and falls.",
+    ("head-14", "Wig Head &ndash; 14 inch", "$20",
+     "A foam head on a round base, for shorter wigs and falls. Keeps them in shape between wears.",
+     "Put the wig on the head with the lace hanging a little off the front, so the lace isn't pressed or stretched.",
      "14-inch Wig Head ($20)"),
-    ("stand", "Adjustable Wig Stand", "$60", "Height-adjustable stand with a soft dome &mdash; for styling and storing your wig at home.",
+    ("stand", "Adjustable Wig Stand", "$60",
+     "A height-adjustable stand with a soft dome, for styling and storing your wig at home.",
+     "Set it to a comfortable height, place the wig on the dome, and brush or style it there instead of on your head.",
      "Adjustable Wig Stand ($60)"),
-    ("bag-black", "The Wig Bag", "$40 &middot; $45", "A structured travel case that keeps your wig safe on the go. Small $40, large $45. Black or dusty pink.",
+    ("bag-black", "The Wig Bag", "$40 &middot; $45",
+     "A structured travel case that keeps your wig from getting crushed. Small $40, large $45. Black or dusty pink.",
+     "Use it whenever your wig leaves home: trips, simchas, or bringing it to the salon for a wash and set.",
      "The Wig Bag, size: small $40 / large $45, color: black / dusty pink"),
+    ("makeup", "Wig Makeup", "$16",
+     "L&rsquo;Or&eacute;al True Match powder. Makes the part and lace look like your own scalp by matching your skin tone.",
+     "With the makeup brush, dab a little powder along the part and the lace, then blend.",
+     "Wig Makeup ($16)"),
+    ("makeup-brush", "Makeup Brush", "$5",
+     "A small, soft brush for putting wig makeup exactly where you want it.",
+     "Pick up a little powder and dab it along the part and the lace.",
+     "Makeup Brush ($5)"),
+    ("chalk", "Chalk Set", "$25",
+     "Chalk cartridge set with holder, sharpener and colored refills.",
+     "",
+     "Chalk Set ($25)"),
+    ("comb", "Lift Comb", "$10",
+     "A comb with a metal pick and a soft grip. Gives lift at the roots and helps shape the style.",
+     "Slide the pick in at the roots and lift gently; use the comb side to smooth the top.",
+     "Lift Comb ($10)"),
+    ("crimper", "Crimper", "$40",
+     "Bed Head Wave Artist deep waver. Gives a human-hair wig soft, beachy waves.",
+     "Use it on a dry wig on its wig head, not on your head. Hold each section for a few seconds on a low to medium setting.",
+     "Crimper ($40)"),
 ]
 
 
@@ -516,11 +554,12 @@ def shop():
         <h3>{name}</h3>
         <div class="wc-price">{price}</div>
         <p>{desc}</p>
+        {f'<p class="sh-how"><b>How to use:</b> {how}</p>' if how else ''}
         <a class="btn sh-order" href="{wa_order(msg)}" target="_blank" rel="noopener">{ICON_WA} Order on WhatsApp</a>
       </div>
-    </article>""" for img, name, price, desc, msg in SHOP_PRODUCTS)
+    </article>""" for img, name, price, desc, how, msg in SHOP_PRODUCTS)
     return (head("Wig care shop | Chani Kramer Wigs Salon",
-                 "Wig care products we use in the salon: Milano lace band, Chani Kramer wig brush and wax stick, Macadamia hair mist, wig heads, wig stand and the Wig Bag. Order on WhatsApp.").replace("</head>", WC_CSS, 1)
+                 "Wig care products we use in the salon: Milano lace band, Chani Kramer wig brush and wax stick, Macadamia hair mist, wig heads, wig stand, the Wig Bag, the Kallah Package, wig makeup and more. Order on WhatsApp.").replace("</head>", WC_CSS, 1)
         + header("shop")
         + f"""<main>
 <section class="page-hero photo-bg" style="background-image:url('img/hero-station.webp')">
@@ -528,10 +567,10 @@ def shop():
 </section>
 
 <section class="wc marble">
-  <p class="wc-intro">The products we use and trust every day. Tap <b>Order on WhatsApp</b> and we'll confirm your order &mdash; pick it up at the salon, or ask us about shipping.</p>
+  <p class="wc-intro">The products we use and trust every day. Tap <b>Order on WhatsApp</b> and we'll confirm your order &mdash; pick it up at the salon, or we'll ship it to you.</p>
   <div class="sh-grid">{cards}
   </div>
-  <p class="sh-note sh-extra">Also available: <b>Macadamia Hair Mist</b>, a light leave-in conditioning spray &mdash; $35. <a href="{wa_order('Macadamia Hair Mist ($35)')}" target="_blank" rel="noopener">Order on WhatsApp</a></p>
+  <p class="sh-note sh-extra">Also available: <b>Macadamia Hair Mist</b> ($35), a light leave-in spray that keeps the hair soft and shiny between washes. Spray lightly on the lengths, never on the lace or the part. <a href="{wa_order('Macadamia Hair Mist ($35)')}" target="_blank" rel="noopener">Order on WhatsApp</a></p>
   <p class="sh-note">Prices before sales tax. Not sure what you need? <a href="wigcare/">See how we use each one</a> or just ask us on WhatsApp.</p>
 
   <div class="wc-cta">
