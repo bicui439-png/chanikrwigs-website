@@ -2,7 +2,7 @@
 export const CATALOG = {
  "lace-band": {
   "name": "Milano Lace Band",
-  "price": 25.8,
+  "price": 25,
   "source": "amazon",
   "options": [
    {
@@ -22,43 +22,43 @@ export const CATALOG = {
  },
  "brush": {
   "name": "Wig Brush",
-  "price": 15.5,
+  "price": 15,
   "source": "salon",
   "options": []
  },
  "wax-stick": {
   "name": "Wax Stick",
-  "price": 10.3,
+  "price": 10,
   "source": "salon",
   "options": []
  },
  "kallah": {
   "name": "Kallah Package",
-  "price": 103.0,
+  "price": 100,
   "source": "salon",
   "options": []
  },
  "head-17": {
   "name": "Wig Head - 17 inch",
-  "price": 20.6,
+  "price": 20,
   "source": "salon",
   "options": []
  },
  "head-14": {
   "name": "Wig Head - 14 inch",
-  "price": 20.6,
+  "price": 20,
   "source": "salon",
   "options": []
  },
  "stand": {
   "name": "Adjustable Wig Stand",
-  "price": 61.8,
+  "price": 60,
   "source": "salon",
   "options": []
  },
  "bag-black": {
   "name": "The Wig Bag",
-  "price": 41.2,
+  "price": 40,
   "source": "salon",
   "options": [
    {
@@ -66,11 +66,11 @@ export const CATALOG = {
     "choices": [
      {
       "label": "Small",
-      "price": 41.2
+      "price": 40
      },
      {
       "label": "Large",
-      "price": 46.4
+      "price": 45
      }
     ]
    },
@@ -91,37 +91,37 @@ export const CATALOG = {
  },
  "makeup": {
   "name": "Wig Makeup",
-  "price": 16.5,
+  "price": 16,
   "source": "amazon",
   "options": []
  },
  "makeup-brush": {
   "name": "Makeup Brush",
-  "price": 5.2,
+  "price": 5,
   "source": "salon",
   "options": []
  },
  "chalk": {
   "name": "Chalk Set",
-  "price": 25.8,
+  "price": 25,
   "source": "amazon",
   "options": []
  },
  "comb": {
   "name": "Lift Comb",
-  "price": 10.3,
+  "price": 10,
   "source": "salon",
   "options": []
  },
  "crimper": {
   "name": "Crimper",
-  "price": 41.2,
+  "price": 40,
   "source": "amazon",
   "options": []
  },
  "mist": {
   "name": "Macadamia Hair Mist",
-  "price": 36.1,
+  "price": 35,
   "source": "amazon",
   "options": []
  },
@@ -132,4 +132,4 @@ export const CATALOG = {
   "options": []
  }
 };
-export const SETTINGS = {"nyTax": 0.08875, "salonShipFee": 10.0};
+export const SETTINGS = {"nyTax": 0.08875, "salonShipFee": 10.0, "cardFee": 0.03};

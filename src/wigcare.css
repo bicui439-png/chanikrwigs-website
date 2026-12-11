@@ -96,3 +96,4 @@
 .wo-actions button.on{background:var(--charcoal);color:var(--blush)}
 @media (max-width:860px){.sc-wrap{grid-template-columns:1fr}.sc-grid{grid-template-columns:1fr}.sc-card-row{grid-template-columns:1fr 1fr}.sc-card-row iframe:first-child{grid-column:1/-1}}
 .sc-qty button{font-family:system-ui,Arial,sans-serif;font-size:16px;line-height:1}
+.sc-cardprice{font-size:.8em;opacity:.75;white-space:nowrap}

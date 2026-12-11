@@ -39,8 +39,11 @@ function priceOrder(body, allowTest) {
   const shipping = ship && lines.some(l => l.source === "salon") ? cents(SETTINGS.salonShipFee) : 0;
   // NY sales tax on pickups and NY deliveries (shipping is taxable in NY); 0% outside NY
   const taxRate = state === "NY" ? SETTINGS.nyTax : 0;
-  const tax = Math.round((subtotal + shipping) * taxRate);
-  return { lines, subtotal, shipping, tax, taxRate, total: subtotal + shipping + tax, ship, state };
+  // separate card-processing charge (Abe, Dec 11) - on items + shipping; NY taxes it like the sale itself
+  const cardFeeRate = SETTINGS.cardFee || 0;
+  const cardFee = Math.round((subtotal + shipping) * cardFeeRate);
+  const tax = Math.round((subtotal + shipping + cardFee) * taxRate);
+  return { lines, subtotal, shipping, cardFee, cardFeeRate, tax, taxRate, total: subtotal + shipping + cardFee + tax, ship, state };
 }
 
 function checkDetails(body, q) {
@@ -131,7 +134,7 @@ export async function onRequestPost({ request, env }) {
   let amazon = {};
   try { amazon = JSON.parse(env.AMAZON_LINKS || "{}"); } catch {}
   const order = {
-    id, created: new Date().toISOString(), status: "new", test, total: q.total, subtotal: q.subtotal, shipping: q.shipping, tax: q.tax,
+    id, created: new Date().toISOString(), status: "new", test, total: q.total, subtotal: q.subtotal, shipping: q.shipping, cardFee: q.cardFee, tax: q.tax,
     taxRate: q.taxRate, fulfilment: q.ship ? "ship" : "pickup", customer: det.customer, address: q.ship ? det.address : null,
     note: clean(body.note, 300), payment,
     lines: q.lines.map(l => ({ ...l, amazon: l.source === "amazon" ? amazon[l.id] || null : null })),

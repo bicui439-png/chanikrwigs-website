@@ -79,6 +79,7 @@ window.SHOP = window.SHOP || {
       quote = d; msg.textContent = "";
       t.innerHTML = `<div><span>Items</span><span>${money(d.subtotal)}</span></div>
         <div><span>${d.ship ? "Shipping" + (d.shipping ? " (items sent from the salon)" : " &ndash; free") : "Pickup at the salon"}</span><span>${money(d.shipping)}</span></div>
+        ${d.cardFee ? `<div><span>Card processing (${+(d.cardFeeRate * 100).toFixed(2)}%)</span><span>${money(d.cardFee)}</span></div>` : ""}
         <div><span>Sales tax${d.taxRate ? " (NY " + (d.taxRate * 100).toFixed(3).replace(/0+$/, "") + "%)" : ""}</span><span>${money(d.tax)}</span></div>
         <div class="grand"><span>Total</span><span>${money(d.total)}</span></div>`;
       payBtn.textContent = (d.test ? "Place TEST order – " : "Pay ") + money(d.total);
@@ -190,7 +191,7 @@ window.SHOP = window.SHOP || {
         <table>${o.lines.map(l => `<tr><td>${l.qty} &times; ${esc(l.name)}${Object.keys(l.options || {}).length ? " (" + Object.entries(l.options).map(([k, x]) => esc(k) + ": " + esc(x)).join(", ") + ")" : ""}</td>
           <td>${money(l.total)}</td><td><span class="wo-tag ${l.source}">${l.source === "amazon" ? "Amazon" : "from salon"}</span>
           ${l.amazon ? ` <a href="${esc(l.amazon)}" target="_blank" rel="noopener">Order on Amazon</a>` : ""}</td></tr>`).join("")}
-          <tr><td>Shipping ${money(o.shipping)} &middot; Tax ${money(o.tax)}</td><td><b>${money(o.total)}</b></td><td>${o.payment ? "Card " + esc(o.payment.card) + " &middot; Sola ref " + esc(o.payment.ref) : ""}</td></tr></table>
+          <tr><td>Shipping ${money(o.shipping)}${o.cardFee ? " &middot; Card fee " + money(o.cardFee) : ""} &middot; Tax ${money(o.tax)}</td><td><b>${money(o.total)}</b></td><td>${o.payment ? "Card " + esc(o.payment.card) + " &middot; Sola ref " + esc(o.payment.ref) : ""}</td></tr></table>
         <div class="wo-actions">${STATUS.map(([k, label]) => `<button type="button" data-k="${esc(o.key)}" data-s="${k}" class="${o.status === k ? "on" : ""}">${label}</button>`).join("")}</div>
       </section>`).join("") : "<p>No website orders yet.</p>";
       $$("[data-s]", list).forEach(b => b.addEventListener("click", async () => {

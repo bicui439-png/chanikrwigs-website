@@ -26,7 +26,7 @@ def head(title, desc):
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261211b">
+<link rel="stylesheet" href="css/site.css?v=20261211c">
 </head>
 <body>
 """
@@ -149,8 +149,8 @@ def footer():
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9]{4,8}"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261211b"></script>
-<script src="js/live.js?v=20261211b"></script>
+<script src="js/site.js?v=20261211c"></script>
+<script src="js/live.js?v=20261211c"></script>
 """
 
 
@@ -301,7 +301,7 @@ def book():
 </div>
 </main>
 """
-        + footer() + '<script src="js/book.js?v=20261211b"></script>\n</body>\n</html>\n')
+        + footer() + '<script src="js/book.js?v=20261211c"></script>\n</body>\n</html>\n')
 
 
 
@@ -589,7 +589,7 @@ def shop():
 # source "amazon" = Tzipora orders it from Amazon straight to the customer (free shipping; the Amazon links are NOT
 # in this public repo, they live in the Cloudflare secret AMAZON_LINKS). source "salon" = sent from the salon.
 import json as _json
-SHOP_SETTINGS = {"nyTax": 0.08875, "salonShipFee": 10.00}   # salonShipFee: one postage charge per order with salon items (placeholder until real postage rates are set up)
+SHOP_SETTINGS = {"nyTax": 0.08875, "salonShipFee": 10.00, "cardFee": 0.03}   # cardFee: separate card-processing line at checkout (Abe, Dec 11)   # salonShipFee: one postage charge per order with salon items (placeholder until real postage rates are set up)
 CATALOG = [  # id (= image name), name, price, source, options [(option name, [(choice, price or None)])]
     ("lace-band", "Milano Lace Band", 25, "amazon", [("Color", [("Nude", None), ("Brown", None)])]),
     ("brush", "Wig Brush", 15, "salon", []),
@@ -607,16 +607,9 @@ CATALOG = [  # id (= image name), name, price, source, options [(option name, [(
     ("mist", "Macadamia Hair Mist", 35, "amazon", []),
     ("test-dollar", "TEST item - do not ship", 1, "salon", []),   # only sold when the server has ALLOW_TEST_ITEM=1 (test version)
 ]
-WEB_MARKUP = 0.03   # online prices include card processing (Abe, Dec 11): salon price + 3%, rounded UP to the next 10 cents
-import math as _math
-def web_price(p, item_id=""):
-    if p is None or item_id == "test-dollar":
-        return p
-    return _math.ceil(round(p * (1 + WEB_MARKUP) * 10, 6)) / 10
-
 def catalog_json():
-    return {i: {"name": n, "price": web_price(pr, i), "source": src,
-                "options": [{"name": on, "choices": [{"label": cl, "price": web_price(cp, i)} for cl, cp in ch]} for on, ch in opts]}
+    return {i: {"name": n, "price": pr, "source": src,
+                "options": [{"name": on, "choices": [{"label": cl, "price": cp} for cl, cp in ch]} for on, ch in opts]}
             for i, n, pr, src, opts in CATALOG}
 
 def write_catalog():
@@ -630,7 +623,7 @@ def write_catalog():
     (OUT / "js" / "shop-catalog.json").write_text(_json.dumps(pub), encoding="utf-8")
 
 NOINDEX = '<meta name="robots" content="noindex, nofollow">\n</head>'
-SHOP_JS = '<script src="js/shop.js?v=20261211b"></script>\n'
+SHOP_JS = '<script src="js/shop.js?v=20261211c"></script>\n'
 
 def shop_test():
     """Same shop page, but with option pickers + Add to cart (TEST, hidden, not in the sitemap)."""
@@ -644,17 +637,17 @@ def shop_test():
                       + "".join(f'<option>{ch["label"]}</option>' for ch in o["choices"]) + "</select></label>" for o in c["options"])
         btn = f'<div class="sc-add" data-id="{img}">{sel}<button class="btn sh-order" type="button" data-add>Add to cart</button></div>'
         wa = f'<a class="btn sh-order" href="{wa_order(msg)}" target="_blank" rel="noopener">{ICON_WA} Order on WhatsApp</a>'
-        # online (card) price on the card instead of the salon price
-        fmt = lambda v: f"${v:,.2f}".replace(".00", "")
+        # NY GBL 518: the card price has to be posted before checkout, so each item shows it next to the price
         if price:
             prices = sorted({ch["price"] for o in c["options"] for ch in o["choices"] if ch["price"] is not None}) or [c["price"]]
+            card = " / ".join(f"${round(v * (1 + SHOP_SETTINGS['cardFee']), 2):,.2f}" for v in prices)
             html = html.replace(f'<h3>{name}</h3>\n        <div class="wc-price">{price}</div>',
-                                f'<h3>{name}</h3>\n        <div class="wc-price">{" &middot; ".join(fmt(v) for v in prices)}</div>', 1)
+                                f'<h3>{name}</h3>\n        <div class="wc-price">{price} <span class="sc-cardprice">&middot; {card} by card</span></div>', 1)
         if wa in html:
             html = html.replace(wa, btn + f'<a class="sc-wa" href="{wa_order(msg)}" target="_blank" rel="noopener">or order on WhatsApp</a>', 1)
-    html = html.replace("Order on WhatsApp</a></p>", 'Order on WhatsApp</a></p>\n  <div class="sc-add sc-mist" data-id="mist"><button class="btn" type="button" data-add>Add the mist to cart &ndash; ${web_price(35):.2f}</button></div>', 1)
+    html = html.replace("Order on WhatsApp</a></p>", 'Order on WhatsApp</a></p>\n  <div class="sc-add sc-mist" data-id="mist"><button class="btn" type="button" data-add>Add the mist to cart &ndash; $35 ($36.05 by card)</button></div>', 1)
     html = html.replace("Tap <b>Order on WhatsApp</b> and we'll confirm your order &mdash; pick it up at the salon, or we'll ship it to you.",
-                        "Add what you need to your cart and pay by card &mdash; pick it up at the salon, or we'll ship it to you. Online prices include card processing.")
+                        "Add what you need to your cart and pay by card &mdash; pick it up at the salon, or we'll ship it to you. Card payments include a 3% card processing charge &mdash; the card price is shown on each item.")
     html = html.replace("</head>", NOINDEX, 1)
     html = html.replace("<main>", '<main>\n<div class="sc-test">TEST PAGE &mdash; not public yet</div>\n<a class="sc-cart" href="shop-test/checkout/" data-cart-link>Cart <b data-cart-count>0</b></a>', 1)
     html = html.replace("</body>", SHOP_JS + "</body>", 1)
