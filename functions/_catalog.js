@@ -47,7 +47,7 @@ export const CATALOG = {
  "head-14": {
   "name": "Wig Head - 14 inch",
   "price": 20,
-  "source": "amazon",
+  "source": "salon",
   "options": []
  },
  "stand": {
@@ -59,7 +59,7 @@ export const CATALOG = {
  "bag-black": {
   "name": "The Wig Bag",
   "price": 40,
-  "source": "amazon",
+  "source": "salon",
   "options": [
    {
     "name": "Size",
