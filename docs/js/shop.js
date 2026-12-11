@@ -95,17 +95,17 @@ window.SHOP = window.SHOP || {
       const base = `https://cdn.cardknox.com/ifields/${SHOP.ifieldsVersion}/`;
       const y = new Date().getFullYear() % 100;
       cardBox.innerHTML = `<div class="sc-card-row">
-        <iframe data-ifields-id="card-number" data-ifields-placeholder="Card number" src="${base}ifield.htm" title="Card number"></iframe>
+        <iframe data-ifields-id="card-number" data-ifields-placeholder="Card number" src="${base}ifield.htm" title="Card number" scrolling="no"></iframe>
         <select name="expm" aria-label="Expiry month"><option value="">MM</option>${[...Array(12)].map((_, i) => `<option>${String(i + 1).padStart(2, "0")}</option>`).join("")}</select>
         <select name="expy" aria-label="Expiry year"><option value="">YY</option>${[...Array(12)].map((_, i) => `<option>${y + i}</option>`).join("")}</select>
-        <iframe data-ifields-id="cvv" data-ifields-placeholder="CVV" src="${base}ifield.htm" title="CVV"></iframe></div>
+        <iframe data-ifields-id="cvv" data-ifields-placeholder="CVV" src="${base}ifield.htm" title="CVV" scrolling="no"></iframe></div>
         <input data-ifields-id="card-number-token" name="xCardNum" type="hidden"><input data-ifields-id="cvv-token" name="xCVV" type="hidden">`;
       const s = document.createElement("script");
       s.src = base + "ifields.min.js";
       s.onload = () => {
         try {
           setAccount(SHOP.ifieldsKey, "chanikrwigs.com", "1.0");
-          const st = { border: "0", "font-size": "16px", padding: "12px", width: "92%" };
+          const st = { border: "0", outline: "none", "font-size": "16px", padding: "0 12px", margin: "0", height: "44px", width: "100%", "box-sizing": "border-box", "font-family": "Georgia, serif" };
           setIfieldStyle("card-number", st); setIfieldStyle("cvv", st);
           if (window.enableAutoFormatting) enableAutoFormatting();
           cardReady = true; refresh();

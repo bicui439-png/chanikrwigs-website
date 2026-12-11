@@ -72,7 +72,7 @@
 .sc-form input:not([type=radio]),.sc-form textarea,.sc-form select,.sc-pin input{width:100%;padding:11px 12px;border:1px solid #cdbcb7;background:#fff;font:inherit;font-size:16px}
 .sc-form textarea{margin-top:10px}
 .sc-card-row{display:grid;grid-template-columns:2fr 1fr 1fr;gap:10px}
-.sc-card-row iframe{width:100%;height:46px;border:1px solid #cdbcb7;background:#fff}
+.sc-card-row iframe{width:100%;height:46px;overflow:hidden;border:1px solid #cdbcb7;background:#fff}
 .sc-card-row select{height:46px}
 .sc-testnote{background:#fff3cd;padding:12px;font-size:15px}
 .sc-totals{margin:16px 0 6px;font-size:17px}
