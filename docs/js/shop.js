@@ -98,7 +98,8 @@ window.SHOP = window.SHOP || {
         <iframe data-ifields-id="card-number" data-ifields-placeholder="Card number" src="${base}ifield.htm" title="Card number" scrolling="no"></iframe>
         <select name="expm" aria-label="Expiry month"><option value="">MM</option>${[...Array(12)].map((_, i) => `<option>${String(i + 1).padStart(2, "0")}</option>`).join("")}</select>
         <select name="expy" aria-label="Expiry year"><option value="">YY</option>${[...Array(12)].map((_, i) => `<option>${y + i}</option>`).join("")}</select>
-        <iframe data-ifields-id="cvv" data-ifields-placeholder="CVV" src="${base}ifield.htm" title="CVV" scrolling="no"></iframe></div>
+        <iframe data-ifields-id="cvv" data-ifields-placeholder="CVV" src="${base}ifield.htm" title="CVV" scrolling="no"></iframe>
+        <input name="billzip" inputmode="numeric" maxlength="5" placeholder="Card ZIP" aria-label="Billing ZIP code of the card" autocomplete="billing postal-code"></div>
         <input data-ifields-id="card-number-token" name="xCardNum" type="hidden"><input data-ifields-id="cvv-token" name="xCVV" type="hidden">`;
       const s = document.createElement("script");
       s.src = base + "ifields.min.js";
@@ -137,7 +138,7 @@ window.SHOP = window.SHOP || {
         if (!quote.test) {
           if (!v("expm") || !v("expy")) throw new Error("Please choose the card's expiry month and year.");
           await tokens().catch(() => { throw new Error("Please check the card number and CVV."); });
-          body.card = { num: v("xCardNum"), cvv: v("xCVV"), exp: v("expm") + v("expy") };
+          body.card = { num: v("xCardNum"), cvv: v("xCVV"), exp: v("expm") + v("expy"), zip: v("billzip") };
         }
         const d = await api("shop", body);
         if (!d.ok) throw new Error(d.error);

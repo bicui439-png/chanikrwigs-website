@@ -79,8 +79,8 @@ async function solaSale(env, q, det, card, id, ip) {
     xInvoice: id, xDescription: "Website order " + id, xEmail: det.customer.email, xIP: ip || undefined,
     xBillFirstName: det.customer.first, xBillLastName: det.customer.last, xBillPhone: det.customer.phone,
     ...(q.ship ? { xShipFirstName: det.customer.first, xShipLastName: det.customer.last, xShipStreet: det.address.street,
-      ...s("xShipStreet2", det.address.street2), xShipCity: det.address.city, xShipState: det.address.state, xShipZip: det.address.zip,
-      xBillStreet: det.address.street, xBillCity: det.address.city, xBillState: det.address.state, xBillZip: det.address.zip } : {}),
+      ...s("xShipStreet2", det.address.street2), xShipCity: det.address.city, xShipState: det.address.state, xShipZip: det.address.zip } : {}),
+    xBillZip: card.zip,                                         // the card's own billing ZIP (AVS check)
   };
   let last;
   for (const host of ["x1", "x2"]) {                          // x2 is Sola's backup gateway
@@ -117,6 +117,7 @@ export async function onRequestPost({ request, env }) {
   if (!test) {
     const c = body.card || {};
     if (!c.num || !c.cvv || !/^\d{4}$/.test(c.exp || "")) return json({ ok: false, error: "Please enter your card details." }, 400);
+    if (!/^\d{5}$/.test(c.zip || "")) return json({ ok: false, error: "Please enter the 5-digit ZIP code of your card's billing address." }, 400);
     let r;
     try { r = await solaSale(env, q, det, c, id, ip); }
     catch { return json({ ok: false, error: "We couldn't reach the card processor. You were not charged. Please try again." }, 502); }
