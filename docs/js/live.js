@@ -38,7 +38,9 @@ window.salonApi = async function (path, opts = {}) {
     const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
     // "skip": dates a sale is not shown.
     const LOCAL_SALES = [
-      { text: "Kallah Sale: buy 2 Rina wigs at full price, get a fall wig for $500 ($1,825 value).", ends: "2026-12-31" }
+      // December Rina Special (Dec 11-31, 2026). Disappears by itself after Dec 31.
+      // Before it, this strip showed: { text: "Kallah Sale: buy 2 Rina wigs at full price, get a fall wig for $500 ($1,825 value).", ends: "2026-12-31" }
+      { text: "December Rina Special: $300 off Rina wigs, $700 off Rina Elite.", ends: "2026-12-31", href: "/special/", img: "/img/rina-look-2.webp" }
     ].filter(s => (!s.ends || s.ends >= today) && (!s.starts || s.starts <= today) && !(s.skip || []).includes(today));
     salonApi("/sales").catch(() => []).then(sales => {
       // Show only the customer-facing website text. The campaign NAME is an internal
@@ -46,10 +48,12 @@ window.salonApi = async function (path, opts = {}) {
       sales = LOCAL_SALES.concat((sales || []).filter(s => s.text && !LOCAL_SALES.some(l => l.text === s.text)));
       if (!sales.length) return;
       const html = sales.map(s =>
-        `<span class="sale">${esc(s.text)}${s.ends ? ` <i>until ${fmtEnd(s.ends)}</i>` : ""}</span>`
+        `<span class="sale">${s.href ? `<a href="${esc(s.href)}">${esc(s.text)}</a>` : esc(s.text)}${s.ends ? ` <i>until ${fmtEnd(s.ends)}</i>` : ""}</span>`
       ).join("");
       strips.forEach(el => {
-        el.innerHTML = `<div class="wrap"><span class="label">Now at the salon</span>${html}<a class="btn" href="book.html#consultation">Book a consultation</a></div>`;
+        const pic = sales.find(s => s.img);
+        const img = pic ? `<a class="sale-pic" href="${esc(pic.href || "book.html#consultation")}"><img src="${esc(pic.img)}" alt="Rina wig" width="600" height="800" loading="lazy"></a>` : "";
+        el.innerHTML = `<div class="wrap">${img}<span class="label">Now at the salon</span>${html}<a class="btn" href="book.html#consultation">Book a consultation</a></div>`;
         el.hidden = false;
       });
     }).catch(() => {});

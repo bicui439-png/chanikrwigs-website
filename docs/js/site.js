@@ -178,3 +178,48 @@ window.SITE = window.SITE || {
   });
   }
 })();
+
+// ---------- December Rina Special pop-up (Dec 11-31, 2026) ----------
+// Shown once per visitor, a few seconds after the page opens. Stops by itself after Dec 31
+// (New York time). Not shown on the special's own page or on the booking page.
+// To remove after the sale: delete this block and the ".promo-pop" lines in css/site.css.
+(function () {
+  const ENDS = "2026-12-31";
+  const KEY = "promo-dec-rina-2026";
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/New_York" });
+  if (today > ENDS) return;
+  const path = location.pathname.replace(/index\.html$/, "");
+  if (/^\/(special\/?|book(\.html)?)$/.test(path)) return;
+  try { if (localStorage.getItem(KEY)) return; } catch (e) {}
+  setTimeout(() => {
+    const box = document.createElement("div");
+    box.className = "promo-pop";
+    box.setAttribute("role", "dialog");
+    box.setAttribute("aria-modal", "true");
+    box.setAttribute("aria-label", "December Special on the Rina collection");
+    box.innerHTML =
+      '<div class="promo-card">' +
+        '<button class="promo-x" type="button" aria-label="Close">&times;</button>' +
+        '<a href="/special/" aria-label="December Special on the Rina collection: $300 off Rina Lace Top, Skin Top and Feather, $200 off Rina Custom, $700 off Rina Elite or $900 off each with a friend. Through December 31.">' +
+          '<video src="/video/december-special.mp4" poster="/img/december-special-poster.jpg" width="576" height="1024" autoplay muted loop playsinline preload="auto"></video>' +
+        '</a>' +
+        '<div class="promo-btns">' +
+          '<a class="btn" href="/special/">See the special</a>' +
+          '<a class="btn btn-light" href="/book.html#consultation">Book a consultation</a>' +
+        '</div>' +
+      '</div>';
+    const close = () => {
+      box.remove();
+      document.removeEventListener("keydown", onKey);
+      try { localStorage.setItem(KEY, today); } catch (e) {}
+    };
+    const onKey = e => { if (e.key === "Escape") close(); };
+    box.addEventListener("click", e => { if (e.target === box || e.target.closest(".promo-x")) close(); });
+    box.querySelectorAll(".promo-btns a, .promo-card > a").forEach(a => a.addEventListener("click", () => {
+      try { localStorage.setItem(KEY, today); } catch (e) {}
+    }));
+    document.addEventListener("keydown", onKey);
+    document.body.appendChild(box);
+    box.querySelector(".promo-x").focus();
+  }, 2500);
+})();
