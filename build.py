@@ -485,6 +485,32 @@ def top4():
 """)
 
 
+
+# ---- Instagram "Comment SPECIAL" page (Dec 2026): the December Rina Special picture + WhatsApp / booking buttons.
+# The Instagram auto-reply can only send one text message, so it links here; the og:image shows the picture in the DM preview.
+from urllib.parse import quote as _q
+SPECIAL_WA = "https://wa.me/17186766003?text=" + _q("Hi! I have a question about the December Special")
+def special():
+    og = ('<meta property="og:title" content="December Special on the Rina collection | Chani Kramer Wigs">\n'
+          '<meta property="og:description" content="$300 off Rina Lace Top, Skin Top and Feather, $200 off custom Rina, $700 off Rina Elite. Through December 31.">\n'
+          '<meta property="og:image" content="https://chanikrwigs.com/img/december-special-og.jpg">\n'
+          '<meta property="og:image:width" content="1080">\n<meta property="og:image:height" content="1080">\n'
+          '<meta property="og:url" content="https://chanikrwigs.com/special/">\n<meta property="og:type" content="website">\n')
+    return (head("December Special on the Rina collection | Chani Kramer Wigs Salon",
+                 "$300 off Rina Lace Top, Skin Top and Feather, $200 off custom Rina wigs, $700 off Rina Elite ($900 off each with a friend). Through December 31 at our Brooklyn salon.")
+            .replace("</head>", og + WC_CSS, 1)
+        + f"""<main class="t4 sp marble">
+  <img class="sp-img" src="img/december-special.jpg" width="1080" height="1730" alt="December Special on the Rina collection: $300 off Rina Lace Top, Skin Top and Feather wigs, and $200 off Rina Custom wigs. $700 off Rina Elite, or $900 off each when you and a friend come in together and both purchase a Rina Elite. Valid on in-stock wigs and special orders. Place your order with a deposit by December 31, and you can pick it up after. Falls are not included, and this special cannot be combined with the Kallah Sale. Available through December 31 at our Brooklyn salon, 1474 60th Street, during regular business hours.">
+  <a class="btn big" href="{SPECIAL_WA}" target="_blank" rel="noopener">{ICON_WA} WhatsApp us</a>
+  <a class="btn big light" href="book.html">Book a time</a>
+  <a class="btn big light" href="tel:+17186766003">Call {PHONE}</a>
+  <a class="btn big light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chani%20Kramer%20Wigs%20Salon%2C%201474%2060th%20St%2C%20Brooklyn%2C%20NY%2011219" target="_blank" rel="noopener">Get directions</a>
+  <p class="t4-addr">1474 60th Street, Brooklyn NY 11219</p>
+</main>
+</body>
+</html>
+""")
+
 # ---- Wig care shop: each product has an "Order on WhatsApp" button (message goes to the salon's WhatsApp inbox) ----
 from urllib.parse import quote as _q
 def wa_order(text):
@@ -607,6 +633,7 @@ if __name__ == "__main__":
     at("top4", top4())
     at("top3", top4())
     at("shop", shop())
+    at("special", special())   # Instagram "Comment SPECIAL" (December Rina Special)
     (OUT / "404.html").write_text('<!doctype html><meta charset="utf-8"><title>Chani Kramer Wigs</title><meta http-equiv="refresh" content="0; url=/"><a href="/">Go to the home page</a>', encoding="utf-8")
     # ---- Google: sitemap + robots ----
     base = "https://chanikrwigs.com"
