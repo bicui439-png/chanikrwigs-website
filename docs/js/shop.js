@@ -1,0 +1,203 @@
+// Website orders (TEST pages /shop-test/, /shop-test/checkout/ and Tzipora's /web-orders/).
+// Cart lives in the browser (localStorage). The server (functions/api/shop.js) prices every order
+// from its own price list and charges the card through Sola; the browser's totals are only for display.
+window.SHOP = window.SHOP || {
+  // Sola iFields key: PUBLIC by design (it can only turn a card into a one-time token).
+  // While the server has no SOLA_KEY it runs in TEST MODE: nothing is charged, orders are marked test.
+  ifieldsKey: "ifields_chanikrwigsa562abd6de394155b5867f9533",
+  ifieldsVersion: "3.5.2607.1401",
+};
+
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const money = c => "$" + (c / 100).toFixed(2);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  const KEY = "ckw_cart";
+  const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
+  const save = c => { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {} count(); };
+  const same = (a, b) => a.id === b.id && JSON.stringify(a.options || {}) === JSON.stringify(b.options || {});
+  const count = () => $$("[data-cart-count]").forEach(e => (e.textContent = load().reduce((n, l) => n + l.qty, 0)));
+  const api = async (path, body) => {
+    const r = await fetch("/api/" + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
+    let d = {}; try { d = await r.json(); } catch {}
+    if (!r.ok && !d.error) d.error = "Something went wrong. Please try again, or order on WhatsApp.";
+    return d;
+  };
+  count();
+
+  // ---------- shop page: Add to cart ----------
+  $$("[data-add]").forEach(btn => btn.addEventListener("click", () => {
+    const box = btn.closest(".sc-add"), options = {};
+    $$("select[data-opt]", box).forEach(s => (options[s.dataset.opt] = s.value));
+    const cart = load(), line = { id: box.dataset.id, options, qty: 1 };
+    const hit = cart.find(l => same(l, line));
+    if (hit) hit.qty = Math.min(10, hit.qty + 1); else cart.push(line);
+    save(cart);
+    const t = btn.textContent; btn.textContent = "Added ✓"; btn.classList.add("sc-added");
+    setTimeout(() => { btn.textContent = t; btn.classList.remove("sc-added"); }, 1400);
+  }));
+
+  // ---------- checkout page ----------
+  const co = $("[data-checkout]");
+  if (co) checkoutPage(co);
+  async function checkoutPage(co) {
+    const form = $("[data-pay]", co), msg = $("[data-msg]", co), payBtn = $("[data-paybtn]", co);
+    let cat = {};
+    try { cat = await (await fetch("js/shop-catalog.json", { cache: "no-store" })).json(); } catch {}
+    const v = n => (form.elements[n] ? form.elements[n].value.trim() : "");
+    const fulfilment = () => form.querySelector("input[name=fulfilment]:checked").value;
+    let quote = null, cardReady = false;
+
+    function drawLines() {
+      const cart = load().filter(l => cat[l.id]);
+      const box = $("[data-lines]", co);
+      if (!cart.length) { box.innerHTML = '<p>Your cart is empty. <a href="shop-test/">Back to the shop</a></p>'; payBtn.disabled = true; $("[data-totals]", co).innerHTML = ""; return; }
+      box.innerHTML = cart.map((l, i) => {
+        const c = cat[l.id], opts = Object.entries(l.options || {}).map(([k, x]) => `${esc(k)}: ${esc(x)}`).join(" &middot; ");
+        let unit = c.price;
+        (c.options || []).forEach(o => { const ch = o.choices.find(x => x.label === (l.options || {})[o.name]); if (ch && ch.price != null) unit = ch.price; });
+        return `<div class="sc-line"><img src="img/shop-${esc(l.id)}.webp" alt="" onerror="this.style.visibility='hidden'">
+          <div>${esc(c.name)}${opts ? `<small>${opts}</small>` : ""}
+            <div class="sc-qty"><button type="button" data-q="${i}" data-d="-1" aria-label="One less">&minus;</button>${l.qty}<button type="button" data-q="${i}" data-d="1" aria-label="One more">+</button>
+            <button type="button" class="sc-rm" data-rm="${i}">Remove</button></div></div>
+          <div>$${(unit * l.qty).toFixed(2)}</div></div>`;
+      }).join("") + '<p><a href="shop-test/">&larr; Keep shopping</a></p>';
+      $$("[data-q]", box).forEach(b => b.addEventListener("click", () => {
+        const c = load().filter(l => cat[l.id]), l = c[+b.dataset.q]; l.qty = Math.max(1, Math.min(10, l.qty + +b.dataset.d)); save(c); refresh();
+      }));
+      $$("[data-rm]", box).forEach(b => b.addEventListener("click", () => { const c = load().filter(l => cat[l.id]); c.splice(+b.dataset.rm, 1); save(c); refresh(); }));
+    }
+
+    let qTimer;
+    async function getQuote() {
+      const cart = load().filter(l => cat[l.id]);
+      if (!cart.length) return;
+      const d = await api("shop", { action: "quote", items: cart, fulfilment: fulfilment(), address: { state: v("state") } });
+      const t = $("[data-totals]", co);
+      if (!d.ok) { t.innerHTML = ""; quote = null; msg.textContent = d.error || ""; payBtn.disabled = true; return; }
+      quote = d; msg.textContent = "";
+      t.innerHTML = `<div><span>Items</span><span>${money(d.subtotal)}</span></div>
+        <div><span>${d.ship ? "Shipping" + (d.shipping ? " (items sent from the salon)" : " &ndash; free") : "Pickup at the salon"}</span><span>${money(d.shipping)}</span></div>
+        <div><span>Sales tax${d.taxRate ? " (NY " + (d.taxRate * 100).toFixed(3).replace(/0+$/, "") + "%)" : ""}</span><span>${money(d.tax)}</span></div>
+        <div class="grand"><span>Total</span><span>${money(d.total)}</span></div>`;
+      payBtn.textContent = (d.test ? "Place TEST order – " : "Pay ") + money(d.total);
+      payBtn.disabled = !(cardReady || d.test);
+    }
+    function refresh() { drawLines(); clearTimeout(qTimer); qTimer = setTimeout(getQuote, 250); }
+
+    $$("input[name=fulfilment]", form).forEach(r => r.addEventListener("change", () => { $("[data-ship]", form).hidden = fulfilment() !== "ship"; refresh(); }));
+    form.elements.state.addEventListener("input", refresh);
+
+    // card fields (Sola iFields) or test-mode note
+    const cardBox = $("[data-card]", co);
+    if (SHOP.ifieldsKey) {
+      const base = `https://cdn.cardknox.com/ifields/${SHOP.ifieldsVersion}/`;
+      const y = new Date().getFullYear() % 100;
+      cardBox.innerHTML = `<div class="sc-card-row">
+        <iframe data-ifields-id="card-number" data-ifields-placeholder="Card number" src="${base}ifield.htm" title="Card number"></iframe>
+        <select name="expm" aria-label="Expiry month"><option value="">MM</option>${[...Array(12)].map((_, i) => `<option>${String(i + 1).padStart(2, "0")}</option>`).join("")}</select>
+        <select name="expy" aria-label="Expiry year"><option value="">YY</option>${[...Array(12)].map((_, i) => `<option>${y + i}</option>`).join("")}</select>
+        <iframe data-ifields-id="cvv" data-ifields-placeholder="CVV" src="${base}ifield.htm" title="CVV"></iframe></div>
+        <input data-ifields-id="card-number-token" name="xCardNum" type="hidden"><input data-ifields-id="cvv-token" name="xCVV" type="hidden">`;
+      const s = document.createElement("script");
+      s.src = base + "ifields.min.js";
+      s.onload = () => {
+        try {
+          setAccount(SHOP.ifieldsKey, "chanikrwigs.com", "1.0");
+          const st = { border: "0", "font-size": "16px", padding: "12px", width: "92%" };
+          setIfieldStyle("card-number", st); setIfieldStyle("cvv", st);
+          if (window.enableAutoFormatting) enableAutoFormatting();
+          cardReady = true; refresh();
+        } catch (e) { msg.textContent = "Card payment isn't available right now. Please order on WhatsApp."; }
+      };
+      s.onerror = () => (msg.textContent = "Card payment isn't available right now. Please order on WhatsApp.");
+      document.head.appendChild(s);
+    } else {
+      cardBox.innerHTML = '<p class="sc-testnote"><b>TEST MODE</b> &ndash; card payments aren\'t switched on yet. Placing an order records a test order and charges nothing.</p>';
+    }
+
+    const tokens = () => new Promise((ok, bad) => getTokens(() => ok(), () => bad(new Error("card")), 30000));
+
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      if (!quote) return;
+      msg.textContent = "";
+      const need = ["first", "last", "phone", "email"].concat(fulfilment() === "ship" ? ["street", "city", "state", "zip"] : []);
+      const miss = need.find(n => !v(n));
+      if (miss) { msg.textContent = "Please fill in all the details above."; form.elements[miss].focus(); return; }
+      const body = {
+        action: "pay", items: load().filter(l => cat[l.id]), fulfilment: fulfilment(), website: v("website"), note: v("note"),
+        customer: { first: v("first"), last: v("last"), phone: v("phone"), email: v("email") },
+        address: { street: v("street"), street2: v("street2"), city: v("city"), state: v("state"), zip: v("zip") },
+        expectedTotal: quote.total,
+      };
+      payBtn.disabled = true; const label = payBtn.textContent; payBtn.textContent = "Processing…";
+      try {
+        if (!quote.test) {
+          if (!v("expm") || !v("expy")) throw new Error("Please choose the card's expiry month and year.");
+          await tokens().catch(() => { throw new Error("Please check the card number and CVV."); });
+          body.card = { num: v("xCardNum"), cvv: v("xCVV"), exp: v("expm") + v("expy") };
+        }
+        const d = await api("shop", body);
+        if (!d.ok) throw new Error(d.error);
+        done(d, body);
+      } catch (err) {
+        msg.textContent = err.message || "Something went wrong.";
+        payBtn.textContent = label; payBtn.disabled = false;
+        if (SHOP.ifieldsKey && window.clearIfield) { try { clearIfield("cvv"); } catch {} }
+      }
+    });
+
+    function done(d, body) {
+      save([]);
+      form.hidden = true; $("[data-lines]", co).closest(".sc-box").hidden = true;
+      const box = $("[data-done]", co); box.hidden = false;
+      box.innerHTML = `<h2>${d.test ? "Test order recorded" : "Thank you! Your order is placed."}</h2>
+        <p>Order number <b>${esc(d.orderId)}</b> &middot; ${d.test ? "nothing was charged" : "paid " + money(d.total)}</p>
+        <p>${body.fulfilment === "ship" ? "We'll send it to you and text you when it's on its way." : "We'll text you when it's ready to pick up at 1474 60th St, Brooklyn."}
+        Questions? <a href="https://wa.me/17186766003" target="_blank" rel="noopener">WhatsApp us</a> or call 718-676-6003.</p>
+        <p><a class="btn" href="shop-test/">Back to the shop</a></p>`;
+      // email heads-up to the salon (no Amazon links in it; the full order is on the Website orders page)
+      if (window.SITE && SITE.live && SITE.formKey) {
+        fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({ access_key: SITE.formKey, subject: `${d.test ? "[TEST] " : ""}New website order ${d.orderId} - ${money(d.total)}`,
+            from_name: "chanikrwigs.com", form: "web-order", order: d.orderId, total: money(d.total), customer: `${body.customer.first} ${body.customer.last}`,
+            phone: body.customer.phone, email: body.customer.email, delivery: d.shipTo, items: d.summary,
+            details: "Full order (address + what to order on Amazon): https://chanikrwigs.com/web-orders/" }) }).catch(() => {});
+      }
+      scrollTo({ top: 0, behavior: "smooth" });
+    }
+    refresh();
+  }
+
+  // ---------- Website orders page (Tzipora) ----------
+  const pinForm = $("[data-pin]");
+  if (pinForm) {
+    const list = $("[data-orders]"), m = $("[data-msg]", pinForm);
+    let pin = sessionStorage.getItem("wo_pin") || "";
+    const STATUS = [["new", "New"], ["ordered", "Ordered on Amazon"], ["ready", "Ready for pickup"], ["shipped", "Shipped"], ["done", "Picked up / delivered"]];
+    async function show() {
+      const d = await api("orders", { pin, action: "list" });
+      if (!d.ok) { m.textContent = d.error; pinForm.hidden = false; return; }
+      sessionStorage.setItem("wo_pin", pin); pinForm.hidden = true;
+      list.innerHTML = d.orders.length ? d.orders.map(o => `<section class="sc-box wo-order">
+        <h3><span>${esc(o.id)} &middot; ${esc(new Date(o.created).toLocaleString("en-US"))}</span><span>${money(o.total)} ${o.test ? '<span class="wo-tag test">test</span>' : ""}</span></h3>
+        <p><b>${esc(o.customer.first)} ${esc(o.customer.last)}</b> &middot; <a href="tel:${esc(o.customer.phone)}">${esc(o.customer.phone)}</a> &middot; ${esc(o.customer.email)}</p>
+        <p>${o.fulfilment === "ship" ? `Ship to: ${esc(o.address.street)}${o.address.street2 ? ", " + esc(o.address.street2) : ""}, ${esc(o.address.city)}, ${esc(o.address.state)} ${esc(o.address.zip)}` : "Pickup at the salon"}</p>
+        ${o.note ? `<p>Note: ${esc(o.note)}</p>` : ""}
+        <table>${o.lines.map(l => `<tr><td>${l.qty} &times; ${esc(l.name)}${Object.keys(l.options || {}).length ? " (" + Object.entries(l.options).map(([k, x]) => esc(k) + ": " + esc(x)).join(", ") + ")" : ""}</td>
+          <td>${money(l.total)}</td><td><span class="wo-tag ${l.source}">${l.source === "amazon" ? "Amazon" : "from salon"}</span>
+          ${l.amazon ? ` <a href="${esc(l.amazon)}" target="_blank" rel="noopener">Order on Amazon</a>` : ""}</td></tr>`).join("")}
+          <tr><td>Shipping ${money(o.shipping)} &middot; Tax ${money(o.tax)}</td><td><b>${money(o.total)}</b></td><td>${o.payment ? "Card " + esc(o.payment.card) + " &middot; Sola ref " + esc(o.payment.ref) : ""}</td></tr></table>
+        <div class="wo-actions">${STATUS.map(([k, label]) => `<button type="button" data-k="${esc(o.key)}" data-s="${k}" class="${o.status === k ? "on" : ""}">${label}</button>`).join("")}</div>
+      </section>`).join("") : "<p>No website orders yet.</p>";
+      $$("[data-s]", list).forEach(b => b.addEventListener("click", async () => {
+        const r = await api("orders", { pin, action: "status", key: b.dataset.k, status: b.dataset.s });
+        if (r.ok) show(); else b.textContent = r.error;
+      }));
+    }
+    pinForm.addEventListener("submit", e => { e.preventDefault(); pin = pinForm.elements.pin.value; m.textContent = ""; show(); });
+    if (pin) show();
+  }
+})();
