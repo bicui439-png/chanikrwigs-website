@@ -605,6 +605,7 @@ CATALOG = [  # id (= image name), name, price, source, options [(option name, [(
     ("comb", "Lift Comb", 10, "salon", []),
     ("crimper", "Crimper", 40, "amazon", []),
     ("mist", "Macadamia Hair Mist", 35, "amazon", []),
+    ("test-dollar", "TEST item - do not ship", 1, "salon", []),   # only sold when the server has ALLOW_TEST_ITEM=1 (test version)
 ]
 def catalog_json():
     return {i: {"name": n, "price": pr, "source": src,
@@ -644,6 +645,8 @@ def shop_test():
     html = html.replace("</head>", NOINDEX, 1)
     html = html.replace("<main>", '<main>\n<div class="sc-test">TEST PAGE &mdash; not public yet</div>\n<a class="sc-cart" href="shop-test/checkout/" data-cart-link>Cart <b data-cart-count>0</b></a>', 1)
     html = html.replace("</body>", SHOP_JS + "</body>", 1)
+    html = html.replace('<div class="sc-test">TEST PAGE &mdash; not public yet</div>',
+        '<div class="sc-test">TEST PAGE &mdash; not public yet &middot; <span class="sc-add" data-id="test-dollar" style="display:inline"><button type="button" data-add style="font:inherit;text-decoration:underline;background:none;border:0;cursor:pointer">add a $1 test item</button></span></div>', 1)
     return html
 
 def checkout():

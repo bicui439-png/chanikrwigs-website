@@ -12,13 +12,13 @@ const cents = n => Math.round(n * 100);
 const clean = (s, n = 80) => String(s ?? "").replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, n);
 const STATES = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ");
 
-function priceOrder(body) {
+function priceOrder(body, allowTest) {
   const items = Array.isArray(body.items) ? body.items.slice(0, 30) : [];
   if (!items.length) throw new Error("Your cart is empty.");
   const lines = [];
   for (const it of items) {
     const p = CATALOG[it && it.id];
-    if (!p) throw new Error("An item in your cart is no longer available. Please remove it.");
+    if (!p || (it.id === "test-dollar" && !allowTest)) throw new Error("An item in your cart is no longer available. Please remove it.");
     const qty = Math.max(1, Math.min(10, parseInt(it.qty, 10) || 1));
     let price = p.price;
     const options = {};
@@ -97,7 +97,7 @@ export async function onRequestPost({ request, env }) {
   try { body = await request.json(); } catch { return json({ ok: false, error: "Bad request." }, 400); }
   const test = !env.SOLA_KEY;
   let q;
-  try { q = priceOrder(body); } catch (e) { return json({ ok: false, error: e.message }, 400); }
+  try { q = priceOrder(body, env.ALLOW_TEST_ITEM === "1"); } catch (e) { return json({ ok: false, error: e.message }, 400); }
 
   if (body.action === "quote") {
     const { lines, ...t } = q;

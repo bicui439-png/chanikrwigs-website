@@ -124,6 +124,12 @@ export const CATALOG = {
   "price": 35,
   "source": "amazon",
   "options": []
+ },
+ "test-dollar": {
+  "name": "TEST item - do not ship",
+  "price": 1,
+  "source": "salon",
+  "options": []
  }
 };
 export const SETTINGS = {"nyTax": 0.08875, "salonShipFee": 10.0};
