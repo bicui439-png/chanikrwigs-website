@@ -3,6 +3,7 @@
 //   {action:"pay", ...quote fields, customer, address, card:{num,cvv,exp}}  -> charges the card through Sola, saves the order
 // Settings (Cloudflare Pages > chanikrwigs > Settings > Variables and secrets):
 //   SOLA_KEY      secret - Sola API (transaction) key. Missing = TEST MODE: nothing is charged, orders are marked test.
+//   TEST_MODE     text - "1" = test mode even when SOLA_KEY is set (no card is charged).
 //   AMAZON_LINKS  secret - JSON {"lace-band":"https://www.amazon.com/dp/...", ...}; only ever shown on /web-orders/.
 //   ORDERS        KV namespace binding - where orders are saved (also used for the attempt limit).
 import { CATALOG, SETTINGS } from "../_catalog.js";
@@ -95,7 +96,7 @@ async function solaSale(env, q, det, card, id, ip) {
 export async function onRequestPost({ request, env }) {
   let body;
   try { body = await request.json(); } catch { return json({ ok: false, error: "Bad request." }, 400); }
-  const test = !env.SOLA_KEY;
+  const test = !env.SOLA_KEY || env.TEST_MODE === "1";        // TEST_MODE=1 switches charging off without removing the key
   let q;
   try { q = priceOrder(body, env.ALLOW_TEST_ITEM === "1"); } catch (e) { return json({ ok: false, error: e.message }, 400); }
 
