@@ -26,7 +26,7 @@ def head(title, desc):
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261213a">
+<link rel="stylesheet" href="css/site.css?v=20261213b">
 </head>
 <body>
 """
@@ -67,8 +67,8 @@ CONTACT_FORM = """<form class="form" data-form="contact" novalidate>
 
 SUBSCRIBE = """<section class="subscribe" id="subscribe"><div class="wrap">
   <div class="sub-head">
-    <h2>Be the first to know</h2>
-    <p>Sales, new collections and exclusive promotions &mdash; straight to your phone.</p>
+    <h2>Get $50 off your next wig</h2>
+    <p>Join our list for $50 off your next wig, plus early access to every sale, new collections and private offers &mdash; straight to your phone.</p>
   </div>
   <form data-form="subscribe" novalidate>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -81,9 +81,9 @@ SUBSCRIBE = """<section class="subscribe" id="subscribe"><div class="wrap">
         <select name="bmonth" aria-label="Birthday month"><option value="">Month</option>MONTHS</select>
         <select name="bday" aria-label="Birthday day"><option value="">Day</option>DAYS</select>
       </div>
-      <button class="btn" type="submit">Subscribe</button>
+      <button class="btn" type="submit">Get my $50 off</button>
     </div>
-    <p class="fine">By subscribing you agree to receive promotional texts from Chani Kr Wigs Salon. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to unsubscribe. <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a></p>
+    <p class="fine">$50 off: new subscribers only, one per customer. By subscribing you agree to receive promotional texts from Chani Kr Wigs Salon. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to unsubscribe. <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a></p>
     <p class="err" data-sub-msg></p>
   </form>
 </div></section>
@@ -149,8 +149,8 @@ def footer():
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9]{4,8}"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261213a"></script>
-<script src="js/live.js?v=20261213a"></script>
+<script src="js/site.js?v=20261213b"></script>
+<script src="js/live.js?v=20261213b"></script>
 """
 
 
@@ -301,7 +301,7 @@ def book():
 </div>
 </main>
 """
-        + footer() + '<script src="js/book.js?v=20261213a"></script>\n</body>\n</html>\n')
+        + footer() + '<script src="js/book.js?v=20261213b"></script>\n</body>\n</html>\n')
 
 
 
