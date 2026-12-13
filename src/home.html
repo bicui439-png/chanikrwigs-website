@@ -31,7 +31,9 @@
 .nlp-row{display:flex;gap:10px}
 .nlp-form .sale-pop-btn{margin-top:6px}
 .nlp-msg{min-height:16px;font-size:14px;margin:8px 0 0}.nlp-msg.ok{color:#3c7a52}.nlp-msg.err{color:#a03030}
+.dsp-list{list-style:none;padding:0;margin:0 0 10px;font-size:16px;line-height:1.55;color:var(--charcoal)}.dsp-list b{color:#7a2236}.dsp-fine{font-size:12px;line-height:1.45;color:#8a8684;margin:0 0 14px;max-width:340px}.dsp-btns{display:flex;flex-direction:column;gap:12px;align-items:center}.dsp-btns .dsp-light{background:#fff;color:var(--ink);border:1px solid var(--ink)}
 .nlp-fine{font-size:10.5px;line-height:1.4;color:#8a8684;margin:6px 0 0}.nlp-fine a{color:inherit}
+@media(max-width:700px){.dsp-list{font-size:12.5px;line-height:1.45;margin-bottom:6px}.dsp-fine{font-size:9.5px;margin-bottom:8px}.dsp-btns{gap:8px}.dsp-btns .btn{font-size:12px;padding:7px 10px}}
 @media(max-width:700px){.sale-pop{padding:10px}.sale-pop-card{max-width:420px;box-shadow:-6px 6px 0 var(--blush)}.nlp-vid{flex-basis:40%}.sale-pop-text{padding:14px 12px 12px}.sale-pop-kicker{font-size:10.5px}.sale-pop-title{font-size:19px;margin:6px 0;padding:5px 0;letter-spacing:.05em}.sale-pop-extra{font-size:12.5px;margin-bottom:8px}.nlp-row{flex-direction:column;gap:0}.nlp-form input{padding:7px 8px;margin-bottom:6px;font-size:14px}.nlp-form .sale-pop-btn{padding:8px 14px;font-size:14px;margin-top:2px}.nlp-msg{font-size:12px}.nlp-fine{font-size:9px}.sale-pop-x{top:2px;right:4px;font-size:26px}}
 </style><style>
 .naya-coll{padding:90px 20px 60px;text-align:center;background:var(--blush-soft)}
@@ -245,8 +247,8 @@ vs.forEach(function(v){io.observe(v)});})();
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9]{4,8}"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261211b"></script>
-<script src="js/live.js?v=20261211b"></script>
+<script src="js/site.js?v=20261213a"></script>
+<script src="js/live.js?v=20261213a"></script>
 
 <div class="sale-pop nlp" id="nlPop" role="dialog" aria-modal="true" aria-label="Sign up for sales and offers" hidden>
   <div class="sale-pop-card">
@@ -271,8 +273,37 @@ vs.forEach(function(v){io.observe(v)});})();
   var pop=document.getElementById('nlPop');if(!pop)return;
   if(/book(\.html)?$/.test(location.pathname))return;
   var KEY='ck_nl_pop',st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-  if(!window.NL_PREVIEW&&(st.done||(st.closed&&Date.now()-st.closed<7*864e5)))return;
   var v=pop.querySelector('video');
+  // December Rina Special (through Dec 31, 2026, New York date): this pop-up shows the special
+  // instead of the sign-up form, once per visitor. After Dec 31 it goes back to the sign-up by itself.
+  // To remove after the sale: delete this block (down to "end December special").
+  var SALE_END='2026-12-31',SALE_KEY='ck_dec_special_2026';
+  var today=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+  if(today<=SALE_END){
+    var seen=false;try{seen=!!localStorage.getItem(SALE_KEY)}catch(e){}
+    if(seen&&!window.NL_PREVIEW)return;
+    pop.setAttribute('aria-label','December Special on the Rina collection');
+    v.src='video/december-special.mp4';v.poster='img/december-special-poster.jpg';
+    pop.querySelector('.sale-pop-text').innerHTML=
+      '<div class="sale-pop-kicker">Through December 31</div>'+
+      '<div class="sale-pop-title">December Special</div>'+
+      '<ul class="dsp-list">'+
+        '<li><b>$300 off</b> Rina Lace Top, Skin Top &amp; Feather</li>'+
+        '<li><b>$200 off</b> Rina Custom wigs</li>'+
+        '<li><b>$700 off</b> Rina Elite, or <b>$900 off each</b> with a friend</li>'+
+      '</ul>'+
+      '<div class="dsp-fine">In-stock wigs and special orders. Order with a deposit by December 31 and pick up after. Falls not included. Not combined with the Kallah Sale. At our Brooklyn salon, regular hours.</div>'+
+      '<div class="dsp-btns"><a class="btn sale-pop-btn" href="special/">See the special</a><a class="btn sale-pop-btn dsp-light" href="book.html#consultation">Book a consultation</a></div>';
+    var closeSale=function(){pop.hidden=true;v.pause();try{localStorage.setItem(SALE_KEY,today)}catch(e){}};
+    setTimeout(function(){pop.hidden=false;var p=v.play();if(p&&p.catch)p.catch(function(){})},3000);
+    pop.querySelector('.sale-pop-x').onclick=closeSale;
+    pop.addEventListener('click',function(e){if(e.target===pop)closeSale()});
+    pop.querySelectorAll('.dsp-btns a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(SALE_KEY,today)}catch(e){}})});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)closeSale()});
+    return;
+  }
+  // end December special
+  if(!window.NL_PREVIEW&&(st.done||(st.closed&&Date.now()-st.closed<7*864e5)))return;
   function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
   function close(){pop.hidden=true;v.pause();if(!st.done)save({closed:Date.now()})}
   setTimeout(function(){pop.hidden=false;v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})},5000);
