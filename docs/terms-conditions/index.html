@@ -10,6 +10,17 @@
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css?v=20261213e">
+<script>
+// Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
+// "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
+window.sentryOnLoad=function(){Sentry.init({
+  environment:location.hostname==="chanikrwigs.com"?"production":"preview",
+  sendDefaultPii:false,tracesSampleRate:0,replaysSessionSampleRate:0,replaysOnErrorSampleRate:0,
+  allowUrls:[/chanikrwigs\.com/,/chanikrwigs\.pages\.dev/],
+  ignoreErrors:["ResizeObserver loop","Non-Error promise rejection captured"]
+})};
+</script>
+<script src="https://js.sentry-cdn.com/c858e752d1bfcbb1b54778217680bdb6.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
 <header class="site-header"><div class="wrap">
