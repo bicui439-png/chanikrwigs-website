@@ -508,10 +508,11 @@ def special():
           '<meta property="og:image:width" content="1080">\n<meta property="og:image:height" content="1080">\n'
           '<meta property="og:url" content="https://chanikrwigs.com/special/">\n<meta property="og:type" content="website">\n')
     return (head("December Special on the Rina collection | Chani Kramer Wigs Salon",
-                 "$300 off Rina Lace Top, Skin Top and Feather, $200 off custom Rina wigs, $700 off Rina Elite ($900 off each with a friend). Through December 31 at our Brooklyn salon.")
+                 "$300 off Rina Lace Top, Skin Top and Feather, $200 off custom Rina wigs, $700 off Rina Elite ($900 off each when you buy 2). Through December 31 at our Brooklyn salon.")
             .replace("</head>", og + WC_CSS, 1)
         + f"""<main class="t4 sp marble">
   <img class="sp-img" src="img/december-special.jpg" width="1080" height="1730" alt="December Special on the Rina collection: $300 off Rina Lace Top, Skin Top and Feather wigs, and $200 off Rina Custom wigs. $700 off Rina Elite, or $900 off each when you and a friend come in together and both purchase a Rina Elite. Valid on in-stock wigs and special orders. Place your order with a deposit by December 31, and you can pick it up after. Falls are not included, and this special cannot be combined with the Kallah Sale. Available through December 31 at our Brooklyn salon, 1474 60th Street, during regular business hours.">
+  <p class="t4-addr sp-note">Buying 2 Rina Elites yourself? You also get $900 off each.</p>
   <a class="btn big" href="{SPECIAL_WA}" target="_blank" rel="noopener">{ICON_WA} WhatsApp us</a>
   <a class="btn big light" href="book.html">Book a time</a>
   <a class="btn big light" href="tel:+17186766003">Call {PHONE}</a>
