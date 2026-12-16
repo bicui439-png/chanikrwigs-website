@@ -7,10 +7,11 @@
 // Sola tries only once and waits 10 seconds, so this answers right away.
 import { revTime } from "../_pay.js";
 
-const KEEP = ["xRefNum", "xCommand", "xResponseResult", "xResult", "xStatus", "xAmount", "xAuthAmount", "xTax", "xInvoice", "xOrderID",
-  "xDescription", "xMaskedCardNumber", "xCardType", "xName", "xBillFirstName", "xBillLastName", "xBillPhone", "xEmail",
-  "xEnteredDate", "xSoftwareName", "xCustom01", "xCustom02", "xEntryMethod", "xCardSource", "xUserName"];
-
+// Fields ticked in Sola (Dec 16): billing name/email/phone, xCommand, xMaskedAccountNum, xCardLastFour, xCardType,
+// xEntryMethod, xStatus, xResponseError, xResponseRefnum, xResponseAuthCode, xSoftwareName, xUsername, xDescription,
+// xInvoice, xOrderID, xTax, xCustom01-02, xGatewayRefNum, xGatewayResult, xStatusReason (+ system fields like xAmount).
+// Everything Sola sends is kept except anything that looks like a key or card data.
+const DROP = /key|cardnum|cvv|token|track|exp$/i;
 async function md5Hex(s) {
   const b = await crypto.subtle.digest("MD5", new TextEncoder().encode(s));
   return [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase();
@@ -34,7 +35,7 @@ export async function onRequestPost({ request, env }) {
   if (!env.SOLA_HOOK_PIN) return new Response("not set up", { status: 503 });          // never accept unsigned calls
   if (!(await signatureOk(fields, env.SOLA_HOOK_PIN, request.headers.get("ck-signature")))) return new Response("bad signature", { status: 401 });
 
-  const ref = fields.xRefNum;
+  const ref = fields.xRefNum || fields.xResponseRefnum || fields.xGatewayRefNum;
   if (!ref) return new Response("ok");
   const seen = await env.ORDERS.get("ref:" + ref);
   if (seen) {                                                    // our own pay link / shop order: just mark it confirmed by Sola
@@ -44,8 +45,8 @@ export async function onRequestPost({ request, env }) {
     }
     return new Response("ok");
   }
-  const keep = {};
-  for (const k of KEEP) if (fields[k]) keep[k] = String(fields[k]).slice(0, 200);
+  const keep = { xRefNum: ref };
+  for (const [k, v] of Object.entries(fields)) if (v && !DROP.test(k) && Object.keys(keep).length < 60) keep[k.slice(0, 40)] = String(v).slice(0, 200);
   const key = "card:" + revTime() + ":" + ref;
   await env.ORDERS.put(key, JSON.stringify({ kind: "sola", received: new Date().toISOString(), ...keep }), { expirationTtl: 400 * 86400 });
   await env.ORDERS.put("ref:" + ref, key, { expirationTtl: 400 * 86400 });
