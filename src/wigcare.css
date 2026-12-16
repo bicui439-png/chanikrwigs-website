@@ -97,3 +97,8 @@
 @media (max-width:860px){.sc-wrap{grid-template-columns:1fr}.sc-grid{grid-template-columns:1fr}.sc-card-row{grid-template-columns:1fr 1fr}.sc-card-row iframe:first-child{grid-column:1/-1}}
 .sc-qty button{font-family:system-ui,Arial,sans-serif;font-size:16px;line-height:1}
 .sc-cardprice{font-size:.8em;opacity:.75;white-space:nowrap}
+
+/* /special (December Rina Special) */
+.sp{padding-top:20px}
+.sp-img{width:100%;max-width:440px;height:auto;display:block;margin:0 auto 18px;box-shadow:-6px 6px 0 var(--blush)}
+.sp .btn svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}

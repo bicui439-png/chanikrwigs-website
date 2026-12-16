@@ -8,7 +8,18 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261211c">
+<link rel="stylesheet" href="css/site.css?v=20261216a">
+<script>
+// Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
+// "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
+window.sentryOnLoad=function(){Sentry.init({
+  environment:location.hostname==="chanikrwigs.com"?"production":"preview",
+  sendDefaultPii:false,tracesSampleRate:0,replaysSessionSampleRate:0,replaysOnErrorSampleRate:0,
+  allowUrls:[/chanikrwigs\.com/,/chanikrwigs\.pages\.dev/],
+  ignoreErrors:["ResizeObserver loop","Non-Error promise rejection captured"]
+})};
+</script>
+<script src="https://js.sentry-cdn.com/c858e752d1bfcbb1b54778217680bdb6.min.js" crossorigin="anonymous"></script>
 <style>
 .reviews2{padding:110px 20px 60px;text-align:center}
 .rv-row{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1150px;margin:34px auto 0}
@@ -42,7 +53,9 @@
 .nlp-row{display:flex;gap:10px}
 .nlp-form .sale-pop-btn{margin-top:6px}
 .nlp-msg{min-height:16px;font-size:14px;margin:8px 0 0}.nlp-msg.ok{color:#3c7a52}.nlp-msg.err{color:#a03030}
+.dsp-list{list-style:none;padding:0;margin:0 0 10px;font-size:16px;line-height:1.55;color:var(--charcoal)}.dsp-list b{color:#7a2236}.dsp-fine{font-size:12px;line-height:1.45;color:#8a8684;margin:0 0 14px;max-width:340px}.dsp-btns{display:flex;flex-direction:column;gap:12px;align-items:center}.dsp-btns .dsp-light{background:#fff;color:var(--ink);border:1px solid var(--ink)}
 .nlp-fine{font-size:10.5px;line-height:1.4;color:#8a8684;margin:6px 0 0}.nlp-fine a{color:inherit}
+@media(max-width:700px){.dsp-list{font-size:12.5px;line-height:1.45;margin-bottom:6px}.dsp-fine{font-size:9.5px;margin-bottom:8px}.dsp-btns{gap:8px}.dsp-btns .btn{font-size:12px;padding:7px 10px}}
 @media(max-width:700px){.sale-pop{padding:10px}.sale-pop-card{max-width:420px;box-shadow:-6px 6px 0 var(--blush)}.nlp-vid{flex-basis:40%}.sale-pop-text{padding:14px 12px 12px}.sale-pop-kicker{font-size:10.5px}.sale-pop-title{font-size:19px;margin:6px 0;padding:5px 0;letter-spacing:.05em}.sale-pop-extra{font-size:12.5px;margin-bottom:8px}.nlp-row{flex-direction:column;gap:0}.nlp-form input{padding:7px 8px;margin-bottom:6px;font-size:14px}.nlp-form .sale-pop-btn{padding:8px 14px;font-size:14px;margin-top:2px}.nlp-msg{font-size:12px}.nlp-fine{font-size:9px}.sale-pop-x{top:2px;right:4px;font-size:26px}}
 </style><style>
 .naya-coll{padding:90px 20px 60px;text-align:center;background:var(--blush-soft)}
@@ -188,8 +201,8 @@ vs.forEach(function(v){io.observe(v)});})();
 </main>
 <section class="subscribe" id="subscribe"><div class="wrap">
   <div class="sub-head">
-    <h2>Be the first to know</h2>
-    <p>Sales, new collections and exclusive promotions &mdash; straight to your phone.</p>
+    <h2>Get $50 off your next wig</h2>
+    <p>Join our list for $50 off your next wig, plus early access to every sale, new collections and private offers &mdash; straight to your phone.</p>
   </div>
   <form data-form="subscribe" novalidate>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -202,9 +215,9 @@ vs.forEach(function(v){io.observe(v)});})();
         <select name="bmonth" aria-label="Birthday month"><option value="">Month</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select>
         <select name="bday" aria-label="Birthday day"><option value="">Day</option><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option><option value="21">21</option><option value="22">22</option><option value="23">23</option><option value="24">24</option><option value="25">25</option><option value="26">26</option><option value="27">27</option><option value="28">28</option><option value="29">29</option><option value="30">30</option><option value="31">31</option></select>
       </div>
-      <button class="btn" type="submit">Subscribe</button>
+      <button class="btn" type="submit">Get my $50 off</button>
     </div>
-    <p class="fine">By subscribing you agree to receive promotional texts from Chani Kr Wigs Salon. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to unsubscribe. <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a></p>
+    <p class="fine">$50 off: new subscribers only, one per customer, not combined with other offers. By subscribing you agree to receive promotional texts from Chani Kr Wigs Salon. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to unsubscribe. <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a></p>
     <p class="err" data-sub-msg></p>
   </form>
 </div></section>
@@ -271,23 +284,23 @@ vs.forEach(function(v){io.observe(v)});})();
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9]{4,8}"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261204b"></script>
-<script src="js/live.js?v=20261204b"></script>
+<script src="js/site.js?v=20261216a"></script>
+<script src="js/live.js?v=20261216a"></script>
 
 <div class="sale-pop nlp" id="nlPop" role="dialog" aria-modal="true" aria-label="Sign up for sales and offers" hidden>
   <div class="sale-pop-card">
     <button class="sale-pop-x" aria-label="Close">&times;</button>
     <div class="nlp-vid"><video src="video/salon-signup.mp4" poster="video/salon-signup-poster.jpg" muted loop playsinline preload="none"></video></div>
     <div class="sale-pop-text">
-      <div class="sale-pop-kicker">Members only</div>
-      <div class="sale-pop-title">Be the first to know</div>
-      <div class="sale-pop-extra">Sales, new Rina arrivals &amp; private offers, straight to your phone</div>
+      <div class="sale-pop-kicker">New subscribers</div>
+      <div class="sale-pop-title">$50 off your next wig</div>
+      <div class="sale-pop-extra">Plus early access to every sale, new Rina arrivals &amp; private offers, straight to your phone</div>
       <form class="nlp-form" novalidate>
         <div class="nlp-row"><input name="first" placeholder="First name" autocomplete="given-name"><input name="last" placeholder="Last name" autocomplete="family-name"></div>
         <input name="phone" type="tel" placeholder="Mobile phone" autocomplete="tel">
-        <button class="btn sale-pop-btn" type="submit">Sign me up</button>
+        <button class="btn sale-pop-btn" type="submit">Get my $50 off</button>
         <p class="nlp-msg" aria-live="polite"></p>
-        <p class="nlp-fine">By subscribing you agree to receive promotional texts from Chani Kr Wigs Salon. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to unsubscribe. <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a></p>
+        <p class="nlp-fine">$50 off: new subscribers only, one per customer, not combined with other offers. By subscribing you agree to receive promotional texts from Chani Kr Wigs Salon. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to unsubscribe. <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a></p>
       </form>
     </div>
   </div>
@@ -297,8 +310,39 @@ vs.forEach(function(v){io.observe(v)});})();
   var pop=document.getElementById('nlPop');if(!pop)return;
   if(/book(\.html)?$/.test(location.pathname))return;
   var KEY='ck_nl_pop',st={};try{st=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){}
-  if(!window.NL_PREVIEW&&(st.done||(st.closed&&Date.now()-st.closed<7*864e5)))return;
   var v=pop.querySelector('video');
+  // December Rina Special (through Dec 31, 2026, New York date): this pop-up shows the special
+  // instead of the sign-up form, once per visitor. After Dec 31 it goes back to the sign-up by itself.
+  // To remove after the sale: delete this block (down to "end December special").
+  var SALE_END='2026-12-31',SALE_KEY='ck_dec_special_2026';
+  var today=new Date().toLocaleDateString('en-CA',{timeZone:'America/New_York'});
+  if(today<=SALE_END){
+    var seen=false;try{seen=!!localStorage.getItem(SALE_KEY)}catch(e){}
+    if(seen&&!window.NL_PREVIEW)return;
+    pop.setAttribute('aria-label','December Special on the Rina collection');
+    v.src='video/december-special.mp4';v.poster='img/december-special-poster.jpg';
+    pop.querySelector('.sale-pop-text').innerHTML=
+      '<div class="sale-pop-kicker">Through December 31</div>'+
+      '<div class="sale-pop-title">December Special</div>'+
+      '<ul class="dsp-list">'+
+        '<li><b>$300 off</b> Rina Lace Top, Skin Top &amp; Feather</li>'+
+        '<li><b>$200 off</b> Rina Custom wigs</li>'+
+        '<li><b>$700 off</b> Rina Elite, or <b>$900 off each</b> when you buy 2</li>'+
+      '</ul>'+
+      '<div class="dsp-fine">In-stock wigs and special orders. Order with a deposit by December 31 and pick up after. Falls not included. Not combined with the Kallah Sale. At our Brooklyn salon, regular hours.</div>'+
+      '<div class="dsp-btns"><a class="btn sale-pop-btn" href="special/">See the special</a><a class="btn sale-pop-btn dsp-light" href="book.html#consultation">Book a consultation</a></div>'+
+      '<a class="dsp-signup" href="#subscribe">Not ready yet? <b>Get $50 off your next wig &rarr;</b></a>';
+    var closeSale=function(){pop.hidden=true;v.pause();try{localStorage.setItem(SALE_KEY,today)}catch(e){}};
+    setTimeout(function(){pop.hidden=false;var p=v.play();if(p&&p.catch)p.catch(function(){})},3000);
+    pop.querySelector('.sale-pop-x').onclick=closeSale;
+    pop.addEventListener('click',function(e){if(e.target===pop)closeSale()});
+    pop.querySelectorAll('.dsp-btns a').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem(SALE_KEY,today)}catch(e){}})});
+    pop.querySelector('.dsp-signup').addEventListener('click',function(e){e.preventDefault();closeSale();var sub=document.getElementById('subscribe');if(sub){sub.scrollIntoView({behavior:'smooth'});var fi=sub.querySelector('[name=first]');if(fi)setTimeout(function(){fi.focus({preventScroll:true})},600)}});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!pop.hidden)closeSale()});
+    return;
+  }
+  // end December special
+  if(!window.NL_PREVIEW&&(st.done||(st.closed&&Date.now()-st.closed<7*864e5)))return;
   function save(o){try{localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}}
   function close(){pop.hidden=true;v.pause();if(!st.done)save({closed:Date.now()})}
   setTimeout(function(){pop.hidden=false;v.preload='auto';var p=v.play();if(p&&p.catch)p.catch(function(){})},5000);

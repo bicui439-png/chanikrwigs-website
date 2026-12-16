@@ -26,7 +26,18 @@ def head(title, desc):
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261211c">
+<link rel="stylesheet" href="css/site.css?v=20261216a">
+<script>
+// Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
+// "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
+window.sentryOnLoad=function(){{Sentry.init({{
+  environment:location.hostname==="chanikrwigs.com"?"production":"preview",
+  sendDefaultPii:false,tracesSampleRate:0,replaysSessionSampleRate:0,replaysOnErrorSampleRate:0,
+  allowUrls:[/chanikrwigs\\.com/,/chanikrwigs\\.pages\\.dev/],
+  ignoreErrors:["ResizeObserver loop","Non-Error promise rejection captured"]
+}})}};
+</script>
+<script src="https://js.sentry-cdn.com/c858e752d1bfcbb1b54778217680bdb6.min.js" crossorigin="anonymous"></script>
 </head>
 <body>
 """
@@ -67,8 +78,8 @@ CONTACT_FORM = """<form class="form" data-form="contact" novalidate>
 
 SUBSCRIBE = """<section class="subscribe" id="subscribe"><div class="wrap">
   <div class="sub-head">
-    <h2>Be the first to know</h2>
-    <p>Sales, new collections and exclusive promotions &mdash; straight to your phone.</p>
+    <h2>Get $50 off your next wig</h2>
+    <p>Join our list for $50 off your next wig, plus early access to every sale, new collections and private offers &mdash; straight to your phone.</p>
   </div>
   <form data-form="subscribe" novalidate>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -81,9 +92,9 @@ SUBSCRIBE = """<section class="subscribe" id="subscribe"><div class="wrap">
         <select name="bmonth" aria-label="Birthday month"><option value="">Month</option>MONTHS</select>
         <select name="bday" aria-label="Birthday day"><option value="">Day</option>DAYS</select>
       </div>
-      <button class="btn" type="submit">Subscribe</button>
+      <button class="btn" type="submit">Get my $50 off</button>
     </div>
-    <p class="fine">By subscribing you agree to receive promotional texts from Chani Kr Wigs Salon. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to unsubscribe. <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a></p>
+    <p class="fine">$50 off: new subscribers only, one per customer, not combined with other offers. By subscribing you agree to receive promotional texts from Chani Kr Wigs Salon. Msg frequency varies. Msg &amp; data rates may apply. Reply STOP to unsubscribe. <a href="terms.html">Terms</a> &middot; <a href="privacy.html">Privacy</a></p>
     <p class="err" data-sub-msg></p>
   </form>
 </div></section>
@@ -149,8 +160,8 @@ def footer():
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9]{4,8}"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261211c"></script>
-<script src="js/live.js?v=20261211c"></script>
+<script src="js/site.js?v=20261216a"></script>
+<script src="js/live.js?v=20261216a"></script>
 """
 
 
@@ -301,7 +312,7 @@ def book():
 </div>
 </main>
 """
-        + footer() + '<script src="js/book.js?v=20261211c"></script>\n</body>\n</html>\n')
+        + footer() + '<script src="js/book.js?v=20261216a"></script>\n</body>\n</html>\n')
 
 
 
@@ -485,6 +496,33 @@ def top4():
 """)
 
 
+
+# ---- Instagram "Comment SPECIAL" page (Dec 2026): the December Rina Special picture + WhatsApp / booking buttons.
+# The Instagram auto-reply can only send one text message, so it links here; the og:image shows the picture in the DM preview.
+from urllib.parse import quote as _q
+SPECIAL_WA = "https://wa.me/17186766003?text=" + _q("Hi! I have a question about the December Special")
+def special():
+    og = ('<meta property="og:title" content="December Special on the Rina collection | Chani Kramer Wigs">\n'
+          '<meta property="og:description" content="$300 off Rina Lace Top, Skin Top and Feather, $200 off custom Rina, $700 off Rina Elite. Through December 31.">\n'
+          '<meta property="og:image" content="https://chanikrwigs.com/img/december-special-og.jpg">\n'
+          '<meta property="og:image:width" content="1080">\n<meta property="og:image:height" content="1080">\n'
+          '<meta property="og:url" content="https://chanikrwigs.com/special/">\n<meta property="og:type" content="website">\n')
+    return (head("December Special on the Rina collection | Chani Kramer Wigs Salon",
+                 "$300 off Rina Lace Top, Skin Top and Feather, $200 off custom Rina wigs, $700 off Rina Elite ($900 off each when you buy 2). Through December 31 at our Brooklyn salon.")
+            .replace("</head>", og + WC_CSS, 1)
+        + f"""<main class="t4 sp marble">
+  <img class="sp-img" src="img/december-special.jpg" width="1080" height="1730" alt="December Special on the Rina collection: $300 off Rina Lace Top, Skin Top and Feather wigs, and $200 off Rina Custom wigs. $700 off Rina Elite, or $900 off each when you and a friend come in together and both purchase a Rina Elite. Valid on in-stock wigs and special orders. Place your order with a deposit by December 31, and you can pick it up after. Falls are not included, and this special cannot be combined with the Kallah Sale. Available through December 31 at our Brooklyn salon, 1474 60th Street, during regular business hours.">
+  <p class="t4-addr sp-note">Buying 2 Rina Elites yourself? You also get $900 off each.</p>
+  <a class="btn big" href="{SPECIAL_WA}" target="_blank" rel="noopener">{ICON_WA} WhatsApp us</a>
+  <a class="btn big light" href="book.html">Book a time</a>
+  <a class="btn big light" href="tel:+17186766003">Call {PHONE}</a>
+  <a class="btn big light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chani%20Kramer%20Wigs%20Salon%2C%201474%2060th%20St%2C%20Brooklyn%2C%20NY%2011219" target="_blank" rel="noopener">Get directions</a>
+  <p class="t4-addr">1474 60th Street, Brooklyn NY 11219</p>
+</main>
+</body>
+</html>
+""")
+
 # ---- Wig care shop: each product has an "Order on WhatsApp" button (message goes to the salon's WhatsApp inbox) ----
 from urllib.parse import quote as _q
 def wa_order(text):
@@ -623,7 +661,7 @@ def write_catalog():
     (OUT / "js" / "shop-catalog.json").write_text(_json.dumps(pub), encoding="utf-8")
 
 NOINDEX = '<meta name="robots" content="noindex, nofollow">\n</head>'
-SHOP_JS = '<script src="js/shop.js?v=20261211c"></script>\n'
+SHOP_JS = '<script src="js/shop.js?v=20261216a"></script>\n'
 
 def shop_test():
     """Same shop page, but with option pickers + Add to cart (TEST, hidden, not in the sitemap)."""
@@ -733,6 +771,7 @@ if __name__ == "__main__":
     at("top4", top4())
     at("top3", top4())
     at("shop", shop())
+    at("special", special())   # Instagram "Comment SPECIAL" (December Rina Special)
     # website orders (TEST, hidden: noindex, not in the sitemap, not linked from the menu)
     write_catalog()
     at("shop-test", shop_test())
