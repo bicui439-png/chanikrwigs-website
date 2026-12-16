@@ -125,6 +125,18 @@ window.sentryOnLoad=function(){Sentry.init({
 .sp{padding-top:20px}
 .sp-img{width:100%;max-width:440px;height:auto;display:block;margin:0 auto 18px;box-shadow:-6px 6px 0 var(--blush)}
 .sp .btn svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.sc-human{margin:12px 0 4px;min-height:0}
+.wo-sys{font-size:15px}
+.wo-sys button{margin-left:8px;border:1px solid var(--charcoal);background:#fff;font:inherit;font-size:14px;padding:4px 10px;cursor:pointer}
+.wo-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.wo-tabs button{border:1px solid var(--charcoal);background:#fff;font:inherit;padding:8px 14px;cursor:pointer}
+.wo-tabs button.on{background:var(--charcoal);color:#fff}
+.wo-link label{display:block;margin:10px 0}.wo-link input{display:block;width:100%;max-width:420px;padding:10px;font:inherit;border:1px solid #ccc}
+.wo-link textarea{width:100%;max-width:620px;font:inherit;padding:8px}.wo-url{word-break:break-all;font-size:14px}
+.wo-pay{width:100%;border-collapse:collapse;font-size:15px}.wo-pay th,.wo-pay td{text-align:left;padding:8px;border-bottom:1px solid #e5e1da;vertical-align:top}
+.wo-note{background:#fff6e5;padding:10px}
+.pay-box{max-width:560px;margin:0 auto}.pay-hi{font-size:18px}.pay-box label{display:block;margin:14px 0}.pay-box label input{display:block;width:100%;padding:10px;font:inherit;border:1px solid #ccc;margin-top:4px}
+.sc-fine{font-size:13px;color:#666;margin-top:10px}
 </style>
 <meta name="robots" content="noindex, nofollow">
 </head>
@@ -150,7 +162,7 @@ window.sentryOnLoad=function(){Sentry.init({
 <div class="sc-wrap" data-checkout>
   <section class="sc-box">
     <h2>Your cart</h2>
-    <div data-lines><p>Your cart is empty. <a href="shop-test/">Back to the shop</a></p></div>
+    <div data-lines><p>Your cart is empty. <a href= + base + >Back to the shop</a></p></div>
   </section>
   <form class="sc-box sc-form" data-pay novalidate>
     <h2>Pickup or shipping</h2>
@@ -175,6 +187,7 @@ window.sentryOnLoad=function(){Sentry.init({
     <h2>Payment</h2>
     <div data-card></div>
     <div class="sc-totals" data-totals></div>
+    <div class="sc-human" data-turnstile></div>
     <p class="sc-msg" data-msg role="alert"></p>
     <button class="btn big sc-paybtn" data-paybtn disabled>Pay</button>
     <p class="fine">Your card is entered in secure fields from our card processor (Sola) &ndash; we never see or store your card number.
@@ -269,6 +282,7 @@ window.sentryOnLoad=function(){Sentry.init({
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
 <script src="js/site.js?v=20261216a"></script>
+<script>window.SHOP_BASE="shop-test/";</script>
 <script src="js/shop.js?v=20261216a"></script>
 <script src="js/live.js?v=20261216a"></script>
 </body>

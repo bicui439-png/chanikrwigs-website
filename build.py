@@ -663,8 +663,14 @@ def write_catalog():
 NOINDEX = '<meta name="robots" content="noindex, nofollow">\n</head>'
 SHOP_JS = '<script src="js/shop.js?v=20261216a"></script>\n'
 
-def shop_test():
-    """Same shop page, but with option pickers + Add to cart (TEST, hidden, not in the sitemap)."""
+# LAUNCH SWITCH for the card shop. False = /shop/ stays "Order on WhatsApp" only and the cart shop lives on the
+# hidden test pages (/shop-test/). True = /shop/ gets the cart + /shop/checkout/ (Abe's OK needed, plus the
+# Production settings in Cloudflare: SOLA_KEY, ORDERS KV, AMAZON_LINKS, ORDERS_PIN, Turnstile; no TEST_MODE / ALLOW_TEST_ITEM).
+SHOP_LIVE = False
+
+def shop_test(live=False):
+    """Shop page with option pickers + Add to cart. live=False: hidden TEST copy (/shop-test/, noindex)."""
+    base = "shop/" if live else "shop-test/"
     cat = catalog_json()
     html = shop()
     for img, name, price, desc, how, msg in SHOP_PRODUCTS + [("mist", "Macadamia Hair Mist", "", "", "", "Macadamia Hair Mist ($35)")]:
@@ -686,23 +692,25 @@ def shop_test():
     html = html.replace("Order on WhatsApp</a></p>", 'Order on WhatsApp</a></p>\n  <div class="sc-add sc-mist" data-id="mist"><button class="btn" type="button" data-add>Add the mist to cart &ndash; $35 ($36.05 by card)</button></div>', 1)
     html = html.replace("Tap <b>Order on WhatsApp</b> and we'll confirm your order &mdash; pick it up at the salon, or we'll ship it to you.",
                         "Add what you need to your cart and pay by card &mdash; pick it up at the salon, or we'll ship it to you. Card payments include a 3% card processing charge &mdash; the card price is shown on each item.")
+    cart = f'<a class="sc-cart" href="{base}checkout/" data-cart-link>Cart <b data-cart-count>0</b></a>'
+    html = html.replace("</body>", f'<script>window.SHOP_BASE="{base}";</script>\n' + SHOP_JS + "</body>", 1)
+    if live:
+        return html.replace("<main>", "<main>\n" + cart, 1)
     html = html.replace("</head>", NOINDEX, 1)
-    html = html.replace("<main>", '<main>\n<div class="sc-test">TEST PAGE &mdash; not public yet</div>\n<a class="sc-cart" href="shop-test/checkout/" data-cart-link>Cart <b data-cart-count>0</b></a>', 1)
-    html = html.replace("</body>", SHOP_JS + "</body>", 1)
-    html = html.replace('<div class="sc-test">TEST PAGE &mdash; not public yet</div>',
-        '<div class="sc-test">TEST PAGE &mdash; not public yet &middot; <span class="sc-add" data-id="test-dollar" style="display:inline"><button type="button" data-add style="font:inherit;text-decoration:underline;background:none;border:0;cursor:pointer">add a $1 test item</button></span></div>', 1)
+    html = html.replace("<main>", '<main>\n<div class="sc-test">TEST PAGE &mdash; not public yet &middot; <span class="sc-add" data-id="test-dollar" style="display:inline"><button type="button" data-add style="font:inherit;text-decoration:underline;background:none;border:0;cursor:pointer">add a $1 test item</button></span></div>\n' + cart, 1)
     return html
 
-def checkout():
+def checkout(live=False):
+    base = "shop/" if live else "shop-test/"
+    banner = "" if live else '<div class="sc-test">TEST PAGE &mdash; not public yet</div>\n'
     return (head("Checkout | Chani Kramer Wigs Salon", "Checkout").replace("</head>", WC_CSS, 1).replace("</head>", NOINDEX, 1)
         + header("shop")
         + """<main class="sc-page marble">
-<div class="sc-test">TEST PAGE &mdash; not public yet</div>
-<h1 class="section-title">Checkout</h1>
+""" + banner + """<h1 class="section-title">Checkout</h1>
 <div class="sc-wrap" data-checkout>
   <section class="sc-box">
     <h2>Your cart</h2>
-    <div data-lines><p>Your cart is empty. <a href="shop-test/">Back to the shop</a></p></div>
+    <div data-lines><p>Your cart is empty. <a href="""" + base + """">Back to the shop</a></p></div>
   </section>
   <form class="sc-box sc-form" data-pay novalidate>
     <h2>Pickup or shipping</h2>
@@ -727,6 +735,7 @@ def checkout():
     <h2>Payment</h2>
     <div data-card></div>
     <div class="sc-totals" data-totals></div>
+    <div class="sc-human" data-turnstile></div>
     <p class="sc-msg" data-msg role="alert"></p>
     <button class="btn big sc-paybtn" data-paybtn disabled>Pay</button>
     <p class="fine">Your card is entered in secure fields from our card processor (Sola) &ndash; we never see or store your card number.
@@ -735,14 +744,35 @@ def checkout():
   <section class="sc-box sc-done" data-done hidden></section>
 </div>
 </main>
-""" + footer().replace("<script src=\"js/live.js", SHOP_JS + "<script src=\"js/live.js", 1) + "</body>\n</html>\n")
+""" + footer().replace("<script src=\"js/live.js", f'<script>window.SHOP_BASE="{base}";</script>\n' + SHOP_JS + "<script src=\"js/live.js", 1) + "</body>\n</html>\n")
+
+def pay_page():
+    """'Pay online' page: a customer pays a fixed amount from a signed link the salon texted her. Not in the menu or sitemap."""
+    return (head("Pay online | Chani Kramer Wigs Salon", "Pay online").replace("</head>", WC_CSS, 1).replace("</head>", NOINDEX, 1)
+        + header("")
+        + """<main class="sc-page marble"><h1 class="section-title">Pay online</h1>
+<section class="sc-box pay-box" data-paypage><p>Loading&hellip;</p></section></main>
+""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261216a"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
+
 
 def web_orders():
-    """Tzipora's page: website orders (address, amount paid, what to order on Amazon). Needs the orders PIN."""
+    """Tzipora's page: website orders (address, amount paid, what to order on Amazon), pay links and card payments. Needs the orders PIN."""
     return (head("Website orders", "Website orders").replace("</head>", WC_CSS, 1).replace("</head>", NOINDEX, 1)
         + """<main class="sc-page"><h1 class="section-title">Website orders</h1>
 <form class="sc-box sc-pin" data-pin><input name="pin" type="password" placeholder="Orders PIN" autocomplete="current-password" required><button class="btn">Open</button><p class="sc-msg" data-msg></p></form>
-<div data-orders></div></main>
+<div data-staff hidden>
+<nav class="wo-tabs"><button type="button" data-tab="orders" class="on">Shop orders</button><button type="button" data-tab="link">Make a pay link</button><button type="button" data-tab="payments">Card payments</button></nav>
+<div data-panel="orders"><div data-orders></div></div>
+<div data-panel="link" hidden><form class="sc-box wo-link" data-linkform>
+ <p>Text this link to a customer so she can pay by card online (a deposit, a balance, anything). She sees the amount + the card fee and can't change it. Links work for 30 days and can be paid once.</p>
+ <label>Customer name<input name="name" required maxlength="60"></label>
+ <label>Phone<input name="phone" inputmode="tel" maxlength="20"></label>
+ <label>Amount ($)<input name="amount" inputmode="decimal" required placeholder="250.00"></label>
+ <label>For<input name="for" required maxlength="80" placeholder="Deposit on custom wig"></label>
+ <label>Invoice # in the system (optional)<input name="invoice" maxlength="30" placeholder="INV-2026-123"></label>
+ <button class="btn">Make the link</button><p class="sc-msg" data-msg></p><div data-linkout></div></form></div>
+<div data-panel="payments" hidden><div data-payments></div></div>
+</div></main>
 <script>window.SITE={live:false};</script>
 """ + SHOP_JS + "</body>\n</html>\n")
 
@@ -770,8 +800,13 @@ if __name__ == "__main__":
     at("wigcare", wigcare())
     at("top4", top4())
     at("top3", top4())
-    at("shop", shop())
-    at("special", special())   # Instagram "Comment SPECIAL" (December Rina Special)
+    if SHOP_LIVE:
+        at("shop", shop_test(live=True))          # cart shop (launch switch above)
+        at("shop/checkout", checkout(live=True))
+    else:
+        at("shop", shop())
+    at("special", special())
+    at("pay", pay_page())      # "Pay online" links (signed; staff make them on /web-orders/)   # Instagram "Comment SPECIAL" (December Rina Special)
     # website orders (TEST, hidden: noindex, not in the sitemap, not linked from the menu)
     write_catalog()
     at("shop-test", shop_test())
@@ -783,5 +818,5 @@ if __name__ == "__main__":
     urls = ["/", "/about", "/collections", "/kallah", "/book", "/faq", "/privacy-policy-2/", "/terms-conditions/", "/wigcare/", "/shop/"]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{base}{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /__forms.html\nDisallow: /shop-test/\nDisallow: /web-orders/\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /__forms.html\nDisallow: /shop-test/\nDisallow: /web-orders/\nDisallow: /pay/\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     print("built", [p.name for p in OUT.glob("*.html")])

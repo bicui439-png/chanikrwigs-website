@@ -3,5 +3,6 @@ Allow: /
 Disallow: /__forms.html
 Disallow: /shop-test/
 Disallow: /web-orders/
+Disallow: /pay/
 
 Sitemap: https://chanikrwigs.com/sitemap.xml

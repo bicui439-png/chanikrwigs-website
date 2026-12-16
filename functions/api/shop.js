@@ -6,7 +6,24 @@
 //   TEST_MODE     text - "1" = test mode even when SOLA_KEY is set (no card is charged).
 //   AMAZON_LINKS  secret - JSON {"lace-band":"https://www.amazon.com/dp/...", ...}; only ever shown on /web-orders/.
 //   ORDERS        KV namespace binding - where orders are saved (also used for the attempt limit).
+//   TURNSTILE_SITEKEY (text) + TURNSTILE_SECRET (secret) - Cloudflare Turnstile bot check on "Pay". Both set = on.
+//   SYSTEM_ORDER_URL (text) + WEBSITE_ORDER_KEY (secret) - hand each paid order to the salon system (see ../_system.js).
 import { CATALOG, SETTINGS } from "../_catalog.js";
+import { sendToSystem } from "../_system.js";
+
+// Cloudflare Turnstile: the browser's token is checked with Cloudflare before any card is charged.
+async function humanCheck(env, token, ip) {
+  if (!env.TURNSTILE_SECRET || !env.TURNSTILE_SITEKEY) return true;         // not switched on yet
+  if (!token) return false;
+  const f = new FormData();
+  f.append("secret", env.TURNSTILE_SECRET); f.append("response", String(token).slice(0, 2048));
+  if (ip) f.append("remoteip", ip);
+  try {
+    const r = await fetch("https://challenges.cloudflare.com/turnstile/v0/siteverify", { method: "POST", body: f });
+    const d = await r.json();
+    return !!d.success;
+  } catch { return false; }
+}
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const cents = n => Math.round(n * 100);
@@ -80,7 +97,7 @@ async function solaSale(env, q, det, card, id, ip) {
   const req = {
     xKey: env.SOLA_KEY, xVersion: "5.0.0", xSoftwareName: "chanikrwigs.com", xSoftwareVersion: "1.0", xCommand: "cc:sale",
     xAmount: (q.total / 100).toFixed(2), xTax: (q.tax / 100).toFixed(2), xCardNum: card.num, xCVV: card.cvv, xExp: card.exp,
-    xInvoice: id, xDescription: "Website order " + id, xEmail: det.customer.email, xIP: ip || undefined,
+    xInvoice: id, xDescription: "Website order " + id, xOrderID: id, xCustom01: "shop", xEmail: det.customer.email, xIP: ip || undefined,
     xBillFirstName: det.customer.first, xBillLastName: det.customer.last, xBillPhone: det.customer.phone,
     ...(q.ship ? { xShipFirstName: det.customer.first, xShipLastName: det.customer.last, xShipStreet: det.address.street,
       ...s("xShipStreet2", det.address.street2), xShipCity: det.address.city, xShipState: det.address.state, xShipZip: det.address.zip } : {}),
@@ -96,7 +113,7 @@ async function solaSale(env, q, det, card, id, ip) {
   throw last;
 }
 
-export async function onRequestPost({ request, env }) {
+export async function onRequestPost({ request, env, waitUntil }) {
   let body;
   try { body = await request.json(); } catch { return json({ ok: false, error: "Bad request." }, 400); }
   const test = !env.SOLA_KEY || env.TEST_MODE === "1";        // TEST_MODE=1 switches charging off without removing the key
@@ -105,7 +122,8 @@ export async function onRequestPost({ request, env }) {
 
   if (body.action === "quote") {
     const { lines, ...t } = q;
-    return json({ ok: true, test, ...t, lines: lines.map(({ source, ...l }) => l) });
+    const captcha = env.TURNSTILE_SECRET && env.TURNSTILE_SITEKEY ? env.TURNSTILE_SITEKEY : null;
+    return json({ ok: true, test, captcha, ...t, lines: lines.map(({ source, ...l }) => l) });
   }
   if (body.action !== "pay") return json({ ok: false, error: "Bad request." }, 400);
   if (body.website) return json({ ok: true, orderId: "W000000-0000", total: q.total, test: true });   // honeypot: bots fill "website"
@@ -115,6 +133,7 @@ export async function onRequestPost({ request, env }) {
   if (body.expectedTotal !== q.total) return json({ ok: false, error: "Prices were updated. Please check the total and try again." }, 409);
   const ip = request.headers.get("CF-Connecting-IP") || "";
   if (await tooMany(env, ip)) return json({ ok: false, error: "Too many tries. Please wait a while, or order on WhatsApp." }, 429);
+  if (!(await humanCheck(env, body.turnstile, ip))) return json({ ok: false, error: "Please complete the quick security check above the Pay button and try again.", captchaFailed: true }, 403);
 
   const id = orderId();
   let payment = null;
@@ -143,6 +162,12 @@ export async function onRequestPost({ request, env }) {
   if (env.ORDERS) {
     const key = "order:" + String(9e15 - Date.now()).padStart(16, "0") + ":" + id;   // newest first when listed
     try { await env.ORDERS.put(key, JSON.stringify(order)); saved = true; } catch {}
+    if (saved && payment) { try { await env.ORDERS.put("ref:" + payment.ref, key, { expirationTtl: 400 * 86400 }); } catch {} }   // so Sola's webhook doesn't list it twice
+    // hand the paid order to the salon system in the background (the customer doesn't wait for it)
+    if (saved && !order.test) {
+      const job = sendToSystem(env, order).then(o => env.ORDERS.put(key, JSON.stringify(o))).catch(() => {});
+      if (waitUntil) waitUntil(job); else await job;
+    }
   }
   const summary = q.lines.map(l => `${l.qty} x ${l.name}${Object.keys(l.options).length ? " (" + Object.values(l.options).join(", ") + ")" : ""}`).join("; ");
   const shipTo = q.ship ? `${det.address.street}${det.address.street2 ? ", " + det.address.street2 : ""}, ${det.address.city}, ${det.address.state} ${det.address.zip}` : "pickup";

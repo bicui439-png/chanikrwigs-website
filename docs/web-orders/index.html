@@ -125,13 +125,37 @@ window.sentryOnLoad=function(){Sentry.init({
 .sp{padding-top:20px}
 .sp-img{width:100%;max-width:440px;height:auto;display:block;margin:0 auto 18px;box-shadow:-6px 6px 0 var(--blush)}
 .sp .btn svg{width:18px;height:18px;vertical-align:-3px;margin-right:6px}
+.sc-human{margin:12px 0 4px;min-height:0}
+.wo-sys{font-size:15px}
+.wo-sys button{margin-left:8px;border:1px solid var(--charcoal);background:#fff;font:inherit;font-size:14px;padding:4px 10px;cursor:pointer}
+.wo-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 18px}
+.wo-tabs button{border:1px solid var(--charcoal);background:#fff;font:inherit;padding:8px 14px;cursor:pointer}
+.wo-tabs button.on{background:var(--charcoal);color:#fff}
+.wo-link label{display:block;margin:10px 0}.wo-link input{display:block;width:100%;max-width:420px;padding:10px;font:inherit;border:1px solid #ccc}
+.wo-link textarea{width:100%;max-width:620px;font:inherit;padding:8px}.wo-url{word-break:break-all;font-size:14px}
+.wo-pay{width:100%;border-collapse:collapse;font-size:15px}.wo-pay th,.wo-pay td{text-align:left;padding:8px;border-bottom:1px solid #e5e1da;vertical-align:top}
+.wo-note{background:#fff6e5;padding:10px}
+.pay-box{max-width:560px;margin:0 auto}.pay-hi{font-size:18px}.pay-box label{display:block;margin:14px 0}.pay-box label input{display:block;width:100%;padding:10px;font:inherit;border:1px solid #ccc;margin-top:4px}
+.sc-fine{font-size:13px;color:#666;margin-top:10px}
 </style>
 <meta name="robots" content="noindex, nofollow">
 </head>
 <body>
 <main class="sc-page"><h1 class="section-title">Website orders</h1>
 <form class="sc-box sc-pin" data-pin><input name="pin" type="password" placeholder="Orders PIN" autocomplete="current-password" required><button class="btn">Open</button><p class="sc-msg" data-msg></p></form>
-<div data-orders></div></main>
+<div data-staff hidden>
+<nav class="wo-tabs"><button type="button" data-tab="orders" class="on">Shop orders</button><button type="button" data-tab="link">Make a pay link</button><button type="button" data-tab="payments">Card payments</button></nav>
+<div data-panel="orders"><div data-orders></div></div>
+<div data-panel="link" hidden><form class="sc-box wo-link" data-linkform>
+ <p>Text this link to a customer so she can pay by card online (a deposit, a balance, anything). She sees the amount + the card fee and can't change it. Links work for 30 days and can be paid once.</p>
+ <label>Customer name<input name="name" required maxlength="60"></label>
+ <label>Phone<input name="phone" inputmode="tel" maxlength="20"></label>
+ <label>Amount ($)<input name="amount" inputmode="decimal" required placeholder="250.00"></label>
+ <label>For<input name="for" required maxlength="80" placeholder="Deposit on custom wig"></label>
+ <label>Invoice # in the system (optional)<input name="invoice" maxlength="30" placeholder="INV-2026-123"></label>
+ <button class="btn">Make the link</button><p class="sc-msg" data-msg></p><div data-linkout></div></form></div>
+<div data-panel="payments" hidden><div data-payments></div></div>
+</div></main>
 <script>window.SITE={live:false};</script>
 <script src="js/shop.js?v=20261216a"></script>
 </body>

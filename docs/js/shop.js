@@ -1,4 +1,5 @@
-// Website orders (TEST pages /shop-test/, /shop-test/checkout/ and Tzipora's /web-orders/).
+// Website orders (shop page + /checkout/, and Tzipora's /web-orders/). window.SHOP_BASE = the shop page's folder
+// ("shop-test/" on the test pages, "shop/" once the shop is live).
 // Cart lives in the browser (localStorage). The server (functions/api/shop.js) prices every order
 // from its own price list and charges the card through Sola; the browser's totals are only for display.
 window.SHOP = window.SHOP || {
@@ -24,6 +25,7 @@ window.SHOP = window.SHOP || {
     if (!r.ok && !d.error) d.error = "Something went wrong. Please try again, or order on WhatsApp.";
     return d;
   };
+  const BASE = window.SHOP_BASE || "shop-test/";
   count();
 
   // ---------- shop page: Add to cart ----------
@@ -52,7 +54,7 @@ window.SHOP = window.SHOP || {
     function drawLines() {
       const cart = load().filter(l => cat[l.id]);
       const box = $("[data-lines]", co);
-      if (!cart.length) { box.innerHTML = '<p>Your cart is empty. <a href="shop-test/">Back to the shop</a></p>'; payBtn.disabled = true; $("[data-totals]", co).innerHTML = ""; return; }
+      if (!cart.length) { box.innerHTML = `<p>Your cart is empty. <a href="${BASE}">Back to the shop</a></p>`; payBtn.disabled = true; $("[data-totals]", co).innerHTML = ""; return; }
       box.innerHTML = cart.map((l, i) => {
         const c = cat[l.id], opts = Object.entries(l.options || {}).map(([k, x]) => `${esc(k)}: ${esc(x)}`).join(" &middot; ");
         let unit = c.price;
@@ -62,7 +64,7 @@ window.SHOP = window.SHOP || {
             <div class="sc-qty"><button type="button" data-q="${i}" data-d="-1" aria-label="One less">&minus;</button>${l.qty}<button type="button" data-q="${i}" data-d="1" aria-label="One more">+</button>
             <button type="button" class="sc-rm" data-rm="${i}">Remove</button></div></div>
           <div>$${(unit * l.qty).toFixed(2)}</div></div>`;
-      }).join("") + '<p><a href="shop-test/">&larr; Keep shopping</a></p>';
+      }).join("") + `<p><a href="${BASE}">&larr; Keep shopping</a></p>`;
       $$("[data-q]", box).forEach(b => b.addEventListener("click", () => {
         const c = load().filter(l => cat[l.id]), l = c[+b.dataset.q]; l.qty = Math.max(1, Math.min(10, l.qty + +b.dataset.d)); save(c); refresh();
       }));
@@ -82,9 +84,24 @@ window.SHOP = window.SHOP || {
         ${d.cardFee ? `<div><span>Card processing (${+(d.cardFeeRate * 100).toFixed(2)}%)</span><span>${money(d.cardFee)}</span></div>` : ""}
         <div><span>Sales tax${d.taxRate ? " (NY " + (d.taxRate * 100).toFixed(3).replace(/0+$/, "") + "%)" : ""}</span><span>${money(d.tax)}</span></div>
         <div class="grand"><span>Total</span><span>${money(d.total)}</span></div>`;
+      if (d.captcha) human(d.captcha);
       payBtn.textContent = (d.test ? "Place TEST order – " : "Pay ") + money(d.total);
       payBtn.disabled = !(cardReady || d.test);
     }
+    // Cloudflare Turnstile (bot check) - only when the server has it switched on (quote.captcha = site key)
+    let tsToken = "", tsId = null, tsLoading = false;
+    function human(sitekey) {
+      if (tsId !== null || tsLoading) return;
+      const go = () => { tsId = turnstile.render($("[data-turnstile]", co), { sitekey, theme: "light", callback: t => (tsToken = t), "expired-callback": () => (tsToken = ""), "error-callback": () => (tsToken = "") }); };
+      if (window.turnstile) return go();
+      tsLoading = true;
+      const sc = document.createElement("script");
+      sc.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"; sc.async = true;
+      sc.onload = () => { tsLoading = false; go(); };
+      document.head.appendChild(sc);
+    }
+    const humanReset = () => { tsToken = ""; if (tsId !== null && window.turnstile) try { turnstile.reset(tsId); } catch {} };
+
     function refresh() { drawLines(); clearTimeout(qTimer); qTimer = setTimeout(getQuote, 250); }
 
     $$("input[name=fulfilment]", form).forEach(r => r.addEventListener("change", () => { $("[data-ship]", form).hidden = fulfilment() !== "ship"; refresh(); }));
@@ -132,7 +149,7 @@ window.SHOP = window.SHOP || {
         action: "pay", items: load().filter(l => cat[l.id]), fulfilment: fulfilment(), website: v("website"), note: v("note"),
         customer: { first: v("first"), last: v("last"), phone: v("phone"), email: v("email") },
         address: { street: v("street"), street2: v("street2"), city: v("city"), state: v("state"), zip: v("zip") },
-        expectedTotal: quote.total,
+        expectedTotal: quote.total, turnstile: tsToken,
       };
       payBtn.disabled = true; const label = payBtn.textContent; payBtn.textContent = "Processing…";
       try {
@@ -146,6 +163,7 @@ window.SHOP = window.SHOP || {
         done(d, body);
       } catch (err) {
         msg.textContent = err.message || "Something went wrong.";
+        humanReset();
         payBtn.textContent = label; payBtn.disabled = false;
         if (SHOP.ifieldsKey && window.clearIfield) { try { clearIfield("cvv"); } catch {} }
       }
@@ -159,7 +177,7 @@ window.SHOP = window.SHOP || {
         <p>Order number <b>${esc(d.orderId)}</b> &middot; ${d.test ? "nothing was charged" : "paid " + money(d.total)}</p>
         <p>${body.fulfilment === "ship" ? "We'll send it to you and text you when it's on its way." : "We'll text you when it's ready to pick up at 1474 60th St, Brooklyn."}
         Questions? <a href="https://wa.me/17186766003" target="_blank" rel="noopener">WhatsApp us</a> or call 718-676-6003.</p>
-        <p><a class="btn" href="shop-test/">Back to the shop</a></p>`;
+        <p><a class="btn" href="${BASE}">Back to the shop</a></p>`;
       // email heads-up to the salon (no Amazon links in it; the full order is on the Website orders page)
       if (window.SITE && SITE.live && SITE.formKey) {
         fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -179,10 +197,18 @@ window.SHOP = window.SHOP || {
     const list = $("[data-orders]"), m = $("[data-msg]", pinForm);
     let pin = sessionStorage.getItem("wo_pin") || "";
     const STATUS = [["new", "New"], ["ordered", "Ordered on Amazon"], ["ready", "Ready for pickup"], ["shipped", "Shipped"], ["done", "Picked up / delivered"]];
+    function sysLine(o, on) {
+      const s = o.system || {};
+      if (o.test || s.status === "test") return "Test order &ndash; not sent to the salon system.";
+      if (s.status === "sent") return `<b>In the salon system</b> &middot; invoice ${esc(s.invoice)}`;
+      const why = s.status === "failed" ? `Not in the salon system yet (${esc(s.error || "error")}).` : "Not in the salon system yet &ndash; enter it in the POS by hand.";
+      return why + (on ? ` <button type="button" data-resend="${esc(o.key)}">Send to the system</button>` : "");
+    }
     async function show() {
       const d = await api("orders", { pin, action: "list" });
       if (!d.ok) { m.textContent = d.error; pinForm.hidden = false; return; }
       sessionStorage.setItem("wo_pin", pin); pinForm.hidden = true;
+      const staff = $("[data-staff]"); if (staff) staff.hidden = false;
       list.innerHTML = d.orders.length ? d.orders.map(o => `<section class="sc-box wo-order">
         <h3><span>${esc(o.id)} &middot; ${esc(new Date(o.created).toLocaleString("en-US"))}</span><span>${money(o.total)} ${o.test ? '<span class="wo-tag test">test</span>' : ""}</span></h3>
         <p><b>${esc(o.customer.first)} ${esc(o.customer.last)}</b> &middot; <a href="tel:${esc(o.customer.phone)}">${esc(o.customer.phone)}</a> &middot; ${esc(o.customer.email)}</p>
@@ -192,11 +218,62 @@ window.SHOP = window.SHOP || {
           <td>${money(l.total)}</td><td><span class="wo-tag ${l.source}">${l.source === "amazon" ? "Amazon" : "from salon"}</span>
           ${l.amazon ? ` <a href="${esc(l.amazon)}" target="_blank" rel="noopener">Order on Amazon</a>` : ""}</td></tr>`).join("")}
           <tr><td>Shipping ${money(o.shipping)}${o.cardFee ? " &middot; Card fee " + money(o.cardFee) : ""} &middot; Tax ${money(o.tax)}</td><td><b>${money(o.total)}</b></td><td>${o.payment ? "Card " + esc(o.payment.card) + " &middot; Sola ref " + esc(o.payment.ref) : ""}</td></tr></table>
+        <p class="wo-sys">${sysLine(o, d.system)}</p>
         <div class="wo-actions">${STATUS.map(([k, label]) => `<button type="button" data-k="${esc(o.key)}" data-s="${k}" class="${o.status === k ? "on" : ""}">${label}</button>`).join("")}</div>
       </section>`).join("") : "<p>No website orders yet.</p>";
+      $$("[data-resend]", list).forEach(b => b.addEventListener("click", async () => {
+        b.disabled = true; b.textContent = "Sending…";
+        const r = await api("orders", { pin, action: "resend", key: b.dataset.resend });
+        if (r.ok) show(); else { b.textContent = "Not sent: " + (r.error || "try again"); b.disabled = false; }
+      }));
       $$("[data-s]", list).forEach(b => b.addEventListener("click", async () => {
         const r = await api("orders", { pin, action: "status", key: b.dataset.k, status: b.dataset.s });
         if (r.ok) show(); else b.textContent = r.error;
+      }));
+    }
+    // tabs: Shop orders / Make a pay link / Card payments
+    $$("[data-tab]").forEach(t => t.addEventListener("click", () => {
+      $$("[data-tab]").forEach(x => x.classList.toggle("on", x === t));
+      $$("[data-panel]").forEach(p => (p.hidden = p.dataset.panel !== t.dataset.tab));
+      if (t.dataset.tab === "payments") payments();
+    }));
+    const lf = $("[data-linkform]");
+    if (lf) lf.addEventListener("submit", async e => {
+      e.preventDefault();
+      const f = n => lf.elements[n].value.trim(), lm = $("[data-msg]", lf), out = $("[data-linkout]", lf);
+      lm.textContent = ""; out.innerHTML = "";
+      const r = await api("orders", { pin, action: "link", name: f("name"), phone: f("phone"), amount: f("amount"), for: f("for"), invoice: f("invoice") });
+      if (!r.ok) { lm.textContent = r.error; return; }
+      const text = `Hi ${f("name").split(" ")[0]}, here is your secure link to pay Chani Kramer Wigs for ${f("for")}: ${r.url}`;
+      out.innerHTML = `<p class="wo-url">${esc(r.url)}</p><textarea rows="3" readonly>${esc(text)}</textarea>
+        <p><button type="button" class="btn" data-copy>Copy message</button> <a href="${esc(r.url)}" target="_blank" rel="noopener">Open the pay page</a></p>`;
+      $("[data-copy]", out).addEventListener("click", async ev => {
+        try { await navigator.clipboard.writeText(text); ev.target.textContent = "Copied ✓"; } catch { $("textarea", out).select(); }
+      });
+    });
+    async function payments() {
+      const box = $("[data-payments]"); if (!box) return;
+      box.innerHTML = "<p>Loading…</p>";
+      const d = await api("orders", { pin, action: "payments" });
+      if (!d.ok) { box.innerHTML = `<p>${esc(d.error)}</p>`; return; }
+      const sysP = p => {
+        const s = p.system || {};
+        if (p.test || s.status === "test") return "Test &ndash; not sent to the system";
+        if (s.status === "sent") return "<b>In the salon system</b>" + (s.invoice ? " &middot; " + esc(s.invoice) : "");
+        return (s.status === "failed" ? "Not in the system (" + esc(s.error) + ")" : "Not in the system yet &ndash; enter it in the POS")
+          + (d.system ? ` <button type="button" data-presend="${esc(p.key)}">Send to the system</button>` : "");
+      };
+      const rows = d.payments.map(p => p.kind === "paylink"
+        ? `<tr><td>${esc(new Date(p.when).toLocaleString("en-US"))}</td><td><b>${esc(p.name)}</b><br>${esc(p.for)}${p.invoice ? " &middot; " + esc(p.invoice) : ""}</td>
+            <td>${money(p.amount)}${p.cardFee ? "<br><small>+ fee " + money(p.cardFee) + "</small>" : ""}</td><td>Pay link ${p.test ? '<span class="wo-tag test">test</span>' : ""}${p.payment ? "<br><small>" + esc(p.payment.card) + " &middot; ref " + esc(p.payment.ref) + "</small>" : ""}</td><td>${sysP(p)}</td></tr>`
+        : `<tr><td>${esc(new Date(p.when).toLocaleString("en-US"))}</td><td><b>${esc(p.xName || [p.xBillFirstName, p.xBillLastName].filter(Boolean).join(" ") || "-")}</b><br>${esc(p.xDescription || p.xInvoice || "")}</td>
+            <td>${esc(p.xAuthAmount || p.xAmount || "")}</td><td>${esc(p.xCommand || "")} &middot; ${esc(p.xResponseResult || p.xStatus || "")}<br><small>${esc(p.xMaskedCardNumber || "")} &middot; ref ${esc(p.xRefNum)}</small></td><td>From Sola${p.xSoftwareName ? " (" + esc(p.xSoftwareName) + ")" : ""}</td></tr>`).join("");
+      box.innerHTML = `${d.hook ? "" : '<p class="wo-note">Sola\'s webhook isn\'t switched on yet, so only pay-link payments show here.</p>'}
+        ${rows ? `<table class="wo-pay"><tr><th>When</th><th>Who / for</th><th>Amount</th><th>How</th><th>Salon system</th></tr>${rows}</table>` : "<p>No card payments yet.</p>"}`;
+      $$("[data-presend]", box).forEach(b => b.addEventListener("click", async () => {
+        b.disabled = true; b.textContent = "Sending…";
+        const r = await api("orders", { pin, action: "payresend", key: b.dataset.presend });
+        if (r.ok) payments(); else { b.textContent = "Not sent: " + (r.error || "try again"); b.disabled = false; }
       }));
     }
     pinForm.addEventListener("submit", e => { e.preventDefault(); pin = pinForm.elements.pin.value; m.textContent = ""; show(); });
