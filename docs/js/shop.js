@@ -18,7 +18,11 @@ window.SHOP = window.SHOP || {
   const load = () => { try { return JSON.parse(localStorage.getItem(KEY) || "[]"); } catch { return []; } };
   const save = c => { try { localStorage.setItem(KEY, JSON.stringify(c)); } catch {} count(); };
   const same = (a, b) => a.id === b.id && JSON.stringify(a.options || {}) === JSON.stringify(b.options || {});
-  const count = () => $$("[data-cart-count]").forEach(e => (e.textContent = load().reduce((n, l) => n + l.qty, 0)));
+  const count = () => {
+    const n = load().reduce((n, l) => n + l.qty, 0);
+    $$("[data-cart-count]").forEach(e => (e.textContent = n));
+    $$("[data-cart-link]").forEach(a => a.classList.toggle("sc-empty", !n));   // the cart button shows once something is in it
+  };
   const api = async (path, body) => {
     const r = await fetch("/api/" + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) });
     let d = {}; try { d = await r.json(); } catch {}

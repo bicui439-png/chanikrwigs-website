@@ -26,7 +26,7 @@ def head(title, desc):
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261216d">
+<link rel="stylesheet" href="css/site.css?v=20261216e">
 <script>
 // Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
 // "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
@@ -160,8 +160,8 @@ def footer():
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9]{4,8}"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261216d"></script>
-<script src="js/live.js?v=20261216d"></script>
+<script src="js/site.js?v=20261216e"></script>
+<script src="js/live.js?v=20261216e"></script>
 """
 
 
@@ -312,7 +312,7 @@ def book():
 </div>
 </main>
 """
-        + footer() + '<script src="js/book.js?v=20261216d"></script>\n</body>\n</html>\n')
+        + footer() + '<script src="js/book.js?v=20261216e"></script>\n</body>\n</html>\n')
 
 
 
@@ -591,8 +591,10 @@ def shop():
       <div class="sh-body">
         <h3>{name}</h3>
         <div class="wc-price">{price}</div>
+        <details class="sh-more" open><summary>Details</summary>
         <p>{desc}</p>
         {f'<p class="sh-how"><b>How to use:</b> {how}</p>' if how else ''}
+        </details>
         <a class="btn sh-order" href="{wa_order(msg)}" target="_blank" rel="noopener">{ICON_WA} Order on WhatsApp</a>
       </div>
     </article>""" for img, name, price, desc, how, msg in SHOP_PRODUCTS)
@@ -609,6 +611,7 @@ def shop():
   <div class="sh-grid">{cards}
   </div>
   <p class="sh-note sh-extra">Also available: <b>Macadamia Hair Mist</b> ($35), a light leave-in spray that keeps the hair soft and shiny between washes. Spray lightly on the lengths, never on the lace or the part. <a href="{wa_order('Macadamia Hair Mist ($35)')}" target="_blank" rel="noopener">Order on WhatsApp</a></p>
+  <script>if (matchMedia("(max-width:560px)").matches) document.querySelectorAll(".sh-more").forEach(d => d.open = false);</script>
   <p class="sh-note">Prices before sales tax. Not sure what you need? <a href="wigcare/">See how we use each one</a> or just ask us on WhatsApp.</p>
 
   <div class="wc-cta">
@@ -661,7 +664,7 @@ def write_catalog():
     (OUT / "js" / "shop-catalog.json").write_text(_json.dumps(pub), encoding="utf-8")
 
 NOINDEX = '<meta name="robots" content="noindex, nofollow">\n</head>'
-SHOP_JS = '<script src="js/shop.js?v=20261216d"></script>\n'
+SHOP_JS = '<script src="js/shop.js?v=20261216e"></script>\n'
 
 # LAUNCH SWITCH for the card shop. False = /shop/ stays "Order on WhatsApp" only and the cart shop lives on the
 # hidden test pages (/shop-test/). True = /shop/ gets the cart + /shop/checkout/ (Abe's OK needed, plus the
@@ -681,17 +684,12 @@ def shop_test(live=False):
                       + "".join(f'<option>{ch["label"]}</option>' for ch in o["choices"]) + "</select></label>" for o in c["options"])
         btn = f'<div class="sc-add" data-id="{img}">{sel}<button class="btn sh-order" type="button" data-add>Add to cart</button></div>'
         wa = f'<a class="btn sh-order" href="{wa_order(msg)}" target="_blank" rel="noopener">{ICON_WA} Order on WhatsApp</a>'
-        # NY GBL 518: the card price has to be posted before checkout, so each item shows it next to the price
-        if price:
-            prices = sorted({ch["price"] for o in c["options"] for ch in o["choices"] if ch["price"] is not None}) or [c["price"]]
-            card = " / ".join(f"${round(v * (1 + SHOP_SETTINGS['cardFee']), 2):,.2f}" for v in prices)
-            html = html.replace(f'<h3>{name}</h3>\n        <div class="wc-price">{price}</div>',
-                                f'<h3>{name}</h3>\n        <div class="wc-price">{price} <span class="sc-cardprice">&middot; {card} by card</span></div>', 1)
+        # Abe (Dec 16): don't show a separate card price on each item; the 3% line appears at checkout only
         if wa in html:
             html = html.replace(wa, btn + f'<a class="sc-wa" href="{wa_order(msg)}" target="_blank" rel="noopener">or order on WhatsApp</a>', 1)
-    html = html.replace("Order on WhatsApp</a></p>", 'Order on WhatsApp</a></p>\n  <div class="sc-add sc-mist" data-id="mist"><button class="btn" type="button" data-add>Add the mist to cart &ndash; $35 ($36.05 by card)</button></div>', 1)
+    html = html.replace("Order on WhatsApp</a></p>", 'Order on WhatsApp</a></p>\n  <div class="sc-add sc-mist" data-id="mist"><button class="btn" type="button" data-add>Add the mist to cart &ndash; $35</button></div>', 1)
     html = html.replace("Tap <b>Order on WhatsApp</b> and we'll confirm your order &mdash; pick it up at the salon, or we'll ship it to you.",
-                        "Add what you need to your cart and pay by card &mdash; pick it up at the salon, or we'll ship it to you. Card payments include a 3% card processing charge &mdash; the card price is shown on each item.")
+                        "Add what you need to your cart and pay by card &mdash; pick it up at the salon, or we'll ship it to you. A 3% card processing fee is added at checkout.")
     cart = f'<a class="sc-cart" href="{base}checkout/" data-cart-link>Cart <b data-cart-count>0</b></a>'
     html = html.replace("</body>", f'<script>window.SHOP_BASE="{base}";</script>\n' + SHOP_JS + "</body>", 1)
     if live:
@@ -752,7 +750,7 @@ def pay_page():
         + header("")
         + """<main class="sc-page marble"><h1 class="section-title">Pay online</h1>
 <section class="sc-box pay-box" data-paypage><p>Loading&hellip;</p></section></main>
-""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261216d"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
+""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261216e"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
 
 
 def web_orders():

@@ -9,7 +9,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261216d">
+<link rel="stylesheet" href="css/site.css?v=20261216e">
 <script>
 // Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
 // "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
@@ -145,6 +145,30 @@ window.sentryOnLoad=function(){Sentry.init({
 .pay-box{max-width:560px;margin:0 auto}.pay-hi{font-size:18px}.pay-box label{display:block;margin:14px 0}.pay-box label input{display:block;width:100%;padding:10px;font:inherit;border:1px solid #ccc;margin-top:4px}
 .sc-fine{font-size:13px;color:#666;margin-top:10px}
 .wo-health{font-size:14px;display:flex;gap:14px;flex-wrap:wrap}.hk-ok{color:#2e7d32}.hk-no{color:#b3261e}
+/* phone layout of the shop (Abe, Dec 16) */
+.sh-more summary{display:none}
+.sh-more[open] summary{display:none}
+.sc-cart.sc-empty{display:none}
+@media (max-width:560px){
+ .sh-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+ .sh-card{box-shadow:-6px 6px 0 var(--blush)}
+ .sh-body{padding:12px 10px 14px}
+ .sh-body h3{font-size:15px;line-height:1.25;margin-bottom:2px}
+ .sh-body .wc-price{font-size:17px;margin-bottom:6px}
+ .sh-more summary{display:block;cursor:pointer;font-size:13px;text-decoration:underline;margin:0 0 8px;list-style:none}
+ .sh-more summary::-webkit-details-marker{display:none}
+ .sh-more[open] summary{display:block}
+ .sh-more p{font-size:13px}
+ .sc-add{gap:6px}
+ .sc-opt{flex-direction:column;align-items:stretch;gap:4px;font-size:13px}
+ .sc-opt select{max-width:none;font-size:14px;padding:6px 4px}
+ .sc-add .btn{font-size:12px;padding:10px 4px;letter-spacing:.04em}
+ .sc-wa{font-size:12px}
+ .sc-mist .btn{font-size:13px}
+ .wc-intro{font-size:16px}
+ .page-hero{min-height:230px}
+ .sc-cart{top:auto;bottom:22px;left:50%;right:auto;transform:translateX(-50%);padding:10px 16px;font-size:14px;box-shadow:-4px 4px 0 var(--blush)}
+}
 </style>
 </head>
 <body>
