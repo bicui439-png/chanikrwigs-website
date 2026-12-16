@@ -9,7 +9,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261216b">
+<link rel="stylesheet" href="css/site.css?v=20261216c">
 <script>
 // Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
 // "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
@@ -156,145 +156,147 @@ window.sentryOnLoad=function(){Sentry.init({
   </nav>
 </div></header>
 <main>
+<a class="sc-cart" href="shop/checkout/" data-cart-link>Cart <b data-cart-count>0</b></a>
 <section class="page-hero photo-bg" style="background-image:url('img/hero-station.webp')">
   <div><div class="script wc-script">loved in our salon</div><h1 class="section-title">Wig care shop</h1></div>
 </section>
 
 <section class="wc marble">
-  <p class="wc-intro">The products we use and trust every day. Tap <b>Order on WhatsApp</b> and we'll confirm your order &mdash; pick it up at the salon, or we'll ship it to you.</p>
+  <p class="wc-intro">The products we use and trust every day. Add what you need to your cart and pay by card &mdash; pick it up at the salon, or we'll ship it to you. Card payments include a 3% card processing charge &mdash; the card price is shown on each item.</p>
   <div class="sh-grid">
     <article class="sh-card" id="lace-band">
       <img src="img/shop-lace-band.webp" alt="Milano Lace Band" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Milano Lace Band</h3>
-        <div class="wc-price">$25</div>
+        <div class="wc-price">$25 <span class="sc-cardprice">&middot; $25.75 by card</span></div>
         <p>Holds a lace wig securely all day with no clips or glue, protects your edges and prevents headaches. Nude for light skin, brown for medium to dark.</p>
         <p class="sh-how"><b>How to use:</b> Put it on just behind your hairline, then put on your wig. The soft band grips the wig so it stays in place.</p>
-        <a class="btn sh-order" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Milano%20Lace%20Band%20%28%2425%29%2C%20color%3A%20nude%20/%20brown" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path fill="currentColor" d="M8.6 7.4c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.2 1.7 2.1 2.3.3.2.6.3.8.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .6-.3 1.4-.9 1.8-.6.4-1.6.6-3.3-.1-2-.9-3.6-2.6-4.4-4.3-.6-1.4-.4-2.6.2-3.2z"/></svg> Order on WhatsApp</a>
+        <div class="sc-add" data-id="lace-band"><label class="sc-opt">Color<select data-opt="Color"><option>Nude</option><option>Brown</option></select></label><button class="btn sh-order" type="button" data-add>Add to cart</button></div><a class="sc-wa" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Milano%20Lace%20Band%20%28%2425%29%2C%20color%3A%20nude%20/%20brown" target="_blank" rel="noopener">or order on WhatsApp</a>
       </div>
     </article>
     <article class="sh-card" id="brush">
       <img src="img/shop-brush.webp" alt="Wig Brush" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Wig Brush</h3>
-        <div class="wc-price">$15</div>
+        <div class="wc-price">$15 <span class="sc-cardprice">&middot; $15.45 by card</span></div>
         <p>Our Chani Kramer vent brush, the one we use in the salon. Detangles every day without frizz or pulling.</p>
         <p class="sh-how"><b>How to use:</b> Hold the hair in your hand and brush the ends first, then work your way up. Never brush hard from the top down.</p>
-        <a class="btn sh-order" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Wig%20Brush%20%28%2415%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path fill="currentColor" d="M8.6 7.4c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.2 1.7 2.1 2.3.3.2.6.3.8.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .6-.3 1.4-.9 1.8-.6.4-1.6.6-3.3-.1-2-.9-3.6-2.6-4.4-4.3-.6-1.4-.4-2.6.2-3.2z"/></svg> Order on WhatsApp</a>
+        <div class="sc-add" data-id="brush"><button class="btn sh-order" type="button" data-add>Add to cart</button></div><a class="sc-wa" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Wig%20Brush%20%28%2415%29" target="_blank" rel="noopener">or order on WhatsApp</a>
       </div>
     </article>
     <article class="sh-card" id="wax-stick">
       <img src="img/shop-wax-stick.webp" alt="Wax Stick" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Wax Stick</h3>
-        <div class="wc-price">$10</div>
+        <div class="wc-price">$10 <span class="sc-cardprice">&middot; $10.30 by card</span></div>
         <p>Our own Chani Kramer wax stick (75 g). Tames flyaways at the part and hairline for a sleek, fresh-from-the-salon look.</p>
         <p class="sh-how"><b>How to use:</b> Glide it lightly along the part or over flyaways, then smooth with your finger. A little goes a long way.</p>
-        <a class="btn sh-order" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Wax%20Stick%20%28%2410%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path fill="currentColor" d="M8.6 7.4c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.2 1.7 2.1 2.3.3.2.6.3.8.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .6-.3 1.4-.9 1.8-.6.4-1.6.6-3.3-.1-2-.9-3.6-2.6-4.4-4.3-.6-1.4-.4-2.6.2-3.2z"/></svg> Order on WhatsApp</a>
+        <div class="sc-add" data-id="wax-stick"><button class="btn sh-order" type="button" data-add>Add to cart</button></div><a class="sc-wa" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Wax%20Stick%20%28%2410%29" target="_blank" rel="noopener">or order on WhatsApp</a>
       </div>
     </article>
     <article class="sh-card" id="kallah">
       <img src="img/shop-kallah.webp" alt="Kallah Package" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Kallah Package</h3>
-        <div class="wc-price">$100</div>
+        <div class="wc-price">$100 <span class="sc-cardprice">&middot; $103.00 by card</span></div>
         <p>Everything a kallah needs to care for her new wigs from day one: a Wig Bag, a wig head, our brush and a few small products.</p>
         <p class="sh-how"><b>How to use:</b> We'll show you how to use each piece when you pick it up.</p>
-        <a class="btn sh-order" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Kallah%20Package%20%28%24100%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path fill="currentColor" d="M8.6 7.4c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.2 1.7 2.1 2.3.3.2.6.3.8.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .6-.3 1.4-.9 1.8-.6.4-1.6.6-3.3-.1-2-.9-3.6-2.6-4.4-4.3-.6-1.4-.4-2.6.2-3.2z"/></svg> Order on WhatsApp</a>
+        <div class="sc-add" data-id="kallah"><button class="btn sh-order" type="button" data-add>Add to cart</button></div><a class="sc-wa" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Kallah%20Package%20%28%24100%29" target="_blank" rel="noopener">or order on WhatsApp</a>
       </div>
     </article>
     <article class="sh-card" id="head-17">
       <img src="img/shop-head-17.webp" alt="Wig Head &ndash; 17 inch" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Wig Head &ndash; 17 inch</h3>
-        <div class="wc-price">$20</div>
+        <div class="wc-price">$20 <span class="sc-cardprice">&middot; $20.60 by card</span></div>
         <p>A long-neck foam head for longer wigs. Keeps the wig in shape overnight and between wears.</p>
         <p class="sh-how"><b>How to use:</b> Put the wig on the head with the lace hanging a little off the front, so the lace isn't pressed or stretched.</p>
-        <a class="btn sh-order" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%2017-inch%20Wig%20Head%20%28%2420%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path fill="currentColor" d="M8.6 7.4c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.2 1.7 2.1 2.3.3.2.6.3.8.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .6-.3 1.4-.9 1.8-.6.4-1.6.6-3.3-.1-2-.9-3.6-2.6-4.4-4.3-.6-1.4-.4-2.6.2-3.2z"/></svg> Order on WhatsApp</a>
+        <div class="sc-add" data-id="head-17"><button class="btn sh-order" type="button" data-add>Add to cart</button></div><a class="sc-wa" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%2017-inch%20Wig%20Head%20%28%2420%29" target="_blank" rel="noopener">or order on WhatsApp</a>
       </div>
     </article>
     <article class="sh-card" id="head-14">
       <img src="img/shop-head-14.webp" alt="Wig Head &ndash; 14 inch" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Wig Head &ndash; 14 inch</h3>
-        <div class="wc-price">$20</div>
+        <div class="wc-price">$20 <span class="sc-cardprice">&middot; $20.60 by card</span></div>
         <p>A foam head on a round base, for shorter wigs and falls. Keeps them in shape between wears.</p>
         <p class="sh-how"><b>How to use:</b> Put the wig on the head with the lace hanging a little off the front, so the lace isn't pressed or stretched.</p>
-        <a class="btn sh-order" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%2014-inch%20Wig%20Head%20%28%2420%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path fill="currentColor" d="M8.6 7.4c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.2 1.7 2.1 2.3.3.2.6.3.8.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .6-.3 1.4-.9 1.8-.6.4-1.6.6-3.3-.1-2-.9-3.6-2.6-4.4-4.3-.6-1.4-.4-2.6.2-3.2z"/></svg> Order on WhatsApp</a>
+        <div class="sc-add" data-id="head-14"><button class="btn sh-order" type="button" data-add>Add to cart</button></div><a class="sc-wa" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%2014-inch%20Wig%20Head%20%28%2420%29" target="_blank" rel="noopener">or order on WhatsApp</a>
       </div>
     </article>
     <article class="sh-card" id="stand">
       <img src="img/shop-stand.webp" alt="Adjustable Wig Stand" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Adjustable Wig Stand</h3>
-        <div class="wc-price">$60</div>
+        <div class="wc-price">$60 <span class="sc-cardprice">&middot; $61.80 by card</span></div>
         <p>A height-adjustable stand with a soft dome, for styling and storing your wig at home.</p>
         <p class="sh-how"><b>How to use:</b> Set it to a comfortable height, place the wig on the dome, and brush or style it there instead of on your head.</p>
-        <a class="btn sh-order" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Adjustable%20Wig%20Stand%20%28%2460%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path fill="currentColor" d="M8.6 7.4c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.2 1.7 2.1 2.3.3.2.6.3.8.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .6-.3 1.4-.9 1.8-.6.4-1.6.6-3.3-.1-2-.9-3.6-2.6-4.4-4.3-.6-1.4-.4-2.6.2-3.2z"/></svg> Order on WhatsApp</a>
+        <div class="sc-add" data-id="stand"><button class="btn sh-order" type="button" data-add>Add to cart</button></div><a class="sc-wa" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Adjustable%20Wig%20Stand%20%28%2460%29" target="_blank" rel="noopener">or order on WhatsApp</a>
       </div>
     </article>
     <article class="sh-card" id="bag-black">
       <img src="img/shop-bag-black.webp" alt="The Wig Bag" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>The Wig Bag</h3>
-        <div class="wc-price">$40 &middot; $45</div>
+        <div class="wc-price">$40 &middot; $45 <span class="sc-cardprice">&middot; $41.20 / $46.35 by card</span></div>
         <p>A structured travel case that keeps your wig from getting crushed. Small $40, large $45. Black or dusty pink.</p>
         <p class="sh-how"><b>How to use:</b> Use it whenever your wig leaves home: trips, simchas, or bringing it to the salon for a wash and set.</p>
-        <a class="btn sh-order" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20The%20Wig%20Bag%2C%20size%3A%20small%20%2440%20/%20large%20%2445%2C%20color%3A%20black%20/%20dusty%20pink" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path fill="currentColor" d="M8.6 7.4c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.2 1.7 2.1 2.3.3.2.6.3.8.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .6-.3 1.4-.9 1.8-.6.4-1.6.6-3.3-.1-2-.9-3.6-2.6-4.4-4.3-.6-1.4-.4-2.6.2-3.2z"/></svg> Order on WhatsApp</a>
+        <div class="sc-add" data-id="bag-black"><label class="sc-opt">Size<select data-opt="Size"><option>Small</option><option>Large</option></select></label><label class="sc-opt">Color<select data-opt="Color"><option>Black</option><option>Dusty pink</option></select></label><button class="btn sh-order" type="button" data-add>Add to cart</button></div><a class="sc-wa" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20The%20Wig%20Bag%2C%20size%3A%20small%20%2440%20/%20large%20%2445%2C%20color%3A%20black%20/%20dusty%20pink" target="_blank" rel="noopener">or order on WhatsApp</a>
       </div>
     </article>
     <article class="sh-card" id="makeup">
       <img src="img/shop-makeup.webp" alt="Wig Makeup" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Wig Makeup</h3>
-        <div class="wc-price">$16</div>
+        <div class="wc-price">$16 <span class="sc-cardprice">&middot; $16.48 by card</span></div>
         <p>L&rsquo;Or&eacute;al True Match powder. Makes the part and lace look like your own scalp by matching your skin tone.</p>
         <p class="sh-how"><b>How to use:</b> With the makeup brush, dab a little powder along the part and the lace, then blend.</p>
-        <a class="btn sh-order" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Wig%20Makeup%20%28%2416%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path fill="currentColor" d="M8.6 7.4c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.2 1.7 2.1 2.3.3.2.6.3.8.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .6-.3 1.4-.9 1.8-.6.4-1.6.6-3.3-.1-2-.9-3.6-2.6-4.4-4.3-.6-1.4-.4-2.6.2-3.2z"/></svg> Order on WhatsApp</a>
+        <div class="sc-add" data-id="makeup"><button class="btn sh-order" type="button" data-add>Add to cart</button></div><a class="sc-wa" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Wig%20Makeup%20%28%2416%29" target="_blank" rel="noopener">or order on WhatsApp</a>
       </div>
     </article>
     <article class="sh-card" id="makeup-brush">
       <img src="img/shop-makeup-brush.webp" alt="Makeup Brush" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Makeup Brush</h3>
-        <div class="wc-price">$5</div>
+        <div class="wc-price">$5 <span class="sc-cardprice">&middot; $5.15 by card</span></div>
         <p>A small, soft brush for putting wig makeup exactly where you want it.</p>
         <p class="sh-how"><b>How to use:</b> Pick up a little powder and dab it along the part and the lace.</p>
-        <a class="btn sh-order" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Makeup%20Brush%20%28%245%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path fill="currentColor" d="M8.6 7.4c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.2 1.7 2.1 2.3.3.2.6.3.8.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .6-.3 1.4-.9 1.8-.6.4-1.6.6-3.3-.1-2-.9-3.6-2.6-4.4-4.3-.6-1.4-.4-2.6.2-3.2z"/></svg> Order on WhatsApp</a>
+        <div class="sc-add" data-id="makeup-brush"><button class="btn sh-order" type="button" data-add>Add to cart</button></div><a class="sc-wa" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Makeup%20Brush%20%28%245%29" target="_blank" rel="noopener">or order on WhatsApp</a>
       </div>
     </article>
     <article class="sh-card" id="chalk">
       <img src="img/shop-chalk.webp" alt="Chalk Set" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Chalk Set</h3>
-        <div class="wc-price">$25</div>
+        <div class="wc-price">$25 <span class="sc-cardprice">&middot; $25.75 by card</span></div>
         <p>Chalk cartridge set with holder, sharpener and colored refills.</p>
         
-        <a class="btn sh-order" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Chalk%20Set%20%28%2425%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path fill="currentColor" d="M8.6 7.4c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.2 1.7 2.1 2.3.3.2.6.3.8.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .6-.3 1.4-.9 1.8-.6.4-1.6.6-3.3-.1-2-.9-3.6-2.6-4.4-4.3-.6-1.4-.4-2.6.2-3.2z"/></svg> Order on WhatsApp</a>
+        <div class="sc-add" data-id="chalk"><button class="btn sh-order" type="button" data-add>Add to cart</button></div><a class="sc-wa" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Chalk%20Set%20%28%2425%29" target="_blank" rel="noopener">or order on WhatsApp</a>
       </div>
     </article>
     <article class="sh-card" id="comb">
       <img src="img/shop-comb.webp" alt="Lift Comb" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Lift Comb</h3>
-        <div class="wc-price">$10</div>
+        <div class="wc-price">$10 <span class="sc-cardprice">&middot; $10.30 by card</span></div>
         <p>A comb with a metal pick and a soft grip. Gives lift at the roots and helps shape the style.</p>
         <p class="sh-how"><b>How to use:</b> Slide the pick in at the roots and lift gently; use the comb side to smooth the top.</p>
-        <a class="btn sh-order" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Lift%20Comb%20%28%2410%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path fill="currentColor" d="M8.6 7.4c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.2 1.7 2.1 2.3.3.2.6.3.8.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .6-.3 1.4-.9 1.8-.6.4-1.6.6-3.3-.1-2-.9-3.6-2.6-4.4-4.3-.6-1.4-.4-2.6.2-3.2z"/></svg> Order on WhatsApp</a>
+        <div class="sc-add" data-id="comb"><button class="btn sh-order" type="button" data-add>Add to cart</button></div><a class="sc-wa" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Lift%20Comb%20%28%2410%29" target="_blank" rel="noopener">or order on WhatsApp</a>
       </div>
     </article>
     <article class="sh-card" id="crimper">
       <img src="img/shop-crimper.webp" alt="Crimper" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Crimper</h3>
-        <div class="wc-price">$40</div>
+        <div class="wc-price">$40 <span class="sc-cardprice">&middot; $41.20 by card</span></div>
         <p>Bed Head Wave Artist deep waver. Gives a human-hair wig soft, beachy waves.</p>
         <p class="sh-how"><b>How to use:</b> Use it on a dry wig on its wig head, not on your head. Hold each section for a few seconds on a low to medium setting.</p>
-        <a class="btn sh-order" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Crimper%20%28%2440%29" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 2.6a9.4 9.4 0 0 0-8.1 14.2L2.6 21.4l4.7-1.2A9.4 9.4 0 1 0 12 2.6z"/><path fill="currentColor" d="M8.6 7.4c.2-.4.5-.4.8-.4h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.4 0 .6l-.5.7c-.1.2-.2.4 0 .6.5.9 1.2 1.7 2.1 2.3.3.2.6.3.8.1l.7-.8c.2-.2.4-.2.6-.1l1.9.9c.3.1.4.3.4.5 0 .6-.3 1.4-.9 1.8-.6.4-1.6.6-3.3-.1-2-.9-3.6-2.6-4.4-4.3-.6-1.4-.4-2.6.2-3.2z"/></svg> Order on WhatsApp</a>
+        <div class="sc-add" data-id="crimper"><button class="btn sh-order" type="button" data-add>Add to cart</button></div><a class="sc-wa" href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Crimper%20%28%2440%29" target="_blank" rel="noopener">or order on WhatsApp</a>
       </div>
     </article>
   </div>
   <p class="sh-note sh-extra">Also available: <b>Macadamia Hair Mist</b> ($35), a light leave-in spray that keeps the hair soft and shiny between washes. Spray lightly on the lengths, never on the lace or the part. <a href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Macadamia%20Hair%20Mist%20%28%2435%29" target="_blank" rel="noopener">Order on WhatsApp</a></p>
+  <div class="sc-add sc-mist" data-id="mist"><button class="btn" type="button" data-add>Add the mist to cart &ndash; $35 ($36.05 by card)</button></div>
   <p class="sh-note">Prices before sales tax. Not sure what you need? <a href="wigcare/">See how we use each one</a> or just ask us on WhatsApp.</p>
 
   <div class="wc-cta">
@@ -389,7 +391,9 @@ window.sentryOnLoad=function(){Sentry.init({
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9](4, 8)"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261216b"></script>
-<script src="js/live.js?v=20261216b"></script>
+<script src="js/site.js?v=20261216c"></script>
+<script src="js/live.js?v=20261216c"></script>
+<script>window.SHOP_BASE="shop/";</script>
+<script src="js/shop.js?v=20261216c"></script>
 </body>
 </html>

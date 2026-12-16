@@ -26,6 +26,9 @@ window.SHOP = window.SHOP || {
     return d;
   };
   const BASE = window.SHOP_BASE || "shop-test/";
+  const LIVE = BASE === "shop/";                       // the real /shop/ (not the hidden test copy)
+  // live site while TEST_MODE is on: no card is taken; the order comes in and the salon calls her to pay
+  const callToPay = d => LIVE && d && d.test;
   count();
 
   // ---------- shop page: Add to cart ----------
@@ -85,7 +88,10 @@ window.SHOP = window.SHOP || {
         <div><span>Sales tax${d.taxRate ? " (NY " + (d.taxRate * 100).toFixed(3).replace(/0+$/, "") + "%)" : ""}</span><span>${money(d.tax)}</span></div>
         <div class="grand"><span>Total</span><span>${money(d.total)}</span></div>`;
       if (d.captcha) human(d.captcha);
-      payBtn.textContent = (d.test ? "Place TEST order – " : "Pay ") + money(d.total);
+      if (callToPay(d)) {
+        cardBox.innerHTML = '<p class="sc-testnote"><b>Online card payment is opening soon.</b> Place your order now &ndash; we\'ll call you to take payment, and we\'ll get it ready as soon as it\'s paid.</p>';
+      }
+      payBtn.textContent = (callToPay(d) ? "Place order – " : d.test ? "Place TEST order – " : "Pay ") + money(d.total);
       payBtn.disabled = !(cardReady || d.test);
     }
     // Cloudflare Turnstile (bot check) - only when the server has it switched on (quote.captcha = site key)
@@ -128,9 +134,9 @@ window.SHOP = window.SHOP || {
           setIfieldStyle("card-number", st); setIfieldStyle("cvv", st);
           if (window.enableAutoFormatting) enableAutoFormatting();
           cardReady = true; refresh();
-        } catch (e) { msg.textContent = "Card payment isn't available right now. Please order on WhatsApp."; }
+        } catch (e) { if (!callToPay(quote)) msg.textContent = "Card payment isn't available right now. Please order on WhatsApp."; }
       };
-      s.onerror = () => (msg.textContent = "Card payment isn't available right now. Please order on WhatsApp.");
+      s.onerror = () => { if (!callToPay(quote)) msg.textContent = "Card payment isn't available right now. Please order on WhatsApp."; };
       document.head.appendChild(s);
     } else {
       cardBox.innerHTML = '<p class="sc-testnote"><b>TEST MODE</b> &ndash; card payments aren\'t switched on yet. Placing an order records a test order and charges nothing.</p>';
@@ -173,15 +179,15 @@ window.SHOP = window.SHOP || {
       save([]);
       form.hidden = true; $("[data-lines]", co).closest(".sc-box").hidden = true;
       const box = $("[data-done]", co); box.hidden = false;
-      box.innerHTML = `<h2>${d.test ? "Test order recorded" : "Thank you! Your order is placed."}</h2>
-        <p>Order number <b>${esc(d.orderId)}</b> &middot; ${d.test ? "nothing was charged" : "paid " + money(d.total)}</p>
+      box.innerHTML = `<h2>${callToPay(d) ? "Thank you! We got your order." : d.test ? "Test order recorded" : "Thank you! Your order is placed."}</h2>
+        <p>Order number <b>${esc(d.orderId)}</b> &middot; ${callToPay(d) ? "we'll call you to take payment (" + money(d.total) + ")" : d.test ? "nothing was charged" : "paid " + money(d.total)}</p>
         <p>${body.fulfilment === "ship" ? "We'll send it to you and text you when it's on its way." : "We'll text you when it's ready to pick up at 1474 60th St, Brooklyn."}
         Questions? <a href="https://wa.me/17186766003" target="_blank" rel="noopener">WhatsApp us</a> or call 718-676-6003.</p>
         <p><a class="btn" href="${BASE}">Back to the shop</a></p>`;
       // email heads-up to the salon (no Amazon links in it; the full order is on the Website orders page)
       if (window.SITE && SITE.live && SITE.formKey) {
         fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({ access_key: SITE.formKey, subject: `${d.test ? "[TEST] " : ""}New website order ${d.orderId} - ${money(d.total)}`,
+          body: JSON.stringify({ access_key: SITE.formKey, subject: `${callToPay(d) ? "CALL TO TAKE PAYMENT: " : d.test ? "[TEST] " : ""}New website order ${d.orderId} - ${money(d.total)}`,
             from_name: "chanikrwigs.com", form: "web-order", order: d.orderId, total: money(d.total), customer: `${body.customer.first} ${body.customer.last}`,
             phone: body.customer.phone, email: body.customer.email, delivery: d.shipTo, items: d.summary,
             details: "Full order (address + what to order on Amazon): https://chanikrwigs.com/web-orders/" }) }).catch(() => {});
