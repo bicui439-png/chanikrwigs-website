@@ -215,6 +215,12 @@ window.SHOP = window.SHOP || {
       if (!d.ok) { m.textContent = d.error; pinForm.hidden = false; return; }
       sessionStorage.setItem("wo_pin", pin); pinForm.hidden = true;
       const staff = $("[data-staff]"); if (staff) staff.hidden = false;
+      api("orders", { pin, action: "health" }).then(h => {
+        const el = $("[data-health]"); if (!el || !h.ok) return;
+        const y = (ok, t) => `<span class="${ok ? "hk-ok" : "hk-no"}">${ok ? "✓" : "✗"} ${t}</span>`;
+        el.innerHTML = [y(h.sola === "ok", "Sola key" + (h.sola === "ok" ? "" : " (" + esc(h.sola) + ")")), y(h.hookPin, "Sola webhook PIN"),
+          y(!h.testMode, h.testMode ? "Test mode (no cards charged)" : "Live card payments"), y(h.system, "Salon system link")].join(" ");
+      });
       list.innerHTML = d.orders.length ? d.orders.map(o => `<section class="sc-box wo-order">
         <h3><span>${esc(o.id)} &middot; ${esc(new Date(o.created).toLocaleString("en-US"))}</span><span>${money(o.total)} ${o.test ? '<span class="wo-tag test">test</span>' : ""}</span></h3>
         <p><b>${esc(o.customer.first)} ${esc(o.customer.last)}</b> &middot; <a href="tel:${esc(o.customer.phone)}">${esc(o.customer.phone)}</a> &middot; ${esc(o.customer.email)}</p>

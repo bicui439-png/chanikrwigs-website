@@ -26,7 +26,7 @@ def head(title, desc):
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261216c">
+<link rel="stylesheet" href="css/site.css?v=20261216d">
 <script>
 // Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
 // "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
@@ -160,8 +160,8 @@ def footer():
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9]{4,8}"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261216c"></script>
-<script src="js/live.js?v=20261216c"></script>
+<script src="js/site.js?v=20261216d"></script>
+<script src="js/live.js?v=20261216d"></script>
 """
 
 
@@ -312,7 +312,7 @@ def book():
 </div>
 </main>
 """
-        + footer() + '<script src="js/book.js?v=20261216c"></script>\n</body>\n</html>\n')
+        + footer() + '<script src="js/book.js?v=20261216d"></script>\n</body>\n</html>\n')
 
 
 
@@ -661,7 +661,7 @@ def write_catalog():
     (OUT / "js" / "shop-catalog.json").write_text(_json.dumps(pub), encoding="utf-8")
 
 NOINDEX = '<meta name="robots" content="noindex, nofollow">\n</head>'
-SHOP_JS = '<script src="js/shop.js?v=20261216c"></script>\n'
+SHOP_JS = '<script src="js/shop.js?v=20261216d"></script>\n'
 
 # LAUNCH SWITCH for the card shop. False = /shop/ stays "Order on WhatsApp" only and the cart shop lives on the
 # hidden test pages (/shop-test/). True = /shop/ gets the cart + /shop/checkout/ (Abe's OK needed, plus the
@@ -752,7 +752,7 @@ def pay_page():
         + header("")
         + """<main class="sc-page marble"><h1 class="section-title">Pay online</h1>
 <section class="sc-box pay-box" data-paypage><p>Loading&hellip;</p></section></main>
-""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261216c"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
+""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261216d"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
 
 
 def web_orders():
@@ -761,6 +761,7 @@ def web_orders():
         + """<main class="sc-page"><h1 class="section-title">Website orders</h1>
 <form class="sc-box sc-pin" data-pin><input name="pin" type="password" placeholder="Orders PIN" autocomplete="current-password" required><button class="btn">Open</button><p class="sc-msg" data-msg></p></form>
 <div data-staff hidden>
+<p class="wo-health" data-health></p>
 <nav class="wo-tabs"><button type="button" data-tab="orders" class="on">Shop orders</button><button type="button" data-tab="link">Make a pay link</button><button type="button" data-tab="payments">Card payments</button></nav>
 <div data-panel="orders"><div data-orders></div></div>
 <div data-panel="link" hidden><form class="sc-box wo-link" data-linkform>

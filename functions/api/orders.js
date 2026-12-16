@@ -5,6 +5,7 @@
 //   {pin, action:"link", name, phone, amount, for, invoice} -> a signed "Pay online" link to text a customer
 //   {pin, action:"payments"}              -> paid links + every card payment Sola reported (webhook)
 //   {pin, action:"payresend", key}        -> send a paid link to the salon system again
+//   {pin, action:"health"}                -> is the Sola key accepted? (read-only report call, never charges) + which settings are set
 // Needs ORDERS_PIN (secret) and the ORDERS KV binding (Cloudflare Pages > Settings).
 import { sendToSystem, systemReady } from "../_system.js";
 import { makeLink, linkKey, sendPayment, clean } from "../_pay.js";
@@ -70,6 +71,21 @@ export async function onRequestPost({ request, env }) {
       return o && { ...o, key: k.name, when: o.created || o.received };
     }))).filter(Boolean).sort((a, b) => (a.when < b.when ? 1 : -1));
     return json({ ok: true, payments: rows, system: !!(env.SYSTEM_PAYMENT_URL && env.WEBSITE_ORDER_KEY), hook: !!env.SOLA_HOOK_PIN });
+  }
+  if (body.action === "health") {
+    let sola = "missing";
+    if (env.SOLA_KEY) {
+      try {
+        const now = new Date(), from = new Date(now - 3600e3), f = d => d.toISOString().slice(0, 19).replace("T", " ");
+        const r = await fetch("https://x1.cardknox.com/reportjson", { method: "POST", headers: { "content-type": "application/json" },
+          body: JSON.stringify({ xKey: env.SOLA_KEY, xVersion: "5.0.0", xSoftwareName: "chanikrwigs.com", xSoftwareVersion: "1.0",
+            xCommand: "Report:Transactions", xBeginDate: f(from), xEndDate: f(now), xMaxRecords: "1" }) });
+        const d = await r.json();
+        sola = d.xResult === "S" || d.xResult === "A" ? "ok" : "rejected: " + String(d.xError || d.xResult || "unknown").slice(0, 120);
+      } catch { sola = "couldn't reach Sola"; }
+    }
+    return json({ ok: true, sola, testMode: !env.SOLA_KEY || env.TEST_MODE === "1", hookPin: !!env.SOLA_HOOK_PIN,
+      system: !!(env.SYSTEM_ORDER_URL && env.WEBSITE_ORDER_KEY), turnstile: !!(env.TURNSTILE_SECRET && env.TURNSTILE_SITEKEY) });
   }
   if (body.action === "payresend") {
     if (!String(body.key || "").startsWith("pay:")) return json({ ok: false, error: "Bad request." }, 400);
