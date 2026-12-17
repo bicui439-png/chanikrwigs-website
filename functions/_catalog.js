@@ -119,6 +119,12 @@ export const CATALOG = {
   "source": "amazon",
   "options": []
  },
+ "flat-iron": {
+  "name": "Flat Iron",
+  "price": 99,
+  "source": "amazon",
+  "options": []
+ },
  "mist": {
   "name": "Macadamia Hair Mist",
   "price": 35,
