@@ -9,7 +9,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261217a">
+<link rel="stylesheet" href="css/site.css?v=20261217b">
 <script>
 // Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
 // "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
@@ -173,6 +173,7 @@ window.sentryOnLoad=function(){Sentry.init({
 @font-face{font-family:"Poppins";src:url("fonts/poppins-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Playfair Display";src:url("fonts/playfair-display-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Playfair Display";src:url("fonts/playfair-display-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("fonts/playfair-display-latin-500-italic.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap}
 
 .boutique{
   --bordo:#6E1F2F; --bordo-dark:#561725; --brown:#5A4136; --text:#3B2E29; --muted:#8A776E;
@@ -183,11 +184,13 @@ window.sentryOnLoad=function(){Sentry.init({
 .boutique main.marble,.boutique main .marble,.boutique .wc.marble{background:var(--beige)}
 
 /* titles */
-.boutique main .section-title{font-family:var(--title);font-weight:600;text-transform:none;letter-spacing:0;font-size:clamp(32px,4vw,46px)}
-.boutique main .section-title::after{height:2px;bottom:-6px;left:30%;right:30%;background:var(--gold);opacity:1}
+.boutique main .section-title{font-family:var(--title);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(30px,4vw,44px)}
+.boutique main .section-title::after{height:2px;bottom:-6px;left:30%;right:30%;background:var(--bordo);opacity:1}
 .boutique main .page-hero .section-title{color:#fff}
 .boutique main h2,.boutique main h3{font-family:var(--title);font-weight:500;text-transform:none;letter-spacing:0;color:var(--brown)}
-.boutique main .wc-script{color:var(--gold-soft)}
+.boutique main .wc-script{font-family:var(--title);font-style:italic;font-weight:500;color:var(--bordo);font-size:clamp(24px,3vw,34px);letter-spacing:.01em;margin-bottom:10px;
+  background:rgba(255,255,255,.82);display:inline-block;padding:4px 18px;border-radius:2px}
+.boutique main .page-hero .section-title::after{background:var(--bordo);height:3px}
 
 /* intro + notes */
 .boutique main .wc-intro{font-size:16px;color:var(--brown);max-width:640px}
@@ -270,7 +273,7 @@ window.sentryOnLoad=function(){Sentry.init({
 </section>
 
 <section class="wc marble">
-  <p class="wc-intro">The products we use and trust every day. Add what you need to your cart and pay by card &mdash; pick it up at the salon, or we'll ship it to you. A 3% card processing fee is added at checkout.</p>
+  <p class="wc-intro">The products we use and trust every day. Add what you need to your cart and pay by card. Pick it up at the salon, or we'll ship it to you. A 3% card processing fee is added at checkout.</p>
   <div class="sh-grid">
     <article class="sh-card" id="lace-band">
       <img src="img/shop-lace-band.webp" alt="Milano Lace Band" width="720" height="900" loading="lazy">
@@ -321,9 +324,9 @@ window.sentryOnLoad=function(){Sentry.init({
       </div>
     </article>
     <article class="sh-card" id="head-17">
-      <img src="img/shop-head-17.webp" alt="Wig Head &ndash; 17 inch" width="720" height="900" loading="lazy">
+      <img src="img/shop-head-17.webp" alt="Wig Head 17 inch" width="720" height="900" loading="lazy">
       <div class="sh-body">
-        <h3>Wig Head &ndash; 17 inch</h3>
+        <h3>Wig Head 17 inch</h3>
         <div class="wc-price">$20</div>
         <details class="sh-more" open><summary>Details</summary>
         <p>A long-neck foam head for longer wigs. Keeps the wig in shape overnight and between wears.</p>
@@ -333,9 +336,9 @@ window.sentryOnLoad=function(){Sentry.init({
       </div>
     </article>
     <article class="sh-card" id="head-14">
-      <img src="img/shop-head-14.webp" alt="Wig Head &ndash; 14 inch" width="720" height="900" loading="lazy">
+      <img src="img/shop-head-14.webp" alt="Wig Head 14 inch" width="720" height="900" loading="lazy">
       <div class="sh-body">
-        <h3>Wig Head &ndash; 14 inch</h3>
+        <h3>Wig Head 14 inch</h3>
         <div class="wc-price">$20</div>
         <details class="sh-more" open><summary>Details</summary>
         <p>A foam head on a round base, for shorter wigs and falls. Keeps them in shape between wears.</p>
@@ -430,7 +433,7 @@ window.sentryOnLoad=function(){Sentry.init({
     </article>
   </div>
   <p class="sh-note sh-extra">Also available: <b>Macadamia Hair Mist</b> ($35), a light leave-in spray that keeps the hair soft and shiny between washes. Spray lightly on the lengths, never on the lace or the part. <a href="https://wa.me/17186766003?text=Hi%21%20I%27d%20like%20to%20order%20from%20your%20website%3A%20Macadamia%20Hair%20Mist%20%28%2435%29" target="_blank" rel="noopener">Order on WhatsApp</a></p>
-  <div class="sc-add sc-mist" data-id="mist"><button class="btn" type="button" data-add>Add the mist to cart &ndash; $35</button></div>
+  <div class="sc-add sc-mist" data-id="mist"><button class="btn" type="button" data-add>Add the mist to cart: $35</button></div>
   <script>if (matchMedia("(max-width:560px)").matches) document.querySelectorAll(".sh-more").forEach(d => d.open = false);</script>
   <p class="sh-note">Prices before sales tax. Not sure what you need? <a href="wigcare/">See how we use each one</a> or just ask us on WhatsApp.</p>
 
@@ -444,7 +447,7 @@ window.sentryOnLoad=function(){Sentry.init({
 <section class="subscribe" id="subscribe"><div class="wrap">
   <div class="sub-head">
     <h2>Get $50 off your next wig</h2>
-    <p>Join our list for $50 off your next wig, plus early access to every sale, new collections and private offers &mdash; straight to your phone.</p>
+    <p>Join our list for $50 off your next wig, plus early access to every sale, new collections and private offers, straight to your phone.</p>
   </div>
   <form data-form="subscribe" novalidate>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -521,14 +524,14 @@ window.sentryOnLoad=function(){Sentry.init({
 <button class="chat-float" data-chat-open aria-label="Chat with us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span>Chat with us</span></button>
 <div class="chat-box" data-chat hidden role="dialog" aria-label="Chat with Chani Kramer Wigs Salon">
   <div class="chat-head"><b>Chani Kramer Wigs</b><small>Usually answers in seconds</small><button data-chat-close aria-label="Close chat">&times;</button></div>
-  <div class="chat-log" data-chat-log><div class="msg bot">Hi! Ask me anything &mdash; booking, wig care, repairs, our collections.</div></div>
+  <div class="chat-log" data-chat-log><div class="msg bot">Hi! Ask me anything: booking, wig care, repairs, our collections.</div></div>
   <form class="chat-who" data-chat-who><p>So we can answer you by text too, please tell us (we'll text you a code to confirm your number):</p><input name="first" placeholder="First name" autocomplete="given-name" required maxlength="40"><input name="phone" type="tel" placeholder="Mobile phone" autocomplete="tel" required maxlength="20"><input name="email" type="email" placeholder="Email (optional)" autocomplete="email" maxlength="120"><button>Start chat</button><p class="fine">We'll also text our answers to your phone (and email them if you add your email). Msg &amp; data rates may apply. <a href="terms-conditions/">Terms</a> &middot; <a href="privacy-policy-2/">Privacy</a></p></form>
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9](4, 8)"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261217a"></script>
-<script src="js/live.js?v=20261217a"></script>
+<script src="js/site.js?v=20261217b"></script>
+<script src="js/live.js?v=20261217b"></script>
 <script>window.SHOP_BASE="shop/";</script>
-<script src="js/shop.js?v=20261217a"></script>
+<script src="js/shop.js?v=20261217b"></script>
 </body>
 </html>

@@ -87,15 +87,15 @@ window.SHOP = window.SHOP || {
       if (!d.ok) { t.innerHTML = ""; quote = null; msg.textContent = d.error || ""; payBtn.disabled = true; return; }
       quote = d; msg.textContent = "";
       t.innerHTML = `<div><span>Items</span><span>${money(d.subtotal)}</span></div>
-        <div><span>${d.ship ? "Shipping" + (d.shipping ? " (items sent from the salon)" : " &ndash; free") : "Pickup at the salon"}</span><span>${money(d.shipping)}</span></div>
+        <div><span>${d.ship ? "Shipping" + (d.shipping ? " (items sent from the salon)" : ", free") : "Pickup at the salon"}</span><span>${money(d.shipping)}</span></div>
         ${d.cardFee ? `<div><span>Card processing (${+(d.cardFeeRate * 100).toFixed(2)}%)</span><span>${money(d.cardFee)}</span></div>` : ""}
         <div><span>Sales tax${d.taxRate ? " (NY " + (d.taxRate * 100).toFixed(3).replace(/0+$/, "") + "%)" : ""}</span><span>${money(d.tax)}</span></div>
         <div class="grand"><span>Total</span><span>${money(d.total)}</span></div>`;
       if (d.captcha) human(d.captcha);
       if (callToPay(d)) {
-        cardBox.innerHTML = '<p class="sc-testnote"><b>Online card payment is opening soon.</b> Place your order now &ndash; we\'ll call you to take payment, and we\'ll get it ready as soon as it\'s paid.</p>';
+        cardBox.innerHTML = '<p class="sc-testnote"><b>Online card payment is opening soon.</b> Place your order now and we\'ll call you to take payment, and we\'ll get it ready as soon as it\'s paid.</p>';
       }
-      payBtn.textContent = (callToPay(d) ? "Place order – " : d.test ? "Place TEST order – " : "Pay ") + money(d.total);
+      payBtn.textContent = (callToPay(d) ? "Place order: " : d.test ? "Place TEST order: " : "Pay ") + money(d.total);
       payBtn.disabled = !(cardReady || d.test);
     }
     // Cloudflare Turnstile (bot check) - only when the server has it switched on (quote.captcha = site key)
@@ -143,7 +143,7 @@ window.SHOP = window.SHOP || {
       s.onerror = () => { if (!callToPay(quote)) msg.textContent = "Card payment isn't available right now. Please order on WhatsApp."; };
       document.head.appendChild(s);
     } else {
-      cardBox.innerHTML = '<p class="sc-testnote"><b>TEST MODE</b> &ndash; card payments aren\'t switched on yet. Placing an order records a test order and charges nothing.</p>';
+      cardBox.innerHTML = '<p class="sc-testnote"><b>TEST MODE:</b> card payments aren\'t switched on yet. Placing an order records a test order and charges nothing.</p>';
     }
 
     const tokens = () => new Promise((ok, bad) => getTokens(() => ok(), () => bad(new Error("card")), 30000));

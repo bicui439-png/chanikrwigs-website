@@ -120,14 +120,14 @@ window.salonApi = async function (path, opts = {}) {
     if (!h || !h.week || !h.week.length) return;
     const today = h.next_days && h.next_days[0];
     let now = "";
-    if (today) now = today.closed ? `<p class="now closed">Closed today${today.closed !== "Closed" ? " &mdash; " + today.closed : ""}</p>`
-      : `<p class="now open">Open today ${t12(today.open)} &ndash; ${t12(today.close)}${today.note ? " (" + today.note + ")" : ""}</p>`;
-    const rows = h.week.map(d => `<li><span>${d.day}</span><span>${d.open ? t12(d.open) + " &ndash; " + t12(d.close) : "Closed"}</span></li>`).join("");
+    if (today) now = today.closed ? `<p class="now closed">Closed today${today.closed !== "Closed" ? ": " + today.closed : ""}</p>`
+      : `<p class="now open">Open today ${t12(today.open)} - ${t12(today.close)}${today.note ? " (" + today.note + ")" : ""}</p>`;
+    const rows = h.week.map(d => `<li><span>${d.day}</span><span>${d.open ? t12(d.open) + " - " + t12(d.close) : "Closed"}</span></li>`).join("");
     // A day is a "special" closure when the salon is closed on a day it is normally open
     // (holiday, staff event) - the regular Fri/Sat closures are already in the weekly list.
     const normallyOpen = new Set(h.week.filter(d => d.open).map(d => d.day));
     const upcoming = (h.next_days || []).filter((d, i) => i > 0 && d.closed && normallyOpen.has(d.day))
-      .map(d => `<li class="special"><span>${new Date(d.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}</span><span>${d.closed === "Closed" ? "Closed" : "Closed &mdash; " + d.closed}</span></li>`).join("");
+      .map(d => `<li class="special"><span>${new Date(d.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}</span><span>${d.closed === "Closed" ? "Closed" : "Closed: " + d.closed}</span></li>`).join("");
     boxes.forEach(b => { b.innerHTML = `<h3>Hours</h3>${now}<ul>${rows}${upcoming}</ul>`; b.hidden = false; });
   }).catch(() => {});
 })();
@@ -211,8 +211,8 @@ window.salonApi = async function (path, opts = {}) {
         reply = r.reply;
       }
     } catch (ex) {
-      reply = ex && ex.status === 429 ? "You're sending messages quickly &mdash; please wait a minute."
-        : `Our chat is offline right now. For a quick answer, <a href="https://wa.me/17186766003" target="_blank" rel="noopener">WhatsApp us</a> or call <a href="tel:+17186766003">718-676-6003</a> &mdash; our assistant answers there 24/7.`;
+      reply = ex && ex.status === 429 ? "You're sending messages quickly. Please wait a minute."
+        : `Our chat is offline right now. For a quick answer, <a href="https://wa.me/17186766003" target="_blank" rel="noopener">WhatsApp us</a> or call <a href="tel:+17186766003">718-676-6003</a>. Our assistant answers there 24/7.`;
       wait.className = "msg bot"; wait.innerHTML = reply; return;
     }
     history.push({ role: "user", text }, { role: "assistant", text: reply });

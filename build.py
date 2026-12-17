@@ -26,7 +26,7 @@ def head(title, desc):
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261217a">
+<link rel="stylesheet" href="css/site.css?v=20261217b">
 <script>
 // Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
 // "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
@@ -79,7 +79,7 @@ CONTACT_FORM = """<form class="form" data-form="contact" novalidate>
 SUBSCRIBE = """<section class="subscribe" id="subscribe"><div class="wrap">
   <div class="sub-head">
     <h2>Get $50 off your next wig</h2>
-    <p>Join our list for $50 off your next wig, plus early access to every sale, new collections and private offers &mdash; straight to your phone.</p>
+    <p>Join our list for $50 off your next wig, plus early access to every sale, new collections and private offers, straight to your phone.</p>
   </div>
   <form data-form="subscribe" novalidate>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -155,13 +155,13 @@ def footer():
 <button class="chat-float" data-chat-open aria-label="Chat with us">{ICON_CHAT}<span>Chat with us</span></button>
 <div class="chat-box" data-chat hidden role="dialog" aria-label="Chat with Chani Kramer Wigs Salon">
   <div class="chat-head"><b>Chani Kramer Wigs</b><small>Usually answers in seconds</small><button data-chat-close aria-label="Close chat">&times;</button></div>
-  <div class="chat-log" data-chat-log><div class="msg bot">Hi! Ask me anything &mdash; booking, wig care, repairs, our collections.</div></div>
+  <div class="chat-log" data-chat-log><div class="msg bot">Hi! Ask me anything: booking, wig care, repairs, our collections.</div></div>
   <form class="chat-who" data-chat-who><p>So we can answer you by text too, please tell us (we'll text you a code to confirm your number):</p><input name="first" placeholder="First name" autocomplete="given-name" required maxlength="40"><input name="phone" type="tel" placeholder="Mobile phone" autocomplete="tel" required maxlength="20"><input name="email" type="email" placeholder="Email (optional)" autocomplete="email" maxlength="120"><button>Start chat</button><p class="fine">We'll also text our answers to your phone (and email them if you add your email). Msg &amp; data rates may apply. <a href="terms-conditions/">Terms</a> &middot; <a href="privacy-policy-2/">Privacy</a></p></form>
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9]{4,8}"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261217a"></script>
-<script src="js/live.js?v=20261217a"></script>
+<script src="js/site.js?v=20261217b"></script>
+<script src="js/live.js?v=20261217b"></script>
 """
 
 
@@ -312,7 +312,7 @@ def book():
 </div>
 </main>
 """
-        + footer() + '<script src="js/book.js?v=20261217a"></script>\n</body>\n</html>\n')
+        + footer() + '<script src="js/book.js?v=20261217b"></script>\n</body>\n</html>\n')
 
 
 
@@ -385,19 +385,19 @@ def faq():
 
 
 PRIVACY = """<h1 class="section-title">Privacy Policy</h1>
-<p class="sub">Privacy Policy &mdash; Chani Kr Wigs Salon (KR wigs LLC)</p>
+<p class="sub">Privacy Policy | Chani Kr Wigs Salon (KR wigs LLC)</p>
 <p><i>Last updated: July 18, 2026</i></p>
 <p>Chani Kr Wigs Salon respects your privacy. This policy explains how we collect and use your personal information.</p>
 <p><b>Information we collect.</b> When you book an appointment or contact us, we may collect your name, phone number, and appointment details.</p>
 <p><b>How we use your information.</b> We use your information solely to schedule and manage your appointments and to send you appointment confirmations, reminders, and customer service notifications by SMS, if you have agreed to receive them.</p>
-<p><b>Promotional messages.</b> From time to time, we may also send you promotional or marketing SMS messages (special offers, seasonal sales, event invitations) if you are an existing customer and have not opted out. You may opt out of promotional messages at any time by replying STOP &mdash; this will not affect appointment confirmation or reminder messages, which require a separate opt-in. We do not sell or share your mobile number with third parties for marketing purposes.</p>
+<p><b>Promotional messages.</b> From time to time, we may also send you promotional or marketing SMS messages (special offers, seasonal sales, event invitations) if you are an existing customer and have not opted out. You may opt out of promotional messages at any time by replying STOP. This will not affect appointment confirmation or reminder messages, which require a separate opt-in. We do not sell or share your mobile number with third parties for marketing purposes.</p>
 <p><b>SMS consent and mobile information.</b> Mobile information will not be sold or shared with third parties for promotional or marketing purposes. SMS opt-in consent and phone numbers collected for SMS purposes are not shared with any third parties or affiliates for marketing purposes.</p>
 <p><b>Opting out.</b> You may stop receiving SMS messages at any time by replying STOP to any message. Reply HELP for assistance, or contact us at 718-676-6003.</p>
 <p><b>Data retention.</b> We keep your information only as long as needed to provide our services and comply with legal obligations.</p>
 <p><b>Contact us.</b> Questions about this policy? Contact Chani Kr Wigs Salon at chani@chanikrwigs.com or 718-676-6003, 1474 60th St, Brooklyn, NY.</p>"""
 
 TERMS = """<h1 class="section-title">Terms &amp; Conditions</h1>
-<p class="sub">Terms &amp; Conditions &mdash; Chani Kr Wigs Salon</p>
+<p class="sub">Terms &amp; Conditions | Chani Kr Wigs Salon</p>
 <p>By providing your phone number and agreeing to receive text messages from Chani Kr Wigs Salon (KR wigs LLC), you consent to receive SMS informational messages, including appointment confirmations, appointment reminders, and customer service notifications.</p>
 <p>Message frequency varies depending on your appointments and interactions with us.</p>
 <p>Message and data rates may apply. Charges depend on your mobile carrier plan.</p>
@@ -415,12 +415,12 @@ def legal(title, body):
 # ---- "Comment WIG" pages (the Instagram auto-DM sends people here). Page styles are inline (WC_CSS) ----
 WC_CSS = "<style>" + (Path(__file__).parent / "src" / "wigcare.css").read_text(encoding="utf-8") + "</style>\n</head>"
 WIGCARE_PRODUCTS = [
-    ("Milano Lace Band", "$25", "Keeps your wig secure and comfortable all day &mdash; no clips, no pressure.",
+    ("Milano Lace Band", "$25", "Keeps your wig secure and comfortable all day. No clips, no pressure.",
      "Slip it on just behind your hairline before you put on your wig. It grips the wig gently so it stays in place from morning to night."),
-    ("Wig Brush", "$15", "Our Chani Kramer vent brush &mdash; the one we use in the salon. Detangles gently without frizz or pulling.",
+    ("Wig Brush", "$15", "Our Chani Kramer vent brush, the one we use in the salon. Detangles gently without frizz or pulling.",
      "Hold the hair in your hand and brush from the ends first, then work your way up. Never brush hard from the top down."),
     ("Macadamia Hair Mist", "$35", "A light leave-in conditioning spray (Macadamia Weightless Repair) that keeps the hair soft, shiny and easy to brush between washes.",
-     "Spray lightly on the lengths and ends &mdash; never on the lace or the part &mdash; then brush through gently."),
+     "Spray lightly on the lengths and ends (never on the lace or the part), then brush through gently."),
     ("Wax Stick", "$10", "Our own Chani Kramer wax stick. Smooths flyaways at the part and hairline for a sleek, fresh-from-the-salon finish.",
      "Glide it lightly along the part or over any flyaways, then smooth with your finger. A little goes a long way."),
 ]
@@ -481,9 +481,9 @@ def top4():
         + f"""<main class="t4 marble">
   <a class="t4-logo" href="index.html"><img src="img/logo.png" alt="Chani Kramer Wigs Salon" width="232" height="87"></a>
   <h1>Our top 4 wig care products</h1>
-  <p class="t4-sub">The ones from the video &mdash; to keep your wig looking great all day.</p>
+  <p class="t4-sub">The ones from the video, to keep your wig looking great all day.</p>
   <ol class="t4-list">{rows}</ol>
-  <p class="t4-note">Tap <b>Order</b> to order on WhatsApp &mdash; pick up at the salon or we'll ship it to you.</p>
+  <p class="t4-note">Tap <b>Order</b> to order on WhatsApp. Pick up at the salon or we'll ship it to you.</p>
   <a class="btn big" href="shop/">Shop all wig care products</a>
   <a class="btn big light" href="wigcare/">How to use each one</a>
   <a class="btn big light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chani%20Kramer%20Wigs%20Salon%2C%201474%2060th%20St%2C%20Brooklyn%2C%20NY%2011219" target="_blank" rel="noopener">Get directions</a>
@@ -545,11 +545,11 @@ SHOP_PRODUCTS = [  # (image, name, price, what it's good for, how to use it, wha
      "Everything a kallah needs to care for her new wigs from day one: a Wig Bag, a wig head, our brush and a few small products.",
      "We'll show you how to use each piece when you pick it up.",
      "Kallah Package ($100)"),
-    ("head-17", "Wig Head &ndash; 17 inch", "$20",
+    ("head-17", "Wig Head 17 inch", "$20",
      "A long-neck foam head for longer wigs. Keeps the wig in shape overnight and between wears.",
      "Put the wig on the head with the lace hanging a little off the front, so the lace isn't pressed or stretched.",
      "17-inch Wig Head ($20)"),
-    ("head-14", "Wig Head &ndash; 14 inch", "$20",
+    ("head-14", "Wig Head 14 inch", "$20",
      "A foam head on a round base, for shorter wigs and falls. Keeps them in shape between wears.",
      "Put the wig on the head with the lace hanging a little off the front, so the lace isn't pressed or stretched.",
      "14-inch Wig Head ($20)"),
@@ -607,7 +607,7 @@ def shop():
 </section>
 
 <section class="wc marble">
-  <p class="wc-intro">The products we use and trust every day. Tap <b>Order on WhatsApp</b> and we'll confirm your order &mdash; pick it up at the salon, or we'll ship it to you.</p>
+  <p class="wc-intro">The products we use and trust every day. Tap <b>Order on WhatsApp</b> and we'll confirm your order. Pick it up at the salon, or we'll ship it to you.</p>
   <div class="sh-grid">{cards}
   </div>
   <p class="sh-note sh-extra">Also available: <b>Macadamia Hair Mist</b> ($35), a light leave-in spray that keeps the hair soft and shiny between washes. Spray lightly on the lengths, never on the lace or the part. <a href="{wa_order('Macadamia Hair Mist ($35)')}" target="_blank" rel="noopener">Order on WhatsApp</a></p>
@@ -664,7 +664,7 @@ def write_catalog():
     (OUT / "js" / "shop-catalog.json").write_text(_json.dumps(pub), encoding="utf-8")
 
 NOINDEX = '<meta name="robots" content="noindex, nofollow">\n</head>'
-SHOP_JS = '<script src="js/shop.js?v=20261217a"></script>\n'
+SHOP_JS = '<script src="js/shop.js?v=20261217b"></script>\n'
 
 # LAUNCH SWITCH for the card shop. False = /shop/ stays "Order on WhatsApp" only and the cart shop lives on the
 # hidden test pages (/shop-test/). True = /shop/ gets the cart + /shop/checkout/ (Abe's OK needed, plus the
@@ -692,21 +692,21 @@ def shop_test(live=False):
         # Abe (Dec 16): don't show a separate card price on each item; the 3% line appears at checkout only
         if wa in html:
             html = html.replace(wa, btn + f'<a class="sc-wa" href="{wa_order(msg)}" target="_blank" rel="noopener">or order on WhatsApp</a>', 1)
-    html = html.replace("Order on WhatsApp</a></p>", 'Order on WhatsApp</a></p>\n  <div class="sc-add sc-mist" data-id="mist"><button class="btn" type="button" data-add>Add the mist to cart &ndash; $35</button></div>', 1)
-    html = html.replace("Tap <b>Order on WhatsApp</b> and we'll confirm your order &mdash; pick it up at the salon, or we'll ship it to you.",
-                        "Add what you need to your cart and pay by card &mdash; pick it up at the salon, or we'll ship it to you. A 3% card processing fee is added at checkout.")
+    html = html.replace("Order on WhatsApp</a></p>", 'Order on WhatsApp</a></p>\n  <div class="sc-add sc-mist" data-id="mist"><button class="btn" type="button" data-add>Add the mist to cart: $35</button></div>', 1)
+    html = html.replace("Tap <b>Order on WhatsApp</b> and we'll confirm your order. Pick it up at the salon, or we'll ship it to you.",
+                        "Add what you need to your cart and pay by card. Pick it up at the salon, or we'll ship it to you. A 3% card processing fee is added at checkout.")
     cart = f'<a class="sc-cart" href="{base}checkout/" data-cart-link>Cart <b data-cart-count>0</b></a>'
     html = html.replace("</body>", f'<script>window.SHOP_BASE="{base}";</script>\n' + SHOP_JS + "</body>", 1)
     html = boutique(html)
     if live:
         return html.replace("<main>", "<main>\n" + cart, 1)
     html = html.replace("</head>", NOINDEX, 1)
-    html = html.replace("<main>", '<main>\n<div class="sc-test">TEST PAGE &mdash; not public yet &middot; <span class="sc-add" data-id="test-dollar" style="display:inline"><button type="button" data-add style="font:inherit;text-decoration:underline;background:none;border:0;cursor:pointer">add a $1 test item</button></span></div>\n' + cart, 1)
+    html = html.replace("<main>", '<main>\n<div class="sc-test">TEST PAGE: not public yet &middot; <span class="sc-add" data-id="test-dollar" style="display:inline"><button type="button" data-add style="font:inherit;text-decoration:underline;background:none;border:0;cursor:pointer">add a $1 test item</button></span></div>\n' + cart, 1)
     return html
 
 def checkout(live=False):
     base = "shop/" if live else "shop-test/"
-    banner = "" if live else '<div class="sc-test">TEST PAGE &mdash; not public yet</div>\n'
+    banner = "" if live else '<div class="sc-test">TEST PAGE: not public yet</div>\n'
     return boutique(head("Checkout | Chani Kramer Wigs Salon", "Checkout").replace("</head>", WC_CSS, 1).replace("</head>", NOINDEX, 1)
         + header("shop")
         + """<main class="sc-page marble">
@@ -718,7 +718,7 @@ def checkout(live=False):
   </section>
   <form class="sc-box sc-form" data-pay novalidate>
     <h2>Pickup or shipping</h2>
-    <label class="sc-radio"><input type="radio" name="fulfilment" value="pickup" checked> Pick up at the salon (1474 60th St, Brooklyn) &ndash; free</label>
+    <label class="sc-radio"><input type="radio" name="fulfilment" value="pickup" checked> Pick up at the salon (1474 60th St, Brooklyn), free</label>
     <label class="sc-radio"><input type="radio" name="fulfilment" value="ship"> Ship it to me (US only)</label>
     <div class="sc-grid" data-ship hidden>
       <input name="street" placeholder="Street address" autocomplete="address-line1" maxlength="80">
@@ -742,7 +742,7 @@ def checkout(live=False):
     <div class="sc-human" data-turnstile></div>
     <p class="sc-msg" data-msg role="alert"></p>
     <button class="btn big sc-paybtn" data-paybtn disabled>Pay</button>
-    <p class="fine">Your card is entered in secure fields from our card processor (Sola) &ndash; we never see or store your card number.
+    <p class="fine">Your card is entered in secure fields from our card processor (Sola). We never see or store your card number.
     Prices include NY sales tax when you pick up or ship to New York. <a href="terms-conditions/">Terms</a> &middot; <a href="privacy-policy-2/">Privacy</a></p>
   </form>
   <section class="sc-box sc-done" data-done hidden></section>
@@ -756,7 +756,7 @@ def pay_page():
         + header("")
         + """<main class="sc-page marble"><h1 class="section-title">Pay online</h1>
 <section class="sc-box pay-box" data-paypage><p>Loading&hellip;</p></section></main>
-""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261217a"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
+""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261217b"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
 
 
 def web_orders():

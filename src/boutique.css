@@ -6,6 +6,7 @@
 @font-face{font-family:"Poppins";src:url("fonts/poppins-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Playfair Display";src:url("fonts/playfair-display-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Playfair Display";src:url("fonts/playfair-display-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("fonts/playfair-display-latin-500-italic.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap}
 
 .boutique{
   --bordo:#6E1F2F; --bordo-dark:#561725; --brown:#5A4136; --text:#3B2E29; --muted:#8A776E;
@@ -16,11 +17,13 @@
 .boutique main.marble,.boutique main .marble,.boutique .wc.marble{background:var(--beige)}
 
 /* titles */
-.boutique main .section-title{font-family:var(--title);font-weight:600;text-transform:none;letter-spacing:0;font-size:clamp(32px,4vw,46px)}
-.boutique main .section-title::after{height:2px;bottom:-6px;left:30%;right:30%;background:var(--gold);opacity:1}
+.boutique main .section-title{font-family:var(--title);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(30px,4vw,44px)}
+.boutique main .section-title::after{height:2px;bottom:-6px;left:30%;right:30%;background:var(--bordo);opacity:1}
 .boutique main .page-hero .section-title{color:#fff}
 .boutique main h2,.boutique main h3{font-family:var(--title);font-weight:500;text-transform:none;letter-spacing:0;color:var(--brown)}
-.boutique main .wc-script{color:var(--gold-soft)}
+.boutique main .wc-script{font-family:var(--title);font-style:italic;font-weight:500;color:var(--bordo);font-size:clamp(24px,3vw,34px);letter-spacing:.01em;margin-bottom:10px;
+  background:rgba(255,255,255,.82);display:inline-block;padding:4px 18px;border-radius:2px}
+.boutique main .page-hero .section-title::after{background:var(--bordo);height:3px}
 
 /* intro + notes */
 .boutique main .wc-intro{font-size:16px;color:var(--brown);max-width:640px}

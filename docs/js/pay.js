@@ -19,8 +19,8 @@
     if (!link) return say("<p>This page needs the payment link the salon sent you. Questions? Call 718-676-6003.</p>");
     const d = await api({ action: "check" });
     if (!d.ok) return say(`<p>${esc(d.error)}</p>`);
-    if (d.paid) return say(`<h2>Already paid &ndash; thank you!</h2><p>This payment (${esc(d.for)}) is already done.</p>`);
-    say(`${d.test ? '<div class="sc-test">TEST &mdash; nothing will be charged</div>' : ""}
+    if (d.paid) return say(`<h2>Already paid. Thank you!</h2><p>This payment (${esc(d.for)}) is already done.</p>`);
+    say(`${d.test ? '<div class="sc-test">TEST: nothing will be charged</div>' : ""}
       <p class="pay-hi">Hi ${esc(d.name)},</p>
       <div class="sc-totals">
         <div><span>${esc(d.for)}${d.invoice ? " &middot; " + esc(d.invoice) : ""}</span><span>${money(d.amount)}</span></div>
@@ -33,7 +33,7 @@
         <div class="sc-human" data-turnstile></div>
         <p class="sc-msg" data-msg role="alert"></p>
         <button class="btn big sc-paybtn" data-paybtn disabled>${d.test ? "Place TEST payment" : "Pay " + money(d.total)}</button>
-        <p class="sc-fine">Secure card payment by Sola. Your card number goes straight to the card processor &ndash; the salon never sees it.</p>
+        <p class="sc-fine">Secure card payment by Sola. Your card number goes straight to the card processor. The salon never sees it.</p>
       </form>`);
     const form = $("[data-payform]"), msg = $("[data-msg]"), btn = $("[data-paybtn]");
     let ready = d.test, tsToken = "", tsId = null;

@@ -178,7 +178,7 @@
     if (!SERVICES[state.service].dropoff) return "";
     const by = addBusinessDaysBack(state.date, 3);
     const when = by < today ? "as soon as you can" : `3 business days before your appointment (by ${fmtDate(by)})`;
-    return `<br><small>Please drop off your wig ${when}. You can use the mail slot in our door anytime &mdash; attach your name, phone number and instructions.</small>`;
+    return `<br><small>Please drop off your wig ${when}. You can use the mail slot in our door anytime. Attach your name, phone number and instructions.</small>`;
   }
   function renderSummary() {
     const s = SERVICES[state.service];
@@ -254,7 +254,7 @@
       showStep(4);
     } catch (ex) {
       err.textContent = ex && ex.status === 429
-        ? "Too many tries — please wait a minute and try again."
+        ? "Too many tries. Please wait a minute and try again."
         : `Sorry, that didn't go through. Please call or WhatsApp us at ${PHONE}.`;
     } finally { btn.disabled = false; }
   });

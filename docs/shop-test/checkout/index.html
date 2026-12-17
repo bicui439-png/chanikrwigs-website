@@ -9,7 +9,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261217a">
+<link rel="stylesheet" href="css/site.css?v=20261217b">
 <script>
 // Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
 // "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
@@ -174,6 +174,7 @@ window.sentryOnLoad=function(){Sentry.init({
 @font-face{font-family:"Poppins";src:url("fonts/poppins-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Playfair Display";src:url("fonts/playfair-display-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"Playfair Display";src:url("fonts/playfair-display-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("fonts/playfair-display-latin-500-italic.woff2") format("woff2");font-weight:500;font-style:italic;font-display:swap}
 
 .boutique{
   --bordo:#6E1F2F; --bordo-dark:#561725; --brown:#5A4136; --text:#3B2E29; --muted:#8A776E;
@@ -184,11 +185,13 @@ window.sentryOnLoad=function(){Sentry.init({
 .boutique main.marble,.boutique main .marble,.boutique .wc.marble{background:var(--beige)}
 
 /* titles */
-.boutique main .section-title{font-family:var(--title);font-weight:600;text-transform:none;letter-spacing:0;font-size:clamp(32px,4vw,46px)}
-.boutique main .section-title::after{height:2px;bottom:-6px;left:30%;right:30%;background:var(--gold);opacity:1}
+.boutique main .section-title{font-family:var(--title);font-weight:600;text-transform:uppercase;letter-spacing:.04em;font-size:clamp(30px,4vw,44px)}
+.boutique main .section-title::after{height:2px;bottom:-6px;left:30%;right:30%;background:var(--bordo);opacity:1}
 .boutique main .page-hero .section-title{color:#fff}
 .boutique main h2,.boutique main h3{font-family:var(--title);font-weight:500;text-transform:none;letter-spacing:0;color:var(--brown)}
-.boutique main .wc-script{color:var(--gold-soft)}
+.boutique main .wc-script{font-family:var(--title);font-style:italic;font-weight:500;color:var(--bordo);font-size:clamp(24px,3vw,34px);letter-spacing:.01em;margin-bottom:10px;
+  background:rgba(255,255,255,.82);display:inline-block;padding:4px 18px;border-radius:2px}
+.boutique main .page-hero .section-title::after{background:var(--bordo);height:3px}
 
 /* intro + notes */
 .boutique main .wc-intro{font-size:16px;color:var(--brown);max-width:640px}
@@ -265,7 +268,7 @@ window.sentryOnLoad=function(){Sentry.init({
   </nav>
 </div></header>
 <main class="sc-page marble">
-<div class="sc-test">TEST PAGE &mdash; not public yet</div>
+<div class="sc-test">TEST PAGE: not public yet</div>
 <h1 class="section-title">Checkout</h1>
 <div class="sc-wrap" data-checkout>
   <section class="sc-box">
@@ -274,7 +277,7 @@ window.sentryOnLoad=function(){Sentry.init({
   </section>
   <form class="sc-box sc-form" data-pay novalidate>
     <h2>Pickup or shipping</h2>
-    <label class="sc-radio"><input type="radio" name="fulfilment" value="pickup" checked> Pick up at the salon (1474 60th St, Brooklyn) &ndash; free</label>
+    <label class="sc-radio"><input type="radio" name="fulfilment" value="pickup" checked> Pick up at the salon (1474 60th St, Brooklyn), free</label>
     <label class="sc-radio"><input type="radio" name="fulfilment" value="ship"> Ship it to me (US only)</label>
     <div class="sc-grid" data-ship hidden>
       <input name="street" placeholder="Street address" autocomplete="address-line1" maxlength="80">
@@ -298,7 +301,7 @@ window.sentryOnLoad=function(){Sentry.init({
     <div class="sc-human" data-turnstile></div>
     <p class="sc-msg" data-msg role="alert"></p>
     <button class="btn big sc-paybtn" data-paybtn disabled>Pay</button>
-    <p class="fine">Your card is entered in secure fields from our card processor (Sola) &ndash; we never see or store your card number.
+    <p class="fine">Your card is entered in secure fields from our card processor (Sola). We never see or store your card number.
     Prices include NY sales tax when you pick up or ship to New York. <a href="terms-conditions/">Terms</a> &middot; <a href="privacy-policy-2/">Privacy</a></p>
   </form>
   <section class="sc-box sc-done" data-done hidden></section>
@@ -307,7 +310,7 @@ window.sentryOnLoad=function(){Sentry.init({
 <section class="subscribe" id="subscribe"><div class="wrap">
   <div class="sub-head">
     <h2>Get $50 off your next wig</h2>
-    <p>Join our list for $50 off your next wig, plus early access to every sale, new collections and private offers &mdash; straight to your phone.</p>
+    <p>Join our list for $50 off your next wig, plus early access to every sale, new collections and private offers, straight to your phone.</p>
   </div>
   <form data-form="subscribe" novalidate>
     <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
@@ -384,14 +387,14 @@ window.sentryOnLoad=function(){Sentry.init({
 <button class="chat-float" data-chat-open aria-label="Chat with us"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg><span>Chat with us</span></button>
 <div class="chat-box" data-chat hidden role="dialog" aria-label="Chat with Chani Kramer Wigs Salon">
   <div class="chat-head"><b>Chani Kramer Wigs</b><small>Usually answers in seconds</small><button data-chat-close aria-label="Close chat">&times;</button></div>
-  <div class="chat-log" data-chat-log><div class="msg bot">Hi! Ask me anything &mdash; booking, wig care, repairs, our collections.</div></div>
+  <div class="chat-log" data-chat-log><div class="msg bot">Hi! Ask me anything: booking, wig care, repairs, our collections.</div></div>
   <form class="chat-who" data-chat-who><p>So we can answer you by text too, please tell us (we'll text you a code to confirm your number):</p><input name="first" placeholder="First name" autocomplete="given-name" required maxlength="40"><input name="phone" type="tel" placeholder="Mobile phone" autocomplete="tel" required maxlength="20"><input name="email" type="email" placeholder="Email (optional)" autocomplete="email" maxlength="120"><button>Start chat</button><p class="fine">We'll also text our answers to your phone (and email them if you add your email). Msg &amp; data rates may apply. <a href="terms-conditions/">Terms</a> &middot; <a href="privacy-policy-2/">Privacy</a></p></form>
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9](4, 8)"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261217a"></script>
+<script src="js/site.js?v=20261217b"></script>
 <script>window.SHOP_BASE="shop-test/";</script>
-<script src="js/shop.js?v=20261217a"></script>
-<script src="js/live.js?v=20261217a"></script>
+<script src="js/shop.js?v=20261217b"></script>
+<script src="js/live.js?v=20261217b"></script>
 </body>
 </html>
