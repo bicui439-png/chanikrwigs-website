@@ -704,25 +704,6 @@ SHOP_GALLERY = {
     "mist": {"": _g("mist", 1, "img/shop-mist.webp")},
     "stand": {"": _g("stand", 4, "img/shop-stand.webp")},
 }
-SHOP_GALLERY_OPTS (picking a size/colour shows that bag).
-# Extra angles: maker photos (thewigbags.com for the Wig Bag and stand, the Amazon listings for the rest), cut out and placed
-# on the same satin + marble set as the main photos (Abe, Dec 17), in docs/img/shop/.
-def _g(name, n, main=None):
-    return ([main] if main else []) + [f"img/shop/{name}-{i}.webp" for i in range(1, n + 1)]
-SHOP_GALLERY = {
-    "bag-black": {"Small|Black": _g("bag-black-small", 6, "img/shop/bag-black-small.webp"),
-                  "Small|Gray": _g("bag-gray-small", 5, "img/shop/bag-gray-small.webp"),
-                  "Large|Black": _g("bag-black-large", 6, "img/shop/bag-black-large.webp"),
-                  "Large|Gray": _g("bag-gray-large", 6, "img/shop/bag-gray-large.webp")},
-    "lace-band": {"Nude": ["img/shop-lace-band-nude.webp"], "Brown": ["img/shop-lace-band-brown.webp"]},
-    "flat-iron": {"": _g("flat-iron", 4, "img/shop-flat-iron.webp")},
-    "crimper": {"": _g("crimper", 4, "img/shop-crimper.webp")},
-    "makeup": {"": _g("makeup", 3, "img/shop-makeup.webp")},
-    "chalk": {"": _g("chalk", 3, "img/shop-chalk.webp")},
-    "comb": {"": _g("comb", 2, "img/shop-comb.webp")},
-    "mist": {"": _g("mist", 1, "img/shop-mist.webp")},
-    "stand": {"": _g("stand", 4, "img/shop-stand.webp")},
-}
 SHOP_GALLERY_OPTS = {"bag-black": ["Size", "Color"], "lace-band": ["Color"]}
 
 def boutique(html):
