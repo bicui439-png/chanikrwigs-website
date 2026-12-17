@@ -30,6 +30,18 @@ window.SHOP = window.SHOP || {
     return d;
   };
   const BASE = window.SHOP_BASE || "shop-test/";
+  // a photo per colour: picking a colour shows that colour (lace band, Wig Bag)
+  const COLOR_IMG = {
+    "lace-band": { Nude: "img/shop-lace-band-nude.webp", Brown: "img/shop-lace-band-brown.webp" },
+    "bag-black": { Black: "img/shop-bag-black.webp", "Dusty pink": "img/shop-bag-pink.webp" },
+  };
+  const imgFor = (id, opts) => (COLOR_IMG[id] && opts && COLOR_IMG[id][opts.Color]) || `img/shop-${id}.webp`;
+  $$(".sc-add[data-id] select[data-opt=Color]").forEach(sel => {
+    const id = sel.closest(".sc-add").dataset.id, card = sel.closest("article"), img = card && card.querySelector("img");
+    if (!img || !COLOR_IMG[id]) return;
+    Object.values(COLOR_IMG[id]).forEach(src => { const i = new Image(); i.src = src; });   // preload so the swap is instant
+    sel.addEventListener("change", () => { const src = COLOR_IMG[id][sel.value]; if (src) { img.src = src; img.alt = card.querySelector("h3").textContent + ", " + sel.value; } });
+  });
   const LIVE = BASE === "shop/";                       // the real /shop/ (not the hidden test copy)
   // live site while TEST_MODE is on: no card is taken; the order comes in and the salon calls her to pay
   const callToPay = d => LIVE && d && d.test;
@@ -66,7 +78,7 @@ window.SHOP = window.SHOP || {
         const c = cat[l.id], opts = Object.entries(l.options || {}).map(([k, x]) => `${esc(k)}: ${esc(x)}`).join(" &middot; ");
         let unit = c.price;
         (c.options || []).forEach(o => { const ch = o.choices.find(x => x.label === (l.options || {})[o.name]); if (ch && ch.price != null) unit = ch.price; });
-        return `<div class="sc-line"><img src="img/shop-${esc(l.id)}.webp" alt="" onerror="this.style.visibility='hidden'">
+        return `<div class="sc-line"><img src="${esc(imgFor(l.id, l.options))}" alt="" onerror="this.style.visibility='hidden'">
           <div>${esc(c.name)}${opts ? `<small>${opts}</small>` : ""}
             <div class="sc-qty"><button type="button" data-q="${i}" data-d="-1" aria-label="One less">&minus;</button>${l.qty}<button type="button" data-q="${i}" data-d="1" aria-label="One more">+</button>
             <button type="button" class="sc-rm" data-rm="${i}">Remove</button></div></div>
