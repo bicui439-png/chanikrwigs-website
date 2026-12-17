@@ -139,7 +139,7 @@ if(!('IntersectionObserver' in window)){vs.forEach(function(v){v.src=v.dataset.s
 var io=new IntersectionObserver(function(es){es.forEach(function(e){var v=e.target;if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:0.3});
 vs.forEach(function(v){io.observe(v)})});
 </script></head>
-<body>
+<body class="boutique">
 <header class="site-header"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Chani Kramer Wigs Salon - home"><img src="img/logo.png" alt="Chani Kramer Wigs Salon" width="348" height="130"></a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>

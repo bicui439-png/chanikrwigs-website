@@ -196,7 +196,8 @@ def page_from(name, title, desc, active):
     h = head(title, desc)
     return (t.replace("{{HEAD}}", h[:h.index("</head>")])
              .replace("{{HEADER}}", header(active))
-             .replace("{{FOOTER}}", footer()))
+             .replace("{{FOOTER}}", footer())
+             .replace("<body>", '<body class="boutique">', 1))
 
 
 def home():
