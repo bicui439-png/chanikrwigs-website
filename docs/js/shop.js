@@ -134,7 +134,7 @@ window.SHOP = window.SHOP || {
       s.onload = () => {
         try {
           setAccount(SHOP.ifieldsKey, "chanikrwigs.com", "1.0");
-          const st = { border: "0", outline: "none", "font-size": "16px", padding: "0 12px", margin: "0", height: "44px", width: "100%", "box-sizing": "border-box", "font-family": "Georgia, serif" };
+          const st = { border: "0", outline: "none", "font-size": "16px", padding: "0 12px", margin: "0", height: "44px", width: "100%", "box-sizing": "border-box", "font-family": "Helvetica Neue, Arial, sans-serif", "color": "#3B2E29" };
           setIfieldStyle("card-number", st); setIfieldStyle("cvv", st);
           if (window.enableAutoFormatting) enableAutoFormatting();
           cardReady = true; refresh();

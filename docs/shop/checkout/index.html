@@ -9,7 +9,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261216f">
+<link rel="stylesheet" href="css/site.css?v=20261217a">
 <script>
 // Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
 // "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
@@ -166,8 +166,89 @@ window.sentryOnLoad=function(){Sentry.init({
 .sc-qty .sc-rm{border:0;background:none;color:#8a2a3a;text-decoration:underline;font-size:14px;min-width:0}
 </style>
 <meta name="robots" content="noindex, nofollow">
+<style>/* "Boutique" look for the online shop, checkout and pay pages (Dec 17 feedback):
+   cleaner buttons, Poppins for text, an elegant heavier serif for titles,
+   salon colours: bordeaux, brown, beige and a touch of gold. Only applies inside <body class="boutique">. */
+@font-face{font-family:"Poppins";src:url("fonts/poppins-latin-300-normal.woff2") format("woff2");font-weight:300;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/poppins-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Poppins";src:url("fonts/poppins-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("fonts/playfair-display-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Playfair Display";src:url("fonts/playfair-display-latin-600-normal.woff2") format("woff2");font-weight:600;font-display:swap}
+
+.boutique{
+  --bordo:#6E1F2F; --bordo-dark:#561725; --brown:#5A4136; --text:#3B2E29; --muted:#8A776E;
+  --beige:#F5EEE6; --sand:#E7DACB; --gold:#B8955A; --gold-soft:#D9C29A;
+  --sans:"Poppins","Helvetica Neue",Arial,sans-serif; --title:"Playfair Display",Georgia,serif;
+}
+.boutique main{font-family:var(--sans);font-weight:300;color:var(--text);font-size:15px;line-height:1.6}
+.boutique main.marble,.boutique main .marble,.boutique .wc.marble{background:var(--beige)}
+
+/* titles */
+.boutique main .section-title{font-family:var(--title);font-weight:600;text-transform:none;letter-spacing:0;font-size:clamp(32px,4vw,46px)}
+.boutique main .section-title::after{height:2px;bottom:-6px;left:30%;right:30%;background:var(--gold);opacity:1}
+.boutique main .page-hero .section-title{color:#fff}
+.boutique main h2,.boutique main h3{font-family:var(--title);font-weight:500;text-transform:none;letter-spacing:0;color:var(--brown)}
+.boutique main .wc-script{color:var(--gold-soft)}
+
+/* intro + notes */
+.boutique main .wc-intro{font-size:16px;color:var(--brown);max-width:640px}
+.boutique main .sh-note{font-size:14px;color:var(--muted)}
+.boutique main a{color:var(--bordo)}
+
+/* product cards */
+.boutique .sh-grid{gap:28px}
+.boutique .sh-card{background:#fff;box-shadow:none;border:1px solid var(--sand);border-radius:6px;overflow:hidden;transition:box-shadow .2s,transform .2s}
+.boutique .sh-card:hover{box-shadow:0 10px 28px rgba(90,65,54,.12);transform:translateY(-2px)}
+.boutique .sh-body h3{font-size:19px;line-height:1.3;margin-bottom:4px}
+.boutique .sh-body .wc-price{font-family:var(--sans);font-weight:500;color:var(--bordo);font-size:16px;letter-spacing:.02em;margin-bottom:8px}
+.boutique .sh-body p{font-size:14px;color:var(--text)}
+.boutique .sh-body p.sh-how{border-top:1px solid var(--sand);color:var(--muted)}
+.boutique .sh-more summary{color:var(--brown);font-weight:400}
+
+/* buttons: flat, clean, bordeaux */
+.boutique main .btn,.boutique .sc-cart{font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--bordo);color:#fff;border:0;border-radius:3px;box-shadow:none;padding:13px 22px;transition:background .2s,transform .2s}
+.boutique main .btn:hover{background:var(--bordo-dark);transform:none;box-shadow:none}
+.boutique main .btn.light{background:transparent;color:var(--bordo);box-shadow:inset 0 0 0 1px var(--bordo)}
+.boutique main .btn.light:hover{background:var(--bordo);color:#fff}
+.boutique .sc-added{background:var(--gold) !important;color:#fff !important}
+.boutique .sc-wa{font-size:12px;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--sand);display:inline-block;margin:10px auto 0;align-self:center}
+.boutique .sc-wa:hover{color:var(--bordo)}
+
+/* option pickers + form fields */
+.boutique .sc-opt{font-size:13px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+.boutique main select,.boutique main input:not([type=radio]):not([type=checkbox]),.boutique main textarea{font-family:var(--sans);font-size:14px;color:var(--text);
+  border:1px solid var(--sand);border-radius:3px;background:#fff;padding:10px 12px}
+.boutique main select:focus,.boutique main input:focus,.boutique main textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(184,149,90,.15)}
+.boutique .sc-card-row iframe{border:1px solid var(--sand);border-radius:3px}
+.boutique .sc-radio input{accent-color:var(--bordo)}
+
+/* cart button */
+.boutique .sc-cart{border-radius:30px;padding:11px 20px;box-shadow:0 6px 18px rgba(86,23,37,.28)}
+.boutique .sc-cart b{background:var(--gold);color:#fff;font-weight:500}
+
+/* checkout + pay boxes */
+.boutique .sc-box{background:#fff;box-shadow:none;border:1px solid var(--sand);border-radius:6px}
+.boutique .sc-box h2{font-size:20px;color:var(--brown)}
+.boutique .sc-line{border-bottom-color:var(--sand)}
+.boutique .sc-qty button{border-color:var(--sand);color:var(--brown);border-radius:3px}
+.boutique .sc-qty .sc-rm{color:var(--bordo)}
+.boutique .sc-totals{font-size:15px}
+.boutique .sc-totals .grand{border-top:1px solid var(--gold);font-family:var(--title);font-weight:600;font-size:20px;color:var(--brown)}
+.boutique .sc-testnote{background:#FBF4E8;border-left:3px solid var(--gold);color:var(--brown);font-size:14px}
+.boutique .sc-msg{color:var(--bordo)}
+
+@media (max-width:560px){
+  .boutique main{font-size:14px}
+  .boutique .sh-grid{gap:12px}
+  .boutique .sh-body h3{font-size:15px}
+  .boutique .sh-body .wc-price{font-size:14px}
+  .boutique main .sc-add .btn{font-size:11px;letter-spacing:.08em;padding:11px 4px}
+  .boutique .sc-cart{font-size:12px}
+}
+</style>
 </head>
-<body>
+<body class="boutique">
 <header class="site-header"><div class="wrap">
   <a class="logo" href="index.html" aria-label="Chani Kramer Wigs Salon - home"><img src="img/logo.png" alt="Chani Kramer Wigs Salon" width="348" height="130"></a>
   <button class="menu-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
@@ -307,9 +388,9 @@ window.sentryOnLoad=function(){Sentry.init({
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9](4, 8)"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261216f"></script>
+<script src="js/site.js?v=20261217a"></script>
 <script>window.SHOP_BASE="shop/";</script>
-<script src="js/shop.js?v=20261216f"></script>
-<script src="js/live.js?v=20261216f"></script>
+<script src="js/shop.js?v=20261217a"></script>
+<script src="js/live.js?v=20261217a"></script>
 </body>
 </html>

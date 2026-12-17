@@ -26,7 +26,7 @@ def head(title, desc):
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261216f">
+<link rel="stylesheet" href="css/site.css?v=20261217a">
 <script>
 // Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
 // "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
@@ -160,8 +160,8 @@ def footer():
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9]{4,8}"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261216f"></script>
-<script src="js/live.js?v=20261216f"></script>
+<script src="js/site.js?v=20261217a"></script>
+<script src="js/live.js?v=20261217a"></script>
 """
 
 
@@ -312,7 +312,7 @@ def book():
 </div>
 </main>
 """
-        + footer() + '<script src="js/book.js?v=20261216f"></script>\n</body>\n</html>\n')
+        + footer() + '<script src="js/book.js?v=20261217a"></script>\n</body>\n</html>\n')
 
 
 
@@ -664,12 +664,17 @@ def write_catalog():
     (OUT / "js" / "shop-catalog.json").write_text(_json.dumps(pub), encoding="utf-8")
 
 NOINDEX = '<meta name="robots" content="noindex, nofollow">\n</head>'
-SHOP_JS = '<script src="js/shop.js?v=20261216f"></script>\n'
+SHOP_JS = '<script src="js/shop.js?v=20261217a"></script>\n'
 
 # LAUNCH SWITCH for the card shop. False = /shop/ stays "Order on WhatsApp" only and the cart shop lives on the
 # hidden test pages (/shop-test/). True = /shop/ gets the cart + /shop/checkout/ (Abe's OK needed, plus the
 # Production settings in Cloudflare: SOLA_KEY, ORDERS KV, AMAZON_LINKS, ORDERS_PIN, Turnstile; no TEST_MODE / ALLOW_TEST_ITEM).
 SHOP_LIVE = True
+
+def boutique(html):
+    """Shop/checkout/pay pages: the cleaner 'boutique' look (Poppins + Playfair, bordeaux/brown/beige/gold)."""
+    css = (Path(__file__).parent / "src" / "boutique.css").read_text(encoding="utf-8")
+    return html.replace("</head>", "<style>" + css + "</style>\n</head>", 1).replace("<body>", '<body class="boutique">', 1)
 
 def shop_test(live=False):
     """Shop page with option pickers + Add to cart. live=False: hidden TEST copy (/shop-test/, noindex)."""
@@ -692,6 +697,7 @@ def shop_test(live=False):
                         "Add what you need to your cart and pay by card &mdash; pick it up at the salon, or we'll ship it to you. A 3% card processing fee is added at checkout.")
     cart = f'<a class="sc-cart" href="{base}checkout/" data-cart-link>Cart <b data-cart-count>0</b></a>'
     html = html.replace("</body>", f'<script>window.SHOP_BASE="{base}";</script>\n' + SHOP_JS + "</body>", 1)
+    html = boutique(html)
     if live:
         return html.replace("<main>", "<main>\n" + cart, 1)
     html = html.replace("</head>", NOINDEX, 1)
@@ -701,7 +707,7 @@ def shop_test(live=False):
 def checkout(live=False):
     base = "shop/" if live else "shop-test/"
     banner = "" if live else '<div class="sc-test">TEST PAGE &mdash; not public yet</div>\n'
-    return (head("Checkout | Chani Kramer Wigs Salon", "Checkout").replace("</head>", WC_CSS, 1).replace("</head>", NOINDEX, 1)
+    return boutique(head("Checkout | Chani Kramer Wigs Salon", "Checkout").replace("</head>", WC_CSS, 1).replace("</head>", NOINDEX, 1)
         + header("shop")
         + """<main class="sc-page marble">
 """ + banner + """<h1 class="section-title">Checkout</h1>
@@ -746,11 +752,11 @@ def checkout(live=False):
 
 def pay_page():
     """'Pay online' page: a customer pays a fixed amount from a signed link the salon texted her. Not in the menu or sitemap."""
-    return (head("Pay online | Chani Kramer Wigs Salon", "Pay online").replace("</head>", WC_CSS, 1).replace("</head>", NOINDEX, 1)
+    return boutique(head("Pay online | Chani Kramer Wigs Salon", "Pay online").replace("</head>", WC_CSS, 1).replace("</head>", NOINDEX, 1)
         + header("")
         + """<main class="sc-page marble"><h1 class="section-title">Pay online</h1>
 <section class="sc-box pay-box" data-paypage><p>Loading&hellip;</p></section></main>
-""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261216f"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
+""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261217a"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
 
 
 def web_orders():
