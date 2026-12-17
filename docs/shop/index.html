@@ -9,7 +9,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261217g">
+<link rel="stylesheet" href="css/site.css?v=20261217h">
 <script>
 // Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
 // "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
@@ -275,6 +275,10 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
 .sh-thumbs button.on{opacity:1;border-color:#6E1F2F;box-shadow:0 0 0 1px #6E1F2F}
 .sh-thumbs button img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto;display:block}
 @media (max-width:560px){.sh-thumbs{gap:4px;padding:6px 6px 0}.sh-thumbs button{width:34px;height:42px}}
+.sh-vid{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;background:#f5eee6}
+.sh-thumbs button.v{position:relative}
+.sh-thumbs button.v::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-40%,-50%);border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
+.sh-card img[hidden],.sh-vid[hidden]{display:none !important}
 </style>
 </head>
 <body class="boutique">
@@ -303,7 +307,7 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
   <p class="wc-intro">The products we use and trust every day. Add what you need to your cart and pay by card. Pick it up at the salon, or we'll ship it to you. A 3% card processing fee is added at checkout.</p>
   <div class="sh-grid">
     <article class="sh-card" id="lace-band">
-      <img src="img/shop-lace-band.webp?v=20261217h" alt="Milano Lace Band" width="720" height="900" loading="lazy">
+      <img src="img/shop-lace-band.webp?v=20261217i" alt="Milano Lace Band" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Milano Lace Band</h3>
         <div class="wc-price">$25</div>
@@ -315,7 +319,7 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
       </div>
     </article>
     <article class="sh-card" id="brush">
-      <img src="img/shop-brush.webp?v=20261217h" alt="Wig Brush" width="720" height="900" loading="lazy">
+      <img src="img/shop-brush.webp?v=20261217i" alt="Wig Brush" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Wig Brush</h3>
         <div class="wc-price">$15</div>
@@ -327,7 +331,7 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
       </div>
     </article>
     <article class="sh-card" id="wax-stick">
-      <img src="img/shop-wax-stick.webp?v=20261217h" alt="Wax Stick" width="720" height="900" loading="lazy">
+      <img src="img/shop-wax-stick.webp?v=20261217i" alt="Wax Stick" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Wax Stick</h3>
         <div class="wc-price">$10</div>
@@ -339,7 +343,7 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
       </div>
     </article>
     <article class="sh-card" id="kallah">
-      <img src="img/shop-kallah.webp?v=20261217h" alt="Kallah Package" width="720" height="900" loading="lazy">
+      <img src="img/shop-kallah.webp?v=20261217i" alt="Kallah Package" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Kallah Package</h3>
         <div class="wc-price">$100</div>
@@ -351,7 +355,7 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
       </div>
     </article>
     <article class="sh-card" id="head-17">
-      <img src="img/shop-head-17.webp?v=20261217h" alt="Wig Head 17 inch" width="720" height="900" loading="lazy">
+      <img src="img/shop-head-17.webp?v=20261217i" alt="Wig Head 17 inch" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Wig Head 17 inch</h3>
         <div class="wc-price">$20</div>
@@ -363,7 +367,7 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
       </div>
     </article>
     <article class="sh-card" id="head-14">
-      <img src="img/shop-head-14.webp?v=20261217h" alt="Wig Head 14 inch" width="720" height="900" loading="lazy">
+      <img src="img/shop-head-14.webp?v=20261217i" alt="Wig Head 14 inch" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Wig Head 14 inch</h3>
         <div class="wc-price">$20</div>
@@ -375,7 +379,7 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
       </div>
     </article>
     <article class="sh-card" id="stand">
-      <img src="img/shop-stand.webp?v=20261217h" alt="Adjustable Wig Stand" width="720" height="900" loading="lazy">
+      <img src="img/shop-stand.webp?v=20261217i" alt="Adjustable Wig Stand" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Adjustable Wig Stand</h3>
         <div class="wc-price">$60</div>
@@ -387,7 +391,7 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
       </div>
     </article>
     <article class="sh-card" id="bag-black">
-      <img src="img/shop-bag-black.webp?v=20261217h" alt="The Wig Bag" width="720" height="900" loading="lazy">
+      <img src="img/shop-bag-black.webp?v=20261217i" alt="The Wig Bag" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>The Wig Bag</h3>
         <div class="wc-price">$40 &middot; $45</div>
@@ -399,7 +403,7 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
       </div>
     </article>
     <article class="sh-card" id="makeup">
-      <img src="img/shop-makeup.webp?v=20261217h" alt="Wig Makeup" width="720" height="900" loading="lazy">
+      <img src="img/shop-makeup.webp?v=20261217i" alt="Wig Makeup" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Wig Makeup</h3>
         <div class="wc-price">$16</div>
@@ -411,7 +415,7 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
       </div>
     </article>
     <article class="sh-card" id="makeup-brush">
-      <img src="img/shop-makeup-brush.webp?v=20261217h" alt="Makeup Brush" width="720" height="900" loading="lazy">
+      <img src="img/shop-makeup-brush.webp?v=20261217i" alt="Makeup Brush" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Makeup Brush</h3>
         <div class="wc-price">$5</div>
@@ -423,7 +427,7 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
       </div>
     </article>
     <article class="sh-card" id="chalk">
-      <img src="img/shop-chalk.webp?v=20261217h" alt="Chalk Set" width="720" height="900" loading="lazy">
+      <img src="img/shop-chalk.webp?v=20261217i" alt="Chalk Set" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Chalk Set</h3>
         <div class="wc-price">$25</div>
@@ -435,7 +439,7 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
       </div>
     </article>
     <article class="sh-card" id="comb">
-      <img src="img/shop-comb.webp?v=20261217h" alt="Lift Comb" width="720" height="900" loading="lazy">
+      <img src="img/shop-comb.webp?v=20261217i" alt="Lift Comb" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Lift Comb</h3>
         <div class="wc-price">$10</div>
@@ -447,7 +451,7 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
       </div>
     </article>
     <article class="sh-card" id="crimper">
-      <img src="img/shop-crimper.webp?v=20261217h" alt="Crimper" width="720" height="900" loading="lazy">
+      <img src="img/shop-crimper.webp?v=20261217i" alt="Crimper" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Crimper</h3>
         <div class="wc-price">$40</div>
@@ -459,7 +463,7 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
       </div>
     </article>
     <article class="sh-card" id="flat-iron">
-      <img src="img/shop-flat-iron.webp?v=20261217h" alt="Flat Iron" width="720" height="900" loading="lazy">
+      <img src="img/shop-flat-iron.webp?v=20261217i" alt="Flat Iron" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Flat Iron</h3>
         <div class="wc-price">$99</div>
@@ -471,7 +475,7 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
       </div>
     </article>
     <article class="sh-card" id="mist">
-      <img src="img/shop-mist.webp?v=20261217h" alt="Macadamia Hair Mist" width="720" height="900" loading="lazy">
+      <img src="img/shop-mist.webp?v=20261217i" alt="Macadamia Hair Mist" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>Macadamia Hair Mist</h3>
         <div class="wc-price">$35</div>
@@ -578,9 +582,9 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9](4, 8)"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261217g"></script>
-<script src="js/live.js?v=20261217g"></script>
-<script>window.SHOP_BASE="shop/";window.SHOP_GALLERY={"bag-black": {"Small|Black": ["img/shop/bag-black-small.webp?v=20261217h", "img/shop/bag-black-small-1.webp?v=20261217h", "img/shop/bag-black-small-2.webp?v=20261217h", "img/shop/bag-black-small-3.webp?v=20261217h", "img/shop/bag-black-small-4.webp?v=20261217h", "img/shop/bag-black-small-5.webp?v=20261217h", "img/shop/bag-black-small-6.webp?v=20261217h"], "Small|Gray": ["img/shop/bag-gray-small.webp?v=20261217h", "img/shop/bag-gray-small-1.webp?v=20261217h", "img/shop/bag-gray-small-2.webp?v=20261217h", "img/shop/bag-gray-small-3.webp?v=20261217h", "img/shop/bag-gray-small-4.webp?v=20261217h", "img/shop/bag-gray-small-5.webp?v=20261217h"], "Large|Black": ["img/shop/bag-black-large.webp?v=20261217h", "img/shop/bag-black-large-1.webp?v=20261217h", "img/shop/bag-black-large-2.webp?v=20261217h", "img/shop/bag-black-large-3.webp?v=20261217h", "img/shop/bag-black-large-4.webp?v=20261217h", "img/shop/bag-black-large-5.webp?v=20261217h", "img/shop/bag-black-large-6.webp?v=20261217h"], "Large|Gray": ["img/shop/bag-gray-large.webp?v=20261217h", "img/shop/bag-gray-large-1.webp?v=20261217h", "img/shop/bag-gray-large-2.webp?v=20261217h", "img/shop/bag-gray-large-3.webp?v=20261217h", "img/shop/bag-gray-large-4.webp?v=20261217h", "img/shop/bag-gray-large-5.webp?v=20261217h", "img/shop/bag-gray-large-6.webp?v=20261217h"]}, "lace-band": {"Nude": ["img/shop-lace-band-nude.webp?v=20261217h", "img/shop/lace-nude-1.webp?v=20261217h", "img/shop/lace-both-1.webp?v=20261217h"], "Brown": ["img/shop-lace-band-brown.webp?v=20261217h", "img/shop/lace-brown-1.webp?v=20261217h", "img/shop/lace-both-1.webp?v=20261217h"]}, "crimper": {"": ["img/shop-crimper.webp?v=20261217h", "img/shop/crimper-1.webp?v=20261217h"]}, "makeup": {"": ["img/shop-makeup.webp?v=20261217h", "img/shop/makeup-1.webp?v=20261217h"]}, "chalk": {"": ["img/shop-chalk.webp?v=20261217h", "img/shop/chalk-1.webp?v=20261217h", "img/shop/chalk-2.webp?v=20261217h"]}, "mist": {"": ["img/shop-mist.webp?v=20261217h", "img/shop/mist-1.webp?v=20261217h"]}, "stand": {"": ["img/shop-stand.webp?v=20261217h", "img/shop/stand-1.webp?v=20261217h", "img/shop/stand-2.webp?v=20261217h", "img/shop/stand-3.webp?v=20261217h", "img/shop/stand-4.webp?v=20261217h"]}};window.SHOP_GALLERY_OPTS={"bag-black": ["Size", "Color"], "lace-band": ["Color"]};</script>
-<script src="js/shop.js?v=20261217g"></script>
+<script src="js/site.js?v=20261217h"></script>
+<script src="js/live.js?v=20261217h"></script>
+<script>window.SHOP_BASE="shop/";window.SHOP_GALLERY={"bag-black": {"Small|Black": ["img/shop/bag-black-small.webp?v=20261217i", "img/shop/bag-black-small-1.webp?v=20261217i", "img/shop/bag-black-small-2.webp?v=20261217i", "img/shop/bag-black-small-3.webp?v=20261217i", "img/shop/bag-black-small-4.webp?v=20261217i", "img/shop/bag-black-small-5.webp?v=20261217i", "img/shop/bag-black-small-6.webp?v=20261217i"], "Small|Gray": ["img/shop/bag-gray-small.webp?v=20261217i", "img/shop/bag-gray-small-1.webp?v=20261217i", "img/shop/bag-gray-small-2.webp?v=20261217i", "img/shop/bag-gray-small-3.webp?v=20261217i", "img/shop/bag-gray-small-4.webp?v=20261217i", "img/shop/bag-gray-small-5.webp?v=20261217i"], "Large|Black": ["img/shop/bag-black-large.webp?v=20261217i", "img/shop/bag-black-large-1.webp?v=20261217i", "img/shop/bag-black-large-2.webp?v=20261217i", "img/shop/bag-black-large-3.webp?v=20261217i", "img/shop/bag-black-large-4.webp?v=20261217i", "img/shop/bag-black-large-5.webp?v=20261217i", "img/shop/bag-black-large-6.webp?v=20261217i"], "Large|Gray": ["img/shop/bag-gray-large.webp?v=20261217i", "img/shop/bag-gray-large-1.webp?v=20261217i", "img/shop/bag-gray-large-2.webp?v=20261217i", "img/shop/bag-gray-large-3.webp?v=20261217i", "img/shop/bag-gray-large-4.webp?v=20261217i", "img/shop/bag-gray-large-5.webp?v=20261217i", "img/shop/bag-gray-large-6.webp?v=20261217i"]}, "lace-band": {"Nude": ["img/shop-lace-band-nude.webp?v=20261217i", "img/shop/lace-nude-1.webp?v=20261217i", "img/shop/lace-both-1.webp?v=20261217i"], "Brown": ["img/shop-lace-band-brown.webp?v=20261217i", "img/shop/lace-brown-1.webp?v=20261217i", "img/shop/lace-both-1.webp?v=20261217i"]}, "crimper": {"": ["img/shop-crimper.webp?v=20261217i", "img/shop/crimper-1.webp?v=20261217i", "img/shop/crimper-video.mp4?v=20261217i"]}, "brush": {"": ["img/shop-brush.webp?v=20261217i", "img/shop/brush-video.mp4?v=20261217i"]}, "flat-iron": {"": ["img/shop-flat-iron.webp?v=20261217i", "img/shop/flat-iron-video.mp4?v=20261217i"]}, "makeup": {"": ["img/shop-makeup.webp?v=20261217i", "img/shop/makeup-1.webp?v=20261217i"]}, "chalk": {"": ["img/shop-chalk.webp?v=20261217i", "img/shop/chalk-1.webp?v=20261217i", "img/shop/chalk-2.webp?v=20261217i"]}, "mist": {"": ["img/shop-mist.webp?v=20261217i", "img/shop/mist-1.webp?v=20261217i"]}, "stand": {"": ["img/shop-stand.webp?v=20261217i", "img/shop/stand-1.webp?v=20261217i", "img/shop/stand-2.webp?v=20261217i", "img/shop/stand-3.webp?v=20261217i", "img/shop/stand-4.webp?v=20261217i"]}};window.SHOP_GALLERY_OPTS={"bag-black": ["Size", "Color"], "lace-band": ["Color"]};</script>
+<script src="js/shop.js?v=20261217h"></script>
 </body>
 </html>

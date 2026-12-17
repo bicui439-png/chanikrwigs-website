@@ -148,3 +148,7 @@
 .sh-thumbs button.on{opacity:1;border-color:#6E1F2F;box-shadow:0 0 0 1px #6E1F2F}
 .sh-thumbs button img{width:100%;height:100%;object-fit:cover;aspect-ratio:auto;display:block}
 @media (max-width:560px){.sh-thumbs{gap:4px;padding:6px 6px 0}.sh-thumbs button{width:34px;height:42px}}
+.sh-vid{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;display:block;background:#f5eee6}
+.sh-thumbs button.v{position:relative}
+.sh-thumbs button.v::after{content:"";position:absolute;left:50%;top:50%;transform:translate(-40%,-50%);border-style:solid;border-width:7px 0 7px 11px;border-color:transparent transparent transparent #fff;filter:drop-shadow(0 0 2px rgba(0,0,0,.6))}
+.sh-card img[hidden],.sh-vid[hidden]{display:none !important}

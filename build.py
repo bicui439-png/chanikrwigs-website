@@ -29,7 +29,7 @@ def head(title, desc):
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261217g">
+<link rel="stylesheet" href="css/site.css?v=20261217h">
 <script>
 // Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
 // "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
@@ -164,8 +164,8 @@ def footer():
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9]{4,8}"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261217g"></script>
-<script src="js/live.js?v=20261217g"></script>
+<script src="js/site.js?v=20261217h"></script>
+<script src="js/live.js?v=20261217h"></script>
 """
 
 
@@ -317,7 +317,7 @@ def book():
 </div>
 </main>
 """
-        + footer() + '<script src="js/book.js?v=20261217g"></script>\n</body>\n</html>\n')
+        + footer() + '<script src="js/book.js?v=20261217h"></script>\n</body>\n</html>\n')
 
 
 
@@ -678,14 +678,14 @@ def write_catalog():
     (OUT / "js" / "shop-catalog.json").write_text(_json.dumps(pub), encoding="utf-8")
 
 NOINDEX = '<meta name="robots" content="noindex, nofollow">\n</head>'
-SHOP_JS = '<script src="js/shop.js?v=20261217g"></script>\n'
+SHOP_JS = '<script src="js/shop.js?v=20261217h"></script>\n'
 
 # LAUNCH SWITCH for the card shop. False = /shop/ stays "Order on WhatsApp" only and the cart shop lives on the
 # hidden test pages (/shop-test/). True = /shop/ gets the cart + /shop/checkout/ (Abe's OK needed, plus the
 # Production settings in Cloudflare: SOLA_KEY, ORDERS KV, AMAZON_LINKS, ORDERS_PIN, Turnstile; no TEST_MODE / ALLOW_TEST_ITEM).
 SHOP_LIVE = True
 
-IMG_V = "20261217h"   # bump when shop photos change (img/ is cached for 7 days)
+IMG_V = "20261217i"   # bump when shop photos change (img/ is cached for 7 days)
 # Photo gallery per product (Abe, Dec 17): the first photo is the main one; the rest show as small thumbnails under it.
 # Keys "A|B" = the chosen options, in the order of SHOP_GALLERY_OPTS (picking a size/colour shows that bag).
 # Extra angles: maker photos (thewigbags.com for the Wig Bag and stand, the Amazon listings for the rest), cut out and placed
@@ -701,7 +701,9 @@ SHOP_GALLERY = {
                   "Large|Gray": _g("bag-gray-large", 6, "img/shop/bag-gray-large.webp")},
     "lace-band": {"Nude": ["img/shop-lace-band-nude.webp", "img/shop/lace-nude-1.webp", "img/shop/lace-both-1.webp"],
                   "Brown": ["img/shop-lace-band-brown.webp", "img/shop/lace-brown-1.webp", "img/shop/lace-both-1.webp"]},
-    "crimper": {"": _g("crimper", 1, "img/shop-crimper.webp")},
+    "crimper": {"": _g("crimper", 1, "img/shop-crimper.webp") + ["img/shop/crimper-video.mp4"]},
+    "brush": {"": ["img/shop-brush.webp", "img/shop/brush-video.mp4"]},
+    "flat-iron": {"": ["img/shop-flat-iron.webp", "img/shop/flat-iron-video.mp4"]},
     "makeup": {"": _g("makeup", 1, "img/shop-makeup.webp")},
     "chalk": {"": _g("chalk", 2, "img/shop-chalk.webp")},
     "mist": {"": _g("mist", 1, "img/shop-mist.webp")},
@@ -793,7 +795,7 @@ def pay_page():
         + header("")
         + """<main class="sc-page marble"><h1 class="section-title">Pay online</h1>
 <section class="sc-box pay-box" data-paypage><p>Loading&hellip;</p></section></main>
-""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261217g"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
+""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261217h"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
 
 
 def web_orders():

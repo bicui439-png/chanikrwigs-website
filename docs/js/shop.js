@@ -41,10 +41,18 @@ window.SHOP = window.SHOP || {
     const id = box.dataset.id, name = (card.querySelector("h3") || {}).textContent || "";
     const strip = document.createElement("div"); strip.className = "sh-thumbs"; main.after(strip);
     const opts = () => { const o = {}; $$("select[data-opt]", box).forEach(s => (o[s.dataset.opt] = s.value)); return o; };
-    const show = (src, alt) => { main.src = src; main.alt = alt; $$("button", strip).forEach(b => b.classList.toggle("on", b.dataset.src === src)); };
+    // a gallery entry ending in .mp4 is a short silent video: plays in place of the photo, on a loop
+    const vid = document.createElement("video"); vid.muted = true; vid.loop = true; vid.playsInline = true; vid.setAttribute("playsinline", "");
+    vid.className = "sh-vid"; vid.hidden = true; main.after(vid);
+    const isVid = src => /\.mp4(\?|$)/.test(src), poster = src => src.replace(/\.mp4(\?|$)/, ".webp$1");
+    const show = (src, alt) => {
+      if (isVid(src)) { vid.poster = poster(src); vid.src = src; vid.hidden = false; main.hidden = true; vid.play().catch(() => {}); }
+      else { vid.pause(); vid.hidden = true; main.hidden = false; main.src = src; main.alt = alt; }
+      $$("button", strip).forEach(b => b.classList.toggle("on", b.dataset.src === src));
+    };
     const draw = () => {
       const o = opts(), g = galFor(id, o) || [], alt = [name, ...Object.values(o)].join(", ");
-      strip.innerHTML = g.length > 1 ? g.map((src, i) => `<button type="button" data-src="${esc(src)}" aria-label="Photo ${i + 1} of ${g.length}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("") : "";
+      strip.innerHTML = g.length > 1 ? g.map((src, i) => `<button type="button" data-src="${esc(src)}" aria-label="${isVid(src) ? "Video" : "Photo " + (i + 1)} of ${g.length}"${isVid(src) ? ' class="v"' : ""}><img src="${esc(isVid(src) ? poster(src) : src)}" alt="" loading="lazy"></button>`).join("") : "";
       if (g[0]) show(g[0], alt);
       $$("button", strip).forEach(b => b.addEventListener("click", () => show(b.dataset.src, alt)));
     };
