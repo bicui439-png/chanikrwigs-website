@@ -600,7 +600,7 @@ SHOP_PRODUCTS = [  # (image, name, price, what it's good for, how to use it, wha
 def shop():
     cards = "".join(f"""
     <article class="sh-card" id="{img}">
-      <img src="img/shop-{img}.webp" alt="{name}" width="720" height="900" loading="lazy">
+      <img src="img/shop-{img}.webp?v={IMG_V}" alt="{name}" width="720" height="900" loading="lazy">
       <div class="sh-body">
         <h3>{name}</h3>
         <div class="wc-price">{price}</div>
@@ -685,12 +685,15 @@ SHOP_JS = '<script src="js/shop.js?v=20261217g"></script>\n'
 # Production settings in Cloudflare: SOLA_KEY, ORDERS KV, AMAZON_LINKS, ORDERS_PIN, Turnstile; no TEST_MODE / ALLOW_TEST_ITEM).
 SHOP_LIVE = True
 
+IMG_V = "20261217h"   # bump when shop photos change (img/ is cached for 7 days)
 # Photo gallery per product (Abe, Dec 17): the first photo is the main one; the rest show as small thumbnails under it.
 # Keys "A|B" = the chosen options, in the order of SHOP_GALLERY_OPTS (picking a size/colour shows that bag).
 # Extra angles: maker photos (thewigbags.com for the Wig Bag and stand, the Amazon listings for the rest), cut out and placed
 # on the same satin + marble set as the main photos (Abe, Dec 17), in docs/img/shop/.
 def _g(name, n, main=None):
     return ([main] if main else []) + [f"img/shop/{name}-{i}.webp" for i in range(1, n + 1)]
+def _v(gal):  # add the photo version, so browsers fetch new photos (img/ is cached for 7 days)
+    return {k: {kk: [f"{u}?v={IMG_V}" for u in vv] for kk, vv in v.items()} for k, v in gal.items()}
 SHOP_GALLERY = {
     "bag-black": {"Small|Black": _g("bag-black-small", 6, "img/shop/bag-black-small.webp"),
                   "Small|Gray": _g("bag-gray-small", 5, "img/shop/bag-gray-small.webp"),
@@ -704,6 +707,7 @@ SHOP_GALLERY = {
     "mist": {"": _g("mist", 1, "img/shop-mist.webp")},
     "stand": {"": _g("stand", 4, "img/shop-stand.webp")},
 }
+SHOP_GALLERY = _v(SHOP_GALLERY)
 SHOP_GALLERY_OPTS = {"bag-black": ["Size", "Color"], "lace-band": ["Color"]}
 
 def boutique(html):
