@@ -29,7 +29,7 @@ def head(title, desc):
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261217f">
+<link rel="stylesheet" href="css/site.css?v=20261217g">
 <script>
 // Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
 // "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
@@ -164,8 +164,8 @@ def footer():
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9]{4,8}"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261217f"></script>
-<script src="js/live.js?v=20261217f"></script>
+<script src="js/site.js?v=20261217g"></script>
+<script src="js/live.js?v=20261217g"></script>
 """
 
 
@@ -317,7 +317,7 @@ def book():
 </div>
 </main>
 """
-        + footer() + '<script src="js/book.js?v=20261217f"></script>\n</body>\n</html>\n')
+        + footer() + '<script src="js/book.js?v=20261217g"></script>\n</body>\n</html>\n')
 
 
 
@@ -547,7 +547,7 @@ SHOP_PRODUCTS = [  # (image, name, price, what it's good for, how to use it, wha
      "Glide it lightly along the part or over flyaways, then smooth with your finger. A little goes a long way.",
      "Wax Stick ($10)"),
     ("kallah", "Kallah Package", "$100",
-     "Everything a kallah needs to care for her new wigs from day one: a Wig Bag, a wig head, our brush and a few small products.",
+     "Everything a kallah needs to care for her new wigs from day one: a Wig Bag (any size and color she likes), a 17-inch wig head, our brush and wax stick, a Milano lace band, wig makeup and a makeup brush.",
      "We'll show you how to use each piece when you pick it up.",
      "Kallah Package ($100)"),
     ("head-17", "Wig Head 17 inch", "$20",
@@ -678,7 +678,7 @@ def write_catalog():
     (OUT / "js" / "shop-catalog.json").write_text(_json.dumps(pub), encoding="utf-8")
 
 NOINDEX = '<meta name="robots" content="noindex, nofollow">\n</head>'
-SHOP_JS = '<script src="js/shop.js?v=20261217f"></script>\n'
+SHOP_JS = '<script src="js/shop.js?v=20261217g"></script>\n'
 
 # LAUNCH SWITCH for the card shop. False = /shop/ stays "Order on WhatsApp" only and the cart shop lives on the
 # hidden test pages (/shop-test/). True = /shop/ gets the cart + /shop/checkout/ (Abe's OK needed, plus the
@@ -687,7 +687,26 @@ SHOP_LIVE = True
 
 # Photo gallery per product (Abe, Dec 17): the first photo is the main one; the rest show as small thumbnails under it.
 # Keys "A|B" = the chosen options, in the order of SHOP_GALLERY_OPTS (picking a size/colour shows that bag).
-# Extra angles: maker photos (thewigbags.com for the Wig Bag and stand, the Amazon listing for the rest), in docs/img/shop/.
+# Extra angles: maker photos (thewigbags.com for the Wig Bag and stand, the Amazon listings for the rest), cut out and placed
+# on the same satin + marble set as the main photos (Abe, Dec 17), in docs/img/shop/.
+def _g(name, n, main=None):
+    return ([main] if main else []) + [f"img/shop/{name}-{i}.webp" for i in range(1, n + 1)]
+SHOP_GALLERY = {
+    "bag-black": {"Small|Black": _g("bag-black-small", 6, "img/shop/bag-black-small.webp"),
+                  "Small|Gray": _g("bag-gray-small", 5, "img/shop/bag-gray-small.webp"),
+                  "Large|Black": _g("bag-black-large", 6, "img/shop/bag-black-large.webp"),
+                  "Large|Gray": _g("bag-gray-large", 6, "img/shop/bag-gray-large.webp")},
+    "lace-band": {"Nude": ["img/shop-lace-band-nude.webp", "img/shop/lace-nude-1.webp", "img/shop/lace-both-1.webp"],
+                  "Brown": ["img/shop-lace-band-brown.webp", "img/shop/lace-brown-1.webp", "img/shop/lace-both-1.webp"]},
+    "crimper": {"": _g("crimper", 1, "img/shop-crimper.webp")},
+    "makeup": {"": _g("makeup", 1, "img/shop-makeup.webp")},
+    "chalk": {"": _g("chalk", 2, "img/shop-chalk.webp")},
+    "mist": {"": _g("mist", 1, "img/shop-mist.webp")},
+    "stand": {"": _g("stand", 4, "img/shop-stand.webp")},
+}
+SHOP_GALLERY_OPTS (picking a size/colour shows that bag).
+# Extra angles: maker photos (thewigbags.com for the Wig Bag and stand, the Amazon listings for the rest), cut out and placed
+# on the same satin + marble set as the main photos (Abe, Dec 17), in docs/img/shop/.
 def _g(name, n, main=None):
     return ([main] if main else []) + [f"img/shop/{name}-{i}.webp" for i in range(1, n + 1)]
 SHOP_GALLERY = {
@@ -789,7 +808,7 @@ def pay_page():
         + header("")
         + """<main class="sc-page marble"><h1 class="section-title">Pay online</h1>
 <section class="sc-box pay-box" data-paypage><p>Loading&hellip;</p></section></main>
-""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261217f"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
+""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261217g"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
 
 
 def web_orders():
