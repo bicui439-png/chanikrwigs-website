@@ -89,7 +89,7 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
 .boutique .section-title::after{background:var(--bordo)}
 .boutique h1,.boutique h2,.boutique h3{font-family:var(--title)}
 .boutique .script{font-family:var(--title);font-style:italic;font-weight:500;color:var(--bordo);letter-spacing:.01em}
-.boutique .hero .script,.boutique .photo-bg .script{color:#fff}
+.boutique .hero .script,.boutique .photo-bg .script:not(.wc-script){color:#fff}
 .boutique .nav a{font-family:var(--sans);font-weight:400;font-size:14px;letter-spacing:.1em}
 .boutique .nav a.active::after,.boutique .nav a:not(.btn):hover::after{background:var(--bordo);height:2px}
 .boutique .btn{font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
