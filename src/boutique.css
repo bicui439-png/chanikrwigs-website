@@ -1,6 +1,7 @@
 /* "Boutique" look for the online shop, checkout and pay pages (Dec 17 feedback):
    cleaner buttons, Poppins for text, an elegant heavier serif for titles,
-   salon colours: bordeaux, brown, beige and a touch of gold. Only applies inside <body class="boutique">. */
+   salon colours: bordeaux, brown, beige and a touch of gold. Only applies inside <body class="boutique">.
+   Dec 17 (Abe): the whole website uses this look now, not only the shop. */
 @font-face{font-family:"Poppins";src:url("fonts/poppins-latin-300-normal.woff2") format("woff2");font-weight:300;font-display:swap}
 @font-face{font-family:"Poppins";src:url("fonts/poppins-latin-400-normal.woff2") format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Poppins";src:url("fonts/poppins-latin-500-normal.woff2") format("woff2");font-weight:500;font-display:swap}
@@ -81,3 +82,20 @@
   .boutique main .sc-add .btn{font-size:11px;letter-spacing:.08em;padding:11px 4px}
   .boutique .sc-cart{font-size:12px}
 }
+
+/* ---- whole website (Abe, Dec 17): same fonts, colours and buttons on every page ---- */
+body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
+.boutique .section-title,.boutique .display{font-family:var(--title);font-weight:600;letter-spacing:.04em}
+.boutique .section-title::after{background:var(--bordo)}
+.boutique h1,.boutique h2,.boutique h3{font-family:var(--title)}
+.boutique .script{font-family:var(--title);font-style:italic;font-weight:500;color:var(--bordo);letter-spacing:.01em}
+.boutique .hero .script,.boutique .photo-bg .script{color:#fff}
+.boutique .nav a{font-family:var(--sans);font-weight:400;font-size:14px;letter-spacing:.1em}
+.boutique .nav a.active::after,.boutique .nav a:not(.btn):hover::after{background:var(--bordo);height:2px}
+.boutique .btn{font-family:var(--sans);font-weight:500;font-size:13px;letter-spacing:.12em;text-transform:uppercase;
+  background:var(--bordo);color:#fff;border:0;border-radius:3px;box-shadow:none;padding:13px 22px;transition:background .2s}
+.boutique .btn:hover{background:var(--bordo-dark);color:#fff;transform:none;box-shadow:none}
+.boutique .btn.light{background:transparent;color:var(--bordo);box-shadow:inset 0 0 0 1px var(--bordo)}
+.boutique .btn.light:hover{background:var(--bordo);color:#fff}
+.boutique .nav a.btn{color:#fff;font-size:13px;padding:11px 20px}
+.boutique .form input,.boutique .form textarea,.boutique .form select{font-family:var(--sans);font-weight:300}

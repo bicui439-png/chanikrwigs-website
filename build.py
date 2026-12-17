@@ -15,6 +15,9 @@ IG_LINK = "https://www.instagram.com/chanikr/"
 FB_LINK = "https://www.facebook.com/Chani-kramer-wigs-salon-134208143738070/"
 
 
+# The "boutique" look (Poppins + Playfair, bordeaux/brown/beige/gold), on every page since Abe's Dec 17 OK.
+BOUTIQUE_CSS = (Path(__file__).parent / "src" / "boutique.css").read_text(encoding="utf-8")
+
 def head(title, desc):
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -26,7 +29,7 @@ def head(title, desc):
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261217e">
+<link rel="stylesheet" href="css/site.css?v=20261217f">
 <script>
 // Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
 // "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
@@ -38,8 +41,9 @@ window.sentryOnLoad=function(){{Sentry.init({{
 }})}};
 </script>
 <script src="https://js.sentry-cdn.com/c858e752d1bfcbb1b54778217680bdb6.min.js" crossorigin="anonymous"></script>
+<style>{BOUTIQUE_CSS}</style>
 </head>
-<body>
+<body class="boutique">
 """
 
 
@@ -160,8 +164,8 @@ def footer():
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9]{4,8}"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261217e"></script>
-<script src="js/live.js?v=20261217e"></script>
+<script src="js/site.js?v=20261217f"></script>
+<script src="js/live.js?v=20261217f"></script>
 """
 
 
@@ -312,7 +316,7 @@ def book():
 </div>
 </main>
 """
-        + footer() + '<script src="js/book.js?v=20261217e"></script>\n</body>\n</html>\n')
+        + footer() + '<script src="js/book.js?v=20261217f"></script>\n</body>\n</html>\n')
 
 
 
@@ -558,9 +562,9 @@ SHOP_PRODUCTS = [  # (image, name, price, what it's good for, how to use it, wha
      "Set it to a comfortable height, place the wig on the dome, and brush or style it there instead of on your head.",
      "Adjustable Wig Stand ($60)"),
     ("bag-black", "The Wig Bag", "$40 &middot; $45",
-     "A structured travel case that keeps your wig from getting crushed. Small $40, large $45. Black or dusty pink.",
+     "A structured travel case that keeps your wig from getting crushed. Opens up like a wig box and folds flat when you're done. Small $40, large $45. Black or gray.",
      "Use it whenever your wig leaves home: trips, simchas, or bringing it to the salon for a wash and set.",
-     "The Wig Bag, size: small $40 / large $45, color: black / dusty pink"),
+     "The Wig Bag, size: small $40 / large $45, color: black / gray"),
     ("makeup", "Wig Makeup", "$16",
      "L&rsquo;Or&eacute;al True Match powder. Makes the part and lace look like your own scalp by matching your skin tone.",
      "With the makeup brush, dab a little powder along the part and the lace, then blend.",
@@ -647,7 +651,7 @@ CATALOG = [  # id (= image name), name, price, source, options [(option name, [(
     ("head-17", "Wig Head - 17 inch", 20, "salon", []),
     ("head-14", "Wig Head - 14 inch", 20, "salon", []),
     ("stand", "Adjustable Wig Stand", 60, "salon", []),
-    ("bag-black", "The Wig Bag", 40, "salon", [("Size", [("Small", 40), ("Large", 45)]), ("Color", [("Black", None), ("Dusty pink", None)])]),
+    ("bag-black", "The Wig Bag", 40, "salon", [("Size", [("Small", 40), ("Large", 45)]), ("Color", [("Black", None), ("Gray", None)])]),
     ("makeup", "Wig Makeup", 16, "amazon", []),
     ("makeup-brush", "Makeup Brush", 5, "salon", []),
     ("chalk", "Chalk Set", 25, "amazon", []),
@@ -673,17 +677,37 @@ def write_catalog():
     (OUT / "js" / "shop-catalog.json").write_text(_json.dumps(pub), encoding="utf-8")
 
 NOINDEX = '<meta name="robots" content="noindex, nofollow">\n</head>'
-SHOP_JS = '<script src="js/shop.js?v=20261217e"></script>\n'
+SHOP_JS = '<script src="js/shop.js?v=20261217f"></script>\n'
 
 # LAUNCH SWITCH for the card shop. False = /shop/ stays "Order on WhatsApp" only and the cart shop lives on the
 # hidden test pages (/shop-test/). True = /shop/ gets the cart + /shop/checkout/ (Abe's OK needed, plus the
 # Production settings in Cloudflare: SOLA_KEY, ORDERS KV, AMAZON_LINKS, ORDERS_PIN, Turnstile; no TEST_MODE / ALLOW_TEST_ITEM).
 SHOP_LIVE = True
 
+# Photo gallery per product (Abe, Dec 17): the first photo is the main one; the rest show as small thumbnails under it.
+# Keys "A|B" = the chosen options, in the order of SHOP_GALLERY_OPTS (picking a size/colour shows that bag).
+# Extra angles: maker photos (thewigbags.com for the Wig Bag and stand, the Amazon listing for the rest), in docs/img/shop/.
+def _g(name, n, main=None):
+    return ([main] if main else []) + [f"img/shop/{name}-{i}.webp" for i in range(1, n + 1)]
+SHOP_GALLERY = {
+    "bag-black": {"Small|Black": _g("bag-black-small", 6, "img/shop/bag-black-small.webp"),
+                  "Small|Gray": _g("bag-gray-small", 5, "img/shop/bag-gray-small.webp"),
+                  "Large|Black": _g("bag-black-large", 6, "img/shop/bag-black-large.webp"),
+                  "Large|Gray": _g("bag-gray-large", 6, "img/shop/bag-gray-large.webp")},
+    "lace-band": {"Nude": ["img/shop-lace-band-nude.webp"], "Brown": ["img/shop-lace-band-brown.webp"]},
+    "flat-iron": {"": _g("flat-iron", 4, "img/shop-flat-iron.webp")},
+    "crimper": {"": _g("crimper", 4, "img/shop-crimper.webp")},
+    "makeup": {"": _g("makeup", 3, "img/shop-makeup.webp")},
+    "chalk": {"": _g("chalk", 3, "img/shop-chalk.webp")},
+    "comb": {"": _g("comb", 2, "img/shop-comb.webp")},
+    "mist": {"": _g("mist", 1, "img/shop-mist.webp")},
+    "stand": {"": _g("stand", 4, "img/shop-stand.webp")},
+}
+SHOP_GALLERY_OPTS = {"bag-black": ["Size", "Color"], "lace-band": ["Color"]}
+
 def boutique(html):
     """Shop/checkout/pay pages: the cleaner 'boutique' look (Poppins + Playfair, bordeaux/brown/beige/gold)."""
-    css = (Path(__file__).parent / "src" / "boutique.css").read_text(encoding="utf-8")
-    return html.replace("</head>", "<style>" + css + "</style>\n</head>", 1).replace("<body>", '<body class="boutique">', 1)
+    return html   # head() already adds the boutique look to every page
 
 def shop_test(live=False):
     """Shop page with option pickers + Add to cart. live=False: hidden TEST copy (/shop-test/, noindex)."""
@@ -704,7 +728,7 @@ def shop_test(live=False):
     html = html.replace("Tap <b>Order on WhatsApp</b> and we'll confirm your order. Pick it up at the salon, or we'll ship it to you.",
                         "Add what you need to your cart and pay by card. Pick it up at the salon, or we'll ship it to you. A 3% card processing fee is added at checkout.")
     cart = f'<a class="sc-cart" href="{base}checkout/" data-cart-link>Cart <b data-cart-count>0</b></a>'
-    html = html.replace("</body>", f'<script>window.SHOP_BASE="{base}";</script>\n' + SHOP_JS + "</body>", 1)
+    html = html.replace("</body>", f'<script>window.SHOP_BASE="{base}";window.SHOP_GALLERY={_json.dumps(SHOP_GALLERY)};window.SHOP_GALLERY_OPTS={_json.dumps(SHOP_GALLERY_OPTS)};</script>\n' + SHOP_JS + "</body>", 1)
     html = boutique(html)
     if live:
         return html.replace("<main>", "<main>\n" + cart, 1)
@@ -756,7 +780,7 @@ def checkout(live=False):
   <section class="sc-box sc-done" data-done hidden></section>
 </div>
 </main>
-""" + footer().replace("<script src=\"js/live.js", f'<script>window.SHOP_BASE="{base}";</script>\n' + SHOP_JS + "<script src=\"js/live.js", 1) + "</body>\n</html>\n")
+""" + footer().replace("<script src=\"js/live.js", f'<script>window.SHOP_BASE="{base}";window.SHOP_GALLERY={_json.dumps(SHOP_GALLERY)};window.SHOP_GALLERY_OPTS={_json.dumps(SHOP_GALLERY_OPTS)};</script>\n' + SHOP_JS + "<script src=\"js/live.js", 1) + "</body>\n</html>\n")
 
 def pay_page():
     """'Pay online' page: a customer pays a fixed amount from a signed link the salon texted her. Not in the menu or sitemap."""
@@ -764,7 +788,7 @@ def pay_page():
         + header("")
         + """<main class="sc-page marble"><h1 class="section-title">Pay online</h1>
 <section class="sc-box pay-box" data-paypage><p>Loading&hellip;</p></section></main>
-""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261217e"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
+""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261217f"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
 
 
 def web_orders():

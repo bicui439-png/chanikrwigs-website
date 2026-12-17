@@ -30,17 +30,26 @@ window.SHOP = window.SHOP || {
     return d;
   };
   const BASE = window.SHOP_BASE || "shop-test/";
-  // a photo per colour: picking a colour shows that colour (lace band, Wig Bag)
-  const COLOR_IMG = {
-    "lace-band": { Nude: "img/shop-lace-band-nude.webp", Brown: "img/shop-lace-band-brown.webp" },
-    "bag-black": { Black: "img/shop-bag-black.webp", "Dusty pink": "img/shop-bag-pink.webp" },
-  };
-  const imgFor = (id, opts) => (COLOR_IMG[id] && opts && COLOR_IMG[id][opts.Color]) || `img/shop-${id}.webp`;
-  $$(".sc-add[data-id] select[data-opt=Color]").forEach(sel => {
-    const id = sel.closest(".sc-add").dataset.id, card = sel.closest("article"), img = card && card.querySelector("img");
-    if (!img || !COLOR_IMG[id]) return;
-    Object.values(COLOR_IMG[id]).forEach(src => { const i = new Image(); i.src = src; });   // preload so the swap is instant
-    sel.addEventListener("change", () => { const src = COLOR_IMG[id][sel.value]; if (src) { img.src = src; img.alt = card.querySelector("h3").textContent + ", " + sel.value; } });
+  // photo gallery per product (window.SHOP_GALLERY from build.py): main photo + small thumbnails under it;
+  // picking a size/colour shows that version (Wig Bag small/large, black/gray; lace band nude/brown)
+  const GAL = window.SHOP_GALLERY || {}, GOPTS = window.SHOP_GALLERY_OPTS || {};
+  const galFor = (id, opts) => { const g = GAL[id]; if (!g) return null; const k = (GOPTS[id] || []).map(o => (opts || {})[o]).join("|"); return g[k] || null; };
+  const imgFor = (id, opts) => { const g = galFor(id, opts); return (g && g[0]) || `img/shop-${id}.webp`; };
+  $$("article.sh-card").forEach(card => {
+    const box = card.querySelector(".sc-add[data-id]"), main = card.querySelector("img");
+    if (!box || !main || !GAL[box.dataset.id]) return;
+    const id = box.dataset.id, name = (card.querySelector("h3") || {}).textContent || "";
+    const strip = document.createElement("div"); strip.className = "sh-thumbs"; main.after(strip);
+    const opts = () => { const o = {}; $$("select[data-opt]", box).forEach(s => (o[s.dataset.opt] = s.value)); return o; };
+    const show = (src, alt) => { main.src = src; main.alt = alt; $$("button", strip).forEach(b => b.classList.toggle("on", b.dataset.src === src)); };
+    const draw = () => {
+      const o = opts(), g = galFor(id, o) || [], alt = [name, ...Object.values(o)].join(", ");
+      strip.innerHTML = g.length > 1 ? g.map((src, i) => `<button type="button" data-src="${esc(src)}" aria-label="Photo ${i + 1} of ${g.length}"><img src="${esc(src)}" alt="" loading="lazy"></button>`).join("") : "";
+      if (g[0]) show(g[0], alt);
+      $$("button", strip).forEach(b => b.addEventListener("click", () => show(b.dataset.src, alt)));
+    };
+    $$("select[data-opt]", box).forEach(s => s.addEventListener("change", draw));
+    draw();
   });
   const LIVE = BASE === "shop/";                       // the real /shop/ (not the hidden test copy)
   // live site while TEST_MODE is on: no card is taken; the order comes in and the salon calls her to pay

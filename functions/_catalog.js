@@ -82,7 +82,7 @@ export const CATALOG = {
       "price": null
      },
      {
-      "label": "Dusty pink",
+      "label": "Gray",
       "price": null
      }
     ]
