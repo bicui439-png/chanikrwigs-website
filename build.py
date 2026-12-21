@@ -532,7 +532,7 @@ def special():
 # noindex: the page is only for people coming from the DM, not for Google.
 GIVEAWAY_CSS = """<style>
 .gw h1{margin:.2em 0 .1em}
-.gw-img{width:100%;max-width:420px;border-radius:18px;display:block;margin:14px auto}
+.gw-img{width:100%;max-width:360px;border-radius:18px;display:block;margin:14px auto}
 .gw-box{background:#fff;border-radius:18px;padding:18px 20px;margin:14px auto;max-width:520px;text-align:left;box-shadow:0 2px 14px rgba(0,0,0,.06)}
 .gw-box h2{font-size:1.15rem;margin:0 0 8px}
 .gw-box ol,.gw-box ul{margin:0;padding-left:1.2em}
@@ -543,7 +543,7 @@ GIVEAWAY_CSS = """<style>
 def giveaway():
     og = ('<meta property="og:title" content="Win a Naya wig | Chani Kramer Wigs">\n'
           '<meta property="og:description" content="Our Naya giveaway on Instagram: how to enter, the prizes and the rules.">\n'
-          '<meta property="og:image" content="https://chanikrwigs.com/img/naya-p2.webp">\n'
+          '<meta property="og:image" content="https://chanikrwigs.com/video/naya/naya-2.jpg">\n'
           '<meta property="og:url" content="https://chanikrwigs.com/giveaway/">\n<meta property="og:type" content="website">\n')
     return (head("Naya giveaway | Chani Kramer Wigs Salon",
                  "Win a Naya wig, cut included. How to enter our Instagram giveaway, the prizes and the rules.")
@@ -553,18 +553,21 @@ def giveaway():
   <a class="t4-logo" href="index.html"><img src="img/logo.png" alt="Chani Kramer Wigs Salon" width="232" height="87"></a>
   <h1>Win a Naya wig</h1>
   <p class="t4-sub">Our Instagram giveaway. Two winners, chosen at random.</p>
-  <img class="gw-img" src="img/naya-p2.webp" alt="A customer in her Naya wig">
+  <div class="gw-box">
+    <h2>1st prize</h2>
+    <p>A Naya wig, cut included. 17 inches, straight or wavy, your choice.</p>
+    <img class="gw-img" src="video/naya/naya-2.jpg" width="360" height="480" alt="A customer in her Naya wig">
+  </div>
 
   <div class="gw-box">
-    <h2>The prizes</h2>
-    <p><b>1st prize:</b> a Naya wig, cut included. 17 inches, straight or wavy, your choice.</p>
-    <p><b>2nd prize:</b> everything your wig needs:</p>
+    <h2>2nd prize</h2>
+    <p>Everything your wig needs:</p>
     <ul>
       <li>Wig bag</li><li>Wig head</li><li>Wig brush</li><li>Lift comb</li><li>Wax stick</li>
       <li>Wig makeup + makeup brush</li><li>Milano lace band</li>
     </ul>
+    <img class="gw-img" src="img/shop-kallah.webp" alt="Wig bag, wig head, brush and wig care products">
   </div>
-  <img class="gw-img" src="img/shop-kallah.webp" alt="Wig bag, wig head and brush">
 
   <div class="gw-box">
     <h2>How to enter</h2>
