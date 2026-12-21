@@ -529,78 +529,110 @@ def special():
 """)
 
 # ---- Naya giveaway page (Jan 3-17, 2027). The Instagram "Comment NAYA" auto-DM (Zernio) links here.
-# noindex: the page is only for people coming from the DM, not for Google.
-GIVEAWAY_CSS = """<style>
-.gw h1{margin:.2em 0 .1em}
-.gw-img{width:100%;max-width:360px;border-radius:18px;display:block;margin:14px auto}
-.gw-box{background:#fff;border-radius:18px;padding:18px 20px;margin:14px auto;max-width:520px;text-align:left;box-shadow:0 2px 14px rgba(0,0,0,.06)}
-.gw-box h2{font-size:1.15rem;margin:0 0 8px}
-.gw-box ol,.gw-box ul{margin:0;padding-left:1.2em}
-.gw-box li{margin:6px 0}
-.gw-rules{font-size:.82rem;opacity:.85}
-</style>
-</head>"""
+# noindex: the page is only for people coming from the DM, not for Google. Styles in src/giveaway.css (Abe, Dec 21: redesign).
+GIVEAWAY_CSS = "<style>" + (Path(__file__).parent / "src" / "giveaway.css").read_text(encoding="utf-8") + "</style>\n</head>"
+GIVEAWAY_IG = "https://www.instagram.com/chanikr_wigs/"   # switch to the giveaway post's link on Jan 3
+GIVEAWAY_MAP = "https://www.google.com/maps/dir/?api=1&amp;destination=Chani%20Kramer%20Wigs%20Salon%2C%201474%2060th%20St%2C%20Brooklyn%2C%20NY%2011219"
 def giveaway():
     og = ('<meta property="og:title" content="Win a Naya wig | Chani Kramer Wigs">\n'
-          '<meta property="og:description" content="Our Naya giveaway on Instagram: how to enter, the prizes and the rules.">\n'
+          '<meta property="og:description" content="Our Naya giveaway on Instagram: the prizes, how to enter and the rules.">\n'
           '<meta property="og:image" content="https://chanikrwigs.com/video/naya/naya-2.jpg">\n'
           '<meta property="og:url" content="https://chanikrwigs.com/giveaway/">\n<meta property="og:type" content="website">\n')
-    return (head("Naya giveaway | Chani Kramer Wigs Salon",
-                 "Win a Naya wig, cut included. How to enter our Instagram giveaway, the prizes and the rules.")
-            .replace("</head>", og + WC_CSS.replace("</head>", "") + GIVEAWAY_CSS, 1)
+    items = ["Wig bag", "Wig head", "Wig brush", "Lift comb", "Wax stick", "Wig makeup", "Makeup brush", "Milano lace band"]
+    return (head("Win a Naya wig | Chani Kramer Wigs Salon",
+                 "Our Naya giveaway on Instagram: win a Naya wig, cut and styled for you. The prizes, how to enter and the rules.")
+            .replace("</head>", og + GIVEAWAY_CSS, 1)
             .replace("</head>", NOINDEX, 1)
-        + f"""<main class="t4 gw marble">
-  <a class="t4-logo" href="index.html"><img src="img/logo.png" alt="Chani Kramer Wigs Salon" width="232" height="87"></a>
-  <h1>Win a Naya wig</h1>
-  <p class="t4-sub">Our Instagram giveaway. Two winners, chosen at random.</p>
-  <div class="gw-box">
-    <h2>1st prize</h2>
-    <p>A Naya wig, cut included. 17 inches, straight or wavy, your choice.</p>
-    <img class="gw-img" src="video/naya/naya-2.jpg" width="360" height="480" alt="A customer in her Naya wig">
-  </div>
+        + f"""<main class="gv">
+  <header class="gv-hero">
+    <video class="gv-hero-video" src="video/salon-signup.mp4" poster="video/salon-signup-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"></video>
+    <a href="index.html"><img class="gv-logo" src="img/logo-white.png" width="366" height="251" alt="Chani Kramer Wigs Salon"></a>
+    <div class="gv-hero-text">
+      <p class="gv-kicker">The Naya giveaway</p>
+      <h1>Win a Naya wig</h1>
+      <p class="gv-hero-sub">Two winners. Entries close January 17.</p>
+      <span class="gv-rule" aria-hidden="true"></span>
+      <a class="gv-btn gv-btn-light" href="{GIVEAWAY_IG}" target="_blank" rel="noopener">Enter on Instagram</a>
+    </div>
+  </header>
 
-  <div class="gw-box">
-    <h2>2nd prize</h2>
-    <p>Everything your wig needs:</p>
-    <ul>
-      <li>Wig bag</li><li>Wig head</li><li>Wig brush</li><li>Lift comb</li><li>Wax stick</li>
-      <li>Wig makeup + makeup brush</li><li>Milano lace band</li>
-    </ul>
-    <img class="gw-img" src="img/shop-kallah.webp" alt="Wig bag, wig head, brush and wig care products">
-  </div>
+  <section class="gv-prize gv-first" aria-labelledby="gv-p1">
+    <div class="gv-prize-media">
+      <video src="video/naya/naya-2.mp4" poster="video/naya/naya-2.jpg" width="360" height="480" autoplay muted loop playsinline preload="metadata" aria-label="A customer in her Naya wig"></video>
+    </div>
+    <div class="gv-prize-text">
+      <p class="gv-which">First prize</p>
+      <h2 class="gv-title" id="gv-p1">A Naya wig, cut and styled for you</h2>
+      <p class="gv-prize-detail">17 inches, straight or wavy, your choice. Naya is our own line, with a very natural lace top.</p>
+    </div>
+  </section>
 
-  <div class="gw-box">
-    <h2>How to enter</h2>
-    <ol>
-      <li>Follow <a href="https://www.instagram.com/chanikr_wigs/" target="_blank" rel="noopener">@chanikr_wigs</a> on Instagram.</li>
-      <li>Like the giveaway post.</li>
-      <li>Comment <b>NAYA</b> and tag 2 friends in the same comment. Every comment with 2 tags is another entry.</li>
+  <section class="gv-prize gv-second" aria-labelledby="gv-p2">
+    <div class="gv-prize-media">
+      <img src="img/shop-kallah.webp" alt="Wig bag, wig head, brush and wig care products" loading="lazy">
+    </div>
+    <div class="gv-prize-text">
+      <p class="gv-which">Second prize</p>
+      <h2 class="gv-title" id="gv-p2">Everything your wig needs at home</h2>
+      <ul class="gv-items">{"".join(f"<li>{i}</li>" for i in items)}</ul>
+    </div>
+  </section>
+
+  <section class="gv-enter" aria-labelledby="gv-how">
+    <h2 id="gv-how">How to enter</h2>
+    <ol class="gv-steps">
+      <li><span>Follow <b>@chanikr_wigs</b> on Instagram.</span></li>
+      <li><span>Like the giveaway post.</span></li>
+      <li><span>Comment <b>NAYA</b> and tag 2 friends in the same comment.</span><span class="gv-step-note">Every comment with 2 tags is another entry.</span></li>
     </ol>
-    <p><b>Bonus entry:</b> share the giveaway post to your story and tag @chanikr_wigs.</p>
-    <p><b>Dates:</b> the giveaway closes Sunday, January 17, 2027 at 11:59 PM ET. Winners are announced in our Instagram stories on Monday, January 18.</p>
-  </div>
-  <a class="btn big" href="https://www.instagram.com/chanikr_wigs/" target="_blank" rel="noopener">Go to @chanikr_wigs</a>
+    <p class="gv-bonus"><b>Bonus entry:</b> share the giveaway post to your story and tag @chanikr_wigs.</p>
+    <p class="gv-dates"><strong>Entries close January 17</strong>Sunday at 11:59 PM ET. We announce the winners in our Instagram stories on Monday, January 18.</p>
+    <a class="gv-btn gv-btn-bordo" href="{GIVEAWAY_IG}" target="_blank" rel="noopener">Enter on Instagram</a>
+  </section>
 
-  <div class="gw-box">
-    <h2>About Naya</h2>
-    <p>Naya is our own line: a very natural lace top, beautifully made and beautifully priced, and sold only at our salon. Come try one on and see it for yourself.</p>
-  </div>
-  <a class="btn big light" href="book.html#consultation">Book a Naya try-on</a>
-  <a class="btn big light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chani%20Kramer%20Wigs%20Salon%2C%201474%2060th%20St%2C%20Brooklyn%2C%20NY%2011219" target="_blank" rel="noopener">Get directions</a>
-  <a class="btn big light" href="tel:+17186766003">Call {PHONE}</a>
+  <section class="gv-visit" aria-labelledby="gv-visit">
+    <img src="img/hero-lounge.webp" width="1920" height="1279" alt="The lounge at Chani Kramer Wigs Salon">
+    <div class="gv-visit-text">
+      <h2 id="gv-visit">Come see Naya in person</h2>
+      <p>Naya is built like a Rina and designed by us, sold only at our salon. A very natural lace top at a friendlier price. Try one on and see for yourself.</p>
+      <a class="gv-btn gv-btn-bordo" href="book.html#consultation">Book a Naya try-on</a>
+      <a class="gv-btn gv-btn-line" href="tel:+17186766003">Call {PHONE}</a>
+    </div>
+  </section>
 
-  <div class="gw-box gw-rules">
-    <h2>Rules</h2>
-    <ul>
-      <li>Open to US residents 18 and older. No purchase necessary.</li>
-      <li>Only comments with 2 tags count. Two winners are chosen at random from the eligible comments.</li>
-      <li>Winners are contacted only from @chanikr_wigs and must reply within 48 hours, or a new winner is drawn. We will never ask you for payment.</li>
-      <li>Out of town? Come in for the fitting and cut, or we'll ship the wig to you uncut.</li>
-      <li>This giveaway is not sponsored, endorsed or run by Instagram.</li>
-    </ul>
-  </div>
-  <p class="t4-addr">1474 60th Street, Brooklyn NY 11219</p>
+  <section class="gv-rules" aria-label="Giveaway rules">
+    <details>
+      <summary>Giveaway rules</summary>
+      <ul>
+        <li>Open to US residents 18 and older. No purchase necessary.</li>
+        <li>Only comments with 2 tags count. Two winners are chosen at random from the eligible comments.</li>
+        <li>Winners are contacted only from @chanikr_wigs and must reply within 48 hours, or a new winner is drawn. We will never ask you for payment.</li>
+        <li>Out of town? Come in for the fitting and cut, or we'll ship the wig to you uncut.</li>
+        <li>This giveaway is not sponsored, endorsed or run by Instagram.</li>
+      </ul>
+    </details>
+  </section>
+
+  <footer class="gv-foot">
+    <img src="img/logo-white.png" width="366" height="251" alt="Chani Kramer Wigs Salon" loading="lazy">
+    <p>1474 60th Street, Brooklyn NY 11219</p>
+    <p><a href="tel:+17186766003">{PHONE}</a> &nbsp; <a href="{GIVEAWAY_MAP}" target="_blank" rel="noopener">Get directions</a></p>
+  </footer>
+
+  <div class="gv-sticky" aria-hidden="true"><a class="gv-btn gv-btn-bordo" href="{GIVEAWAY_IG}" target="_blank" rel="noopener" tabindex="-1">Enter on Instagram</a></div>
 </main>
+<script>
+(function(){{
+  var reduce=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(reduce)document.querySelectorAll(".gv video").forEach(function(v){{v.removeAttribute("autoplay");v.pause();}});
+  var hero=document.querySelector(".gv-hero"),bar=document.querySelector(".gv-sticky"),foot=document.querySelector(".gv-foot");
+  if(!("IntersectionObserver" in window)||!hero||!bar)return;
+  var heroOut=false,footIn=false;
+  function upd(){{bar.classList.toggle("show",heroOut&&!footIn);}}
+  new IntersectionObserver(function(e){{heroOut=!e[0].isIntersecting;upd();}},{{threshold:0.05}}).observe(hero);
+  new IntersectionObserver(function(e){{footIn=e[0].isIntersecting;upd();}}).observe(foot);
+}})();
+</script>
 </body>
 </html>
 """)

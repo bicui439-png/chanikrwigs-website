@@ -1,0 +1,96 @@
+/* Naya giveaway page (/giveaway/). Salon colours from the boutique look: bordeaux, sand, beige, gold.
+   Built for phones first: people arrive from the Instagram DM. Every rule is scoped to .boutique .gv
+   so the shared boutique styles (main h2, buttons) don't override it. */
+.boutique .gv{--bordo:#6E1F2F;--bordo-dark:#561725;--text:#3B2E29;--muted:#7E6B62;--beige:#F5EEE6;--sand:#E7DACB;--gold:#B8955A;--gold-soft:#D9C29A;
+  background:var(--beige);color:var(--text);font-family:"Poppins","Helvetica Neue",Arial,sans-serif;font-weight:300;font-size:16px;line-height:1.65}
+.boutique .gv h1,.boutique .gv h2,.boutique .gv .gv-title{font-family:"Playfair Display",Georgia,serif;font-weight:500;text-transform:none;letter-spacing:0;margin:0}
+.boutique .gv :where(p){margin:0}
+.boutique .gv :where(a){color:inherit}
+
+/* hero: the salon's own reel, full screen, the invitation sits at the bottom */
+.boutique .gv-hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;color:#fff;overflow:hidden;background:var(--bordo-dark)}
+.boutique .gv-hero video,.boutique .gv-hero .gv-hero-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.boutique .gv-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,10,18,.55) 0%,rgba(40,10,18,0) 24%,rgba(40,10,18,0) 40%,rgba(86,23,37,.88) 66%,#561725 86%)}
+.boutique .gv-hero > :not(video):not(.gv-hero-poster){position:relative;z-index:1}
+.boutique .gv-logo{display:block;margin:26px auto 0;width:140px;height:auto}
+.boutique .gv-hero-text{padding:0 28px 40px;text-align:center;max-width:560px;margin:0 auto}
+.boutique .gv-kicker{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:21px;color:var(--gold-soft);margin-bottom:6px}
+.boutique .gv-hero h1{font-size:clamp(40px,11.2vw,72px);line-height:1.05;color:#fff;white-space:nowrap}
+.boutique .gv-hero-sub{margin-top:16px;font-size:15px;color:rgba(255,255,255,.86)}
+.boutique .gv-rule{display:block;width:56px;height:1px;background:var(--gold);margin:22px auto}
+
+/* buttons */
+.boutique .gv-btn{display:block;width:100%;max-width:360px;margin:0 auto;padding:16px 20px;text-align:center;text-decoration:none;
+  font-family:"Poppins",Arial,sans-serif;font-weight:500;font-size:15px;letter-spacing:.02em;border-radius:2px;box-shadow:none;text-transform:none;transition:background-color .2s,color .2s}
+.boutique .gv a.gv-btn-light{background:#fff;color:var(--bordo)}
+.boutique .gv a.gv-btn-light:hover{background:var(--beige)}
+.boutique .gv a.gv-btn-bordo{background:var(--bordo);color:#fff}
+.boutique .gv a.gv-btn-bordo:hover{background:var(--bordo-dark)}
+.boutique .gv a.gv-btn-line{background:transparent;color:var(--bordo);border:1px solid var(--bordo)}
+.boutique .gv a.gv-btn-line:hover{background:var(--bordo);color:#fff}
+.boutique .gv-btn + .gv-btn{margin-top:12px}
+.boutique .gv a:focus-visible,.boutique .gv summary:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* prizes */
+.boutique .gv-prize{position:relative}
+.boutique .gv-prize-media{position:relative;max-width:560px;margin:0 auto}
+.boutique .gv-prize-media video,.boutique .gv-prize-media img{display:block;width:100%;height:auto}
+.boutique .gv-first .gv-prize-media::after{content:"";position:absolute;inset:auto 0 0 0;height:45%;background:linear-gradient(180deg,rgba(245,238,230,0),var(--beige))}
+.boutique .gv-prize-text{padding:0 28px 48px;max-width:560px;margin:-70px auto 0;position:relative;z-index:1;text-align:center}
+.boutique .gv-second{background:var(--sand)}
+.boutique .gv-second .gv-prize-text{margin-top:0;padding-top:36px}
+.boutique .gv-which{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:19px;color:var(--bordo)}
+.boutique .gv-prize .gv-title{font-size:clamp(30px,8.5vw,40px);line-height:1.12;color:var(--text);margin:6px 0 14px}
+.boutique .gv-prize-detail{color:var(--muted);font-size:15px}
+.boutique .gv-items{list-style:none;margin:22px auto 0;padding:0;max-width:340px;text-align:left;columns:2;column-gap:28px}
+.boutique .gv-items li{break-inside:avoid;padding:9px 0;border-bottom:1px solid rgba(184,149,90,.45);font-size:15px}
+
+/* how to enter: a real sequence, so it's numbered */
+.boutique .gv-enter{padding:56px 28px 56px;max-width:560px;margin:0 auto}
+.boutique .gv-enter h2{font-size:clamp(30px,8.5vw,40px);text-align:center;color:var(--text);margin-bottom:28px}
+.boutique .gv-steps{list-style:none;margin:0;padding:0;counter-reset:step}
+.boutique .gv-steps li{counter-increment:step;display:grid;grid-template-columns:48px 1fr;gap:4px 14px;align-items:baseline;padding:16px 0;border-top:1px solid rgba(184,149,90,.45)}
+.boutique .gv-steps li:last-child{border-bottom:1px solid rgba(184,149,90,.45)}
+.boutique .gv-steps li::before{content:counter(step);font-family:"Playfair Display",Georgia,serif;font-size:34px;line-height:1;color:var(--gold)}
+.boutique .gv-steps b,.boutique .gv-bonus b{font-weight:500;color:var(--text)}
+.boutique .gv-step-note{grid-column:2;color:var(--muted);font-size:14px}
+.boutique .gv-bonus{margin:24px 0 0;padding:16px 18px;border-left:2px solid var(--bordo);background:#fff}
+.boutique .gv-dates{margin:34px 0 30px;text-align:center;color:var(--muted);font-size:14px}
+.boutique .gv-dates strong{display:block;font-family:"Playfair Display",Georgia,serif;font-weight:500;font-size:21px;color:var(--text);margin-bottom:2px}
+
+/* visit */
+.boutique .gv-visit{background:#fff}
+.boutique .gv-visit img{display:block;width:100%;max-width:760px;margin:0 auto;height:auto}
+.boutique .gv-visit-text{padding:36px 28px 48px;max-width:560px;margin:0 auto;text-align:center}
+.boutique .gv-visit h2{font-size:clamp(28px,7.5vw,36px);color:var(--text);margin-bottom:12px}
+.boutique .gv-visit p{margin-bottom:26px}
+
+/* rules */
+.boutique .gv-rules{max-width:560px;margin:0 auto;padding:8px 28px 40px}
+.boutique .gv-rules details{border-top:1px solid rgba(184,149,90,.45);border-bottom:1px solid rgba(184,149,90,.45)}
+.boutique .gv-rules summary{cursor:pointer;list-style:none;padding:18px 0;font-family:"Playfair Display",Georgia,serif;font-size:20px;display:flex;justify-content:space-between;align-items:center}
+.boutique .gv-rules summary::-webkit-details-marker{display:none}
+.boutique .gv-rules summary::after{content:"+";font-family:"Poppins",Arial,sans-serif;font-weight:300;font-size:24px;color:var(--gold);transition:transform .2s}
+.boutique .gv-rules details[open] summary::after{transform:rotate(45deg)}
+.boutique .gv-rules ul{margin:0 0 18px;padding-left:18px;font-size:14px;color:var(--muted)}
+.boutique .gv-rules li{margin:6px 0}
+
+/* footer */
+.boutique .gv-foot{background:var(--bordo-dark);color:rgba(255,255,255,.8);text-align:center;padding:36px 28px 110px;font-size:14px}
+.boutique .gv-foot img{display:block;width:120px;height:auto;margin:0 auto 14px}
+.boutique .gv-foot a{color:#fff;text-decoration:none;border-bottom:1px solid rgba(217,194,154,.6)}
+.boutique .gv-foot p + p{margin-top:6px}
+
+/* sticky entry button once the hero is out of view */
+.boutique .gv-sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:rgba(245,238,230,.96);border-top:1px solid rgba(184,149,90,.5);
+  transform:translateY(110%);transition:transform .25s ease}
+.boutique .gv-sticky.show{transform:none}
+
+@media (min-width:760px){
+  .boutique .gv-hero-text{padding-bottom:64px}
+  .boutique .gv-first .gv-prize-media,.boutique .gv-second .gv-prize-media{max-width:460px}
+}
+@media (prefers-reduced-motion:reduce){
+  .boutique .gv-sticky{transition:none}
+  .boutique .gv-rules summary::after{transition:none}
+}
