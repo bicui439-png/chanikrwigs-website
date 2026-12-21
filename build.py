@@ -528,6 +528,80 @@ def special():
 </html>
 """)
 
+# ---- Naya giveaway page (Jan 3-17, 2027). The Instagram "Comment NAYA" auto-DM (Zernio) links here.
+# noindex: the page is only for people coming from the DM, not for Google.
+GIVEAWAY_CSS = """<style>
+.gw h1{margin:.2em 0 .1em}
+.gw-img{width:100%;max-width:420px;border-radius:18px;display:block;margin:14px auto}
+.gw-box{background:#fff;border-radius:18px;padding:18px 20px;margin:14px auto;max-width:520px;text-align:left;box-shadow:0 2px 14px rgba(0,0,0,.06)}
+.gw-box h2{font-size:1.15rem;margin:0 0 8px}
+.gw-box ol,.gw-box ul{margin:0;padding-left:1.2em}
+.gw-box li{margin:6px 0}
+.gw-rules{font-size:.82rem;opacity:.85}
+</style>
+</head>"""
+def giveaway():
+    og = ('<meta property="og:title" content="Win a Naya wig | Chani Kramer Wigs">\n'
+          '<meta property="og:description" content="Our Naya giveaway on Instagram: how to enter, the prizes and the rules.">\n'
+          '<meta property="og:image" content="https://chanikrwigs.com/img/naya-p2.webp">\n'
+          '<meta property="og:url" content="https://chanikrwigs.com/giveaway/">\n<meta property="og:type" content="website">\n')
+    return (head("Naya giveaway | Chani Kramer Wigs Salon",
+                 "Win a Naya wig, cut included. How to enter our Instagram giveaway, the prizes and the rules.")
+            .replace("</head>", og + WC_CSS.replace("</head>", "") + GIVEAWAY_CSS, 1)
+            .replace("</head>", NOINDEX, 1)
+        + f"""<main class="t4 gw marble">
+  <a class="t4-logo" href="index.html"><img src="img/logo.png" alt="Chani Kramer Wigs Salon" width="232" height="87"></a>
+  <h1>Win a Naya wig</h1>
+  <p class="t4-sub">Our Instagram giveaway. Two winners, chosen at random.</p>
+  <img class="gw-img" src="img/naya-p2.webp" alt="A customer in her Naya wig">
+
+  <div class="gw-box">
+    <h2>The prizes</h2>
+    <p><b>1st prize:</b> a Naya wig, cut included. 17 inches, straight or wavy, your choice.</p>
+    <p><b>2nd prize:</b> everything your wig needs:</p>
+    <ul>
+      <li>Wig bag</li><li>Wig head</li><li>Wig brush</li><li>Lift comb</li><li>Wax stick</li>
+      <li>Wig makeup + makeup brush</li><li>Milano lace band</li>
+    </ul>
+  </div>
+  <img class="gw-img" src="img/shop-kallah.webp" alt="Wig bag, wig head and brush">
+
+  <div class="gw-box">
+    <h2>How to enter</h2>
+    <ol>
+      <li>Follow <a href="https://www.instagram.com/chanikr_wigs/" target="_blank" rel="noopener">@chanikr_wigs</a> on Instagram.</li>
+      <li>Like the giveaway post.</li>
+      <li>Comment <b>NAYA</b> and tag 2 friends in the same comment. Every comment with 2 tags is another entry.</li>
+    </ol>
+    <p><b>Bonus entry:</b> share the giveaway post to your story and tag @chanikr_wigs.</p>
+    <p><b>Dates:</b> the giveaway closes Sunday, January 17, 2027 at 11:59 PM ET. Winners are announced in our Instagram stories on Monday, January 18.</p>
+  </div>
+  <a class="btn big" href="https://www.instagram.com/chanikr_wigs/" target="_blank" rel="noopener">Go to @chanikr_wigs</a>
+
+  <div class="gw-box">
+    <h2>About Naya</h2>
+    <p>Naya is our own line: a very natural lace top, beautifully made and beautifully priced, and sold only at our salon. Come try one on and see it for yourself.</p>
+  </div>
+  <a class="btn big light" href="book.html#consultation">Book a Naya try-on</a>
+  <a class="btn big light" href="https://www.google.com/maps/dir/?api=1&amp;destination=Chani%20Kramer%20Wigs%20Salon%2C%201474%2060th%20St%2C%20Brooklyn%2C%20NY%2011219" target="_blank" rel="noopener">Get directions</a>
+  <a class="btn big light" href="tel:+17186766003">Call {PHONE}</a>
+
+  <div class="gw-box gw-rules">
+    <h2>Rules</h2>
+    <ul>
+      <li>Open to US residents 18 and older. No purchase necessary.</li>
+      <li>Only comments with 2 tags count. Two winners are chosen at random from the eligible comments.</li>
+      <li>Winners are contacted only from @chanikr_wigs and must reply within 48 hours, or a new winner is drawn. We will never ask you for payment.</li>
+      <li>Out of town? Come in for the fitting and cut, or we'll ship the wig to you uncut.</li>
+      <li>This giveaway is not sponsored, endorsed or run by Instagram.</li>
+    </ul>
+  </div>
+  <p class="t4-addr">1474 60th Street, Brooklyn NY 11219</p>
+</main>
+</body>
+</html>
+""")
+
 # ---- Wig care shop: each product has an "Order on WhatsApp" button (message goes to the salon's WhatsApp inbox) ----
 from urllib.parse import quote as _q
 def wa_order(text):
@@ -850,6 +924,7 @@ if __name__ == "__main__":
     else:
         at("shop", shop())
     at("special", special())
+    at("giveaway", giveaway())   # Instagram "Comment NAYA" giveaway page (noindex)
     at("pay", pay_page())      # "Pay online" links (signed; staff make them on /web-orders/)   # Instagram "Comment SPECIAL" (December Rina Special)
     # website orders (TEST, hidden: noindex, not in the sitemap, not linked from the menu)
     write_catalog()
@@ -862,5 +937,5 @@ if __name__ == "__main__":
     urls = ["/", "/about", "/collections", "/kallah", "/book", "/faq", "/privacy-policy-2/", "/terms-conditions/", "/wigcare/", "/shop/"]
     (OUT / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{base}{u}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
-    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /__forms.html\nDisallow: /shop-test/\nDisallow: /web-orders/\nDisallow: /pay/\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
+    (OUT / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /__forms.html\nDisallow: /shop-test/\nDisallow: /web-orders/\nDisallow: /pay/\nDisallow: /giveaway/\n\nSitemap: {base}/sitemap.xml\n", encoding="utf-8")
     print("built", [p.name for p in OUT.glob("*.html")])
