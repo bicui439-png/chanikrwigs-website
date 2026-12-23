@@ -6,7 +6,7 @@ Website of Chani Kramer Wigs Salon (1474 60th St, Brooklyn). Static site, no fra
 - `build.py` generates the pages in `docs/`, using the templates in `src/` for some pages (home, collections, wig-care styles). **Never edit generated files directly** — edit `build.py` or `src/`, then run `python3 build.py`. A hook blocks direct edits and re-runs the build after `build.py` or `src/` changes.
 - Generated (do not hand-edit): `docs/*.html` except `docs/__forms.html`, every `docs/<folder>/index.html`, `docs/404.html`, `docs/sitemap.xml`, `docs/robots.txt`, `docs/CNAME`, `docs/.nojekyll`.
 - Hand-written (edit directly): `build.py`, `src/*`, `docs/js/*.js`, `docs/css/site.css`, `docs/__forms.html`, `docs/_redirects`, `docs/_headers`, `looks.json`, images/fonts/video.
-- Hosting: Netlify and GitHub Pages both publish `docs/`. There is no build step on the host — the built files must be committed.
+- Hosting: Cloudflare Pages (project "chanikrwigs") publishes `docs/` from GitHub on every push; `main` = live, other branches = previews at <branch>.chanikrwigs.pages.dev. The server code is Cloudflare Pages Functions in `functions/`. There is no build step on the host — the built files must be committed. (Netlify was turned off Nov 23, 2026.)
 
 ## Things that must never break
 - `/privacy-policy-2/` and `/terms-conditions/` must keep their exact addresses: the 10DLC texting registration points to them. Do not remove the `at("privacy-policy-2", ...)` / `at("terms-conditions", ...)` lines in `build.py` or their lines in `docs/_redirects`.

@@ -18,7 +18,10 @@ FB_LINK = "https://www.facebook.com/Chani-kramer-wigs-salon-134208143738070/"
 # The "boutique" look (Poppins + Playfair, bordeaux/brown/beige/gold), on every page since Abe's Dec 17 OK.
 BOUTIQUE_CSS = (Path(__file__).parent / "src" / "boutique.css").read_text(encoding="utf-8")
 
-def head(title, desc):
+# Share preview (WhatsApp, Instagram, Facebook, texts): every page shows this picture unless it passes its own.
+SHARE_IMG = "https://chanikrwigs.com/img/share.jpg"
+
+def head(title, desc, image=SHARE_IMG, image_w=1200, image_h=630):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -26,10 +29,18 @@ def head(title, desc):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
+<meta property="og:site_name" content="Chani Kramer Wigs Salon">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{desc}">
+<meta property="og:image" content="{image}">
+<meta property="og:image:width" content="{image_w}">
+<meta property="og:image:height" content="{image_h}">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261221a">
+<link rel="stylesheet" href="css/site.css?v=20261223a">
 <script>
 // Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
 // "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
@@ -164,8 +175,8 @@ def footer():
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9]{4,8}"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261221a"></script>
-<script src="js/live.js?v=20261221a"></script>
+<script src="js/site.js?v=20261223a"></script>
+<script src="js/live.js?v=20261223a"></script>
 """
 
 
@@ -200,8 +211,21 @@ def page_from(name, title, desc, active):
              .replace("<body>", '<body class="boutique">', 1))
 
 
+# Business details for Google (name, address, phone, hours, links) in the format search engines read.
+# Hours are the regular week; one-off closures come from the salon system and Google Business Profile.
+SALON_LD = """<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"HairSalon","name":"Chani Kramer Wigs Salon",
+"url":"https://chanikrwigs.com/","image":"https://chanikrwigs.com/img/share.jpg","logo":"https://chanikrwigs.com/img/logo.png",
+"telephone":"+1-718-676-6003","priceRange":"$$$",
+"address":{"@type":"PostalAddress","streetAddress":"1474 60th St","addressLocality":"Brooklyn","addressRegion":"NY","postalCode":"11219","addressCountry":"US"},
+"hasMap":"https://www.google.com/maps?cid=11406666481372628110",
+"openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"10:00","closes":"16:00"}],
+"sameAs":["https://www.instagram.com/chanikr/","https://www.facebook.com/profile.php?id=61590537662478"]}
+</script>
+"""
+
 def home():
-    return page_from("home", HOME_TITLE, HOME_DESC, "home")
+    return page_from("home", HOME_TITLE, HOME_DESC, "home").replace("</head>", SALON_LD + "</head>", 1)
 
 
 def about():
@@ -317,7 +341,7 @@ def book():
 </div>
 </main>
 """
-        + footer() + '<script src="js/book.js?v=20261221a"></script>\n</body>\n</html>\n')
+        + footer() + '<script src="js/book.js?v=20261223a"></script>\n</body>\n</html>\n')
 
 
 
@@ -507,13 +531,10 @@ def top4():
 from urllib.parse import quote as _q
 SPECIAL_WA = "https://wa.me/17186766003?text=" + _q("Hi! I have a question about the December Special")
 def special():
-    og = ('<meta property="og:title" content="December Special on the Rina collection | Chani Kramer Wigs">\n'
-          '<meta property="og:description" content="$300 off Rina Lace Top, Skin Top and Feather, $200 off custom Rina, $700 off Rina Elite. Through December 31.">\n'
-          '<meta property="og:image" content="https://chanikrwigs.com/img/december-special-og.jpg">\n'
-          '<meta property="og:image:width" content="1080">\n<meta property="og:image:height" content="1080">\n'
-          '<meta property="og:url" content="https://chanikrwigs.com/special/">\n<meta property="og:type" content="website">\n')
+    og = '<meta property="og:url" content="https://chanikrwigs.com/special/">\n'
     return (head("December Special on the Rina collection | Chani Kramer Wigs Salon",
-                 "$300 off Rina Lace Top, Skin Top and Feather, $200 off custom Rina wigs, $700 off Rina Elite ($900 off each when you buy 2). Through December 31 at our Brooklyn salon.")
+                 "$300 off Rina Lace Top, Skin Top and Feather, $200 off custom Rina wigs, $700 off Rina Elite ($900 off each when you buy 2). Through December 31 at our Brooklyn salon.",
+                 image="https://chanikrwigs.com/img/december-special-og.jpg", image_w=1080, image_h=1080)
             .replace("</head>", og + WC_CSS, 1)
         + f"""<main class="t4 sp marble">
   <img class="sp-img" src="img/december-special.jpg" width="1080" height="1730" alt="December Special on the Rina collection: $300 off Rina Lace Top, Skin Top and Feather wigs, and $200 off Rina Custom wigs. $700 off Rina Elite, or $900 off each when you and a friend come in together and both purchase a Rina Elite. Valid on in-stock wigs and special orders. Place your order with a deposit by December 31, and you can pick it up after. Falls are not included, and this special cannot be combined with the Kallah Sale. Available through December 31 at our Brooklyn salon, 1474 60th Street, during regular business hours.">
@@ -678,7 +699,7 @@ def write_catalog():
     (OUT / "js" / "shop-catalog.json").write_text(_json.dumps(pub), encoding="utf-8")
 
 NOINDEX = '<meta name="robots" content="noindex, nofollow">\n</head>'
-SHOP_JS = '<script src="js/shop.js?v=20261221a"></script>\n'
+SHOP_JS = '<script src="js/shop.js?v=20261223a"></script>\n'
 
 # LAUNCH SWITCH for the card shop. False = /shop/ stays "Order on WhatsApp" only and the cart shop lives on the
 # hidden test pages (/shop-test/). True = /shop/ gets the cart + /shop/checkout/ (Abe's OK needed, plus the
@@ -795,7 +816,7 @@ def pay_page():
         + header("")
         + """<main class="sc-page marble"><h1 class="section-title">Pay online</h1>
 <section class="sc-box pay-box" data-paypage><p>Loading&hellip;</p></section></main>
-""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261221a"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
+""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261223a"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
 
 
 def web_orders():
