@@ -539,6 +539,17 @@ def special():
         + f"""<main class="t4 sp marble">
   <img class="sp-img" src="img/december-special.jpg" width="1080" height="1730" alt="December Special on the Rina collection: $300 off Rina Lace Top, Skin Top and Feather wigs, and $200 off Rina Custom wigs. $700 off Rina Elite, or $900 off each when you and a friend come in together and both purchase a Rina Elite. Valid on in-stock wigs and special orders. Place your order with a deposit by December 31, and you can pick it up after. Falls are not included, and this special cannot be combined with the Kallah Sale. Available through December 31 at our Brooklyn salon, 1474 60th Street, during regular business hours.">
   <p class="t4-addr sp-note">Buying 2 Rina Elites yourself? You also get $900 off each.</p>
+  <div class="sp-ended" hidden>
+    <h1 class="section-title">The December Special has ended</h1>
+    <p>Thank you to everyone who came in! Book a visit or message us on WhatsApp to hear what's on now.</p>
+    <a class="btn big light" href="collections.html">See our collections</a>
+  </div>
+  <script>
+  // After December 31 (New York time) the page stops showing the special, so old Instagram links don't promise an ended sale.
+  (function(){{var d=new Intl.DateTimeFormat("en-CA",{{timeZone:"America/New_York"}}).format(new Date());
+  if(d>"2026-12-31"){{document.querySelectorAll(".sp-img,.sp-note").forEach(function(e){{e.hidden=true}});
+  document.querySelector(".sp-ended").hidden=false;document.title="Chani Kramer Wigs Salon | Brooklyn";}}}})();
+  </script>
   <a class="btn big" href="{SPECIAL_WA}" target="_blank" rel="noopener">{ICON_WA} WhatsApp us</a>
   <a class="btn big light" href="book.html">Book a time</a>
   <a class="btn big light" href="tel:+17186766003">Call {PHONE}</a>
