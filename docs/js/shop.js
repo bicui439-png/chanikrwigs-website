@@ -111,12 +111,12 @@ window.SHOP = window.SHOP || {
     async function getQuote() {
       const cart = load().filter(l => cat[l.id]);
       if (!cart.length) return;
-      const d = await api("shop", { action: "quote", items: cart, fulfilment: fulfilment(), address: { state: v("state") } });
+      const d = await api("shop", { action: "quote", items: cart, fulfilment: fulfilment(), address: { street: v("street"), city: v("city"), state: v("state"), zip: v("zip") } });
       const t = $("[data-totals]", co);
       if (!d.ok) { t.innerHTML = ""; quote = null; msg.textContent = d.error || ""; payBtn.disabled = true; return; }
       quote = d; msg.textContent = "";
       t.innerHTML = `<div><span>Items</span><span>${money(d.subtotal)}</span></div>
-        <div><span>${d.ship ? "Shipping" + (d.shipping ? " (items sent from the salon)" : ", free") : "Pickup at the salon"}</span><span>${money(d.shipping)}</span></div>
+        <div><span>${d.ship ? (d.shipping ? (d.shipReal ? "Shipping (USPS, from the salon)" : /^\d{5}$/.test(v("zip").trim()) ? "Shipping (items sent from the salon)" : "Shipping (enter your ZIP for the exact price)") : "Shipping, free") : "Pickup at the salon"}</span><span>${money(d.shipping)}</span></div>
         ${d.cardFee ? `<div><span>Card processing (${+(d.cardFeeRate * 100).toFixed(2)}%)</span><span>${money(d.cardFee)}</span></div>` : ""}
         <div><span>Sales tax${d.taxRate ? " (NY " + (d.taxRate * 100).toFixed(3).replace(/0+$/, "") + "%)" : ""}</span><span>${money(d.tax)}</span></div>
         <div class="grand"><span>Total</span><span>${money(d.total)}</span></div>`;
@@ -145,6 +145,8 @@ window.SHOP = window.SHOP || {
 
     $$("input[name=fulfilment]", form).forEach(r => r.addEventListener("change", () => { $("[data-ship]", form).hidden = fulfilment() !== "ship"; refresh(); }));
     form.elements.state.addEventListener("input", refresh);
+    // real postage depends on the ZIP: ask again once a full 5-digit ZIP is typed
+    form.elements.zip.addEventListener("input", () => { if (/^\d{5}$/.test(v("zip").trim())) refresh(); });
 
     // card fields (Sola iFields) or test-mode note
     const cardBox = $("[data-card]", co);

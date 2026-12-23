@@ -138,4 +138,4 @@ export const CATALOG = {
   "options": []
  }
 };
-export const SETTINGS = {"nyTax": 0.08875, "salonShipFee": 10.0, "cardFee": 0.03};
+export const SETTINGS = {"nyTax": 0.08875, "salonShipFee": 10.0, "packFee": 2.0, "shipService": "usps_ground_advantage", "shipFrom": {"name": "Chani Kramer Wigs Salon", "street1": "1474 60th St", "city": "Brooklyn", "state": "NY", "zip": "11219", "country": "US", "phone": "7186766003"}, "shipBox": {"brush": {"lb": 0.5, "l": 12, "w": 4, "h": 3}, "wax-stick": {"lb": 0.3, "l": 6, "w": 4, "h": 2}, "makeup-brush": {"lb": 0.1, "l": 6, "w": 4, "h": 2}, "comb": {"lb": 0.2, "l": 9, "w": 4, "h": 2}, "head-17": {"lb": 1.2, "l": 12, "w": 9, "h": 9}, "head-14": {"lb": 1.0, "l": 11, "w": 8, "h": 8}, "stand": {"lb": 3.0, "l": 26, "w": 6, "h": 6}, "bag-black": {"lb": 2.5, "l": 18, "w": 14, "h": 6}, "kallah": {"lb": 5.0, "l": 18, "w": 14, "h": 10}, "test-dollar": {"lb": 0.1, "l": 6, "w": 4, "h": 2}}, "cardFee": 0.03};

@@ -8,6 +8,7 @@
 //   ORDERS        KV namespace binding - where orders are saved (also used for the attempt limit).
 //   TURNSTILE_SITEKEY (text) + TURNSTILE_SECRET (secret) - Cloudflare Turnstile bot check on "Pay". Both set = on.
 //   SYSTEM_ORDER_URL (text) + WEBSITE_ORDER_KEY (secret) - hand each paid order to the salon system (see ../_system.js).
+//   SHIPPO_KEY (secret) - Shippo live API token: real USPS postage for items sent from the salon. Missing = flat salonShipFee.
 import { CATALOG, SETTINGS } from "../_catalog.js";
 import { sendToSystem } from "../_system.js";
 
@@ -30,7 +31,44 @@ const cents = n => Math.round(n * 100);
 const clean = (s, n = 80) => String(s ?? "").replace(/[\u0000-\u001f<>]/g, " ").trim().slice(0, n);
 const STATES = "AL AK AZ AR CA CO CT DE DC FL GA HI ID IL IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY".split(" ");
 
-function priceOrder(body, allowTest) {
+// Real postage from Shippo (Abe, Dec 23): USPS Ground Advantage for one box holding all the salon items, + packFee.
+// The price is cached for 6 hours per ZIP + box, so the "pay" step charges exactly what the customer saw.
+function salonParcel(lines) {
+  let lb = 0.3, box = null;
+  for (const l of lines) {
+    if (l.source !== "salon") continue;
+    const b = SETTINGS.shipBox[l.id] || { lb: 1, l: 12, w: 9, h: 6 };
+    lb += b.lb * l.qty;
+    if (!box || b.l * b.w * b.h > box.l * box.w * box.h) box = b;
+  }
+  const big = lines.filter(l => l.source === "salon").reduce((n, l) => n + l.qty, 0) > 3;   // several items: one size up
+  const L = box.l + (big ? 4 : 0), W = box.w + (big ? 2 : 0), H = box.h + (big ? 2 : 0);
+  return { length: String(L), width: String(W), height: String(H), distance_unit: "in", weight: lb.toFixed(1), mass_unit: "lb" };
+}
+async function postage(env, lines, address) {
+  const fallback = { amount: cents(SETTINGS.salonShipFee), real: false };
+  const zip = String(address.zip || "").replace(/\D/g, "").slice(0, 5);
+  if (!env.SHIPPO_KEY || zip.length !== 5) return fallback;
+  const parcel = salonParcel(lines);
+  const key = `ship:${zip}:${parcel.length}x${parcel.width}x${parcel.height}:${parcel.weight}`;
+  try { const hit = env.ORDERS && await env.ORDERS.get(key); if (hit) return { amount: +hit, real: true }; } catch {}
+  try {
+    const r = await fetch("https://api.goshippo.com/shipments/", {
+      method: "POST", headers: { Authorization: `ShippoToken ${env.SHIPPO_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ async: false, address_from: SETTINGS.shipFrom,
+        address_to: { name: "Customer", street1: address.street || "Main St", city: address.city || "", state: address.state, zip, country: "US" },
+        parcels: [parcel] }) });
+    const d = await r.json();
+    const rate = (d.rates || []).filter(x => x.servicelevel && x.servicelevel.token === SETTINGS.shipService)
+      .sort((a, b) => +a.amount - +b.amount)[0];
+    if (!rate) return fallback;
+    const amount = cents(+rate.amount + (SETTINGS.packFee || 0));
+    try { env.ORDERS && await env.ORDERS.put(key, String(amount), { expirationTtl: 6 * 3600 }); } catch {}
+    return { amount, real: true };
+  } catch { return fallback; }
+}
+
+async function priceOrder(body, allowTest, env = {}) {
   const items = Array.isArray(body.items) ? body.items.slice(0, 30) : [];
   if (!items.length) throw new Error("Your cart is empty.");
   const lines = [];
@@ -50,17 +88,22 @@ function priceOrder(body, allowTest) {
     lines.push({ id: it.id, name: p.name, options, qty, unit: cents(price), total: cents(price) * qty, source: p.source });
   }
   const ship = body.fulfilment === "ship";
-  const state = ship ? clean(body.address && body.address.state, 2).toUpperCase() : "NY";
+  const a = body.address || {};
+  const state = ship ? clean(a.state, 2).toUpperCase() : "NY";
   const subtotal = lines.reduce((s, l) => s + l.total, 0);
-  // Amazon items ship free; one salon postage charge if anything has to be sent from the salon
-  const shipping = ship && lines.some(l => l.source === "salon") ? cents(SETTINGS.salonShipFee) : 0;
+  // Amazon items ship free; one salon postage charge (real USPS price from Shippo) if anything is sent from the salon
+  let shipping = 0, shipReal = false;
+  if (ship && lines.some(l => l.source === "salon")) {
+    const p = await postage(env, lines, { street: clean(a.street), city: clean(a.city, 40), state, zip: clean(a.zip, 10) });
+    shipping = p.amount; shipReal = p.real;
+  }
   // NY sales tax on pickups and NY deliveries (shipping is taxable in NY); 0% outside NY
   const taxRate = state === "NY" ? SETTINGS.nyTax : 0;
   // separate card-processing charge (Abe, Dec 11) - on items + shipping; NY taxes it like the sale itself
   const cardFeeRate = SETTINGS.cardFee || 0;
   const cardFee = Math.round((subtotal + shipping) * cardFeeRate);
   const tax = Math.round((subtotal + shipping + cardFee) * taxRate);
-  return { lines, subtotal, shipping, cardFee, cardFeeRate, tax, taxRate, total: subtotal + shipping + cardFee + tax, ship, state };
+  return { lines, subtotal, shipping, cardFee, cardFeeRate, tax, taxRate, total: subtotal + shipping + cardFee + tax, ship, state, shipReal };
 }
 
 function checkDetails(body, q) {
@@ -118,7 +161,7 @@ export async function onRequestPost({ request, env, waitUntil }) {
   try { body = await request.json(); } catch { return json({ ok: false, error: "Bad request." }, 400); }
   const test = !env.SOLA_KEY || env.TEST_MODE === "1";        // TEST_MODE=1 switches charging off without removing the key
   let q;
-  try { q = priceOrder(body, env.ALLOW_TEST_ITEM === "1"); } catch (e) { return json({ ok: false, error: e.message }, 400); }
+  try { q = await priceOrder(body, env.ALLOW_TEST_ITEM === "1", env); } catch (e) { return json({ ok: false, error: e.message }, 400); }
 
   if (body.action === "quote") {
     const { lines, ...t } = q;

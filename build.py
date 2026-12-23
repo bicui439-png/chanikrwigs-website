@@ -40,7 +40,7 @@ def head(title, desc, image=SHARE_IMG, image_w=1200, image_h=630):
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261223a">
+<link rel="stylesheet" href="css/site.css?v=20261223b">
 <script>
 // Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
 // "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
@@ -175,8 +175,8 @@ def footer():
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9]{4,8}"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261223a"></script>
-<script src="js/live.js?v=20261223a"></script>
+<script src="js/site.js?v=20261223b"></script>
+<script src="js/live.js?v=20261223b"></script>
 """
 
 
@@ -341,7 +341,7 @@ def book():
 </div>
 </main>
 """
-        + footer() + '<script src="js/book.js?v=20261223a"></script>\n</body>\n</html>\n')
+        + footer() + '<script src="js/book.js?v=20261223b"></script>\n</body>\n</html>\n')
 
 
 
@@ -675,7 +675,19 @@ def shop():
 # source "amazon" = Tzipora orders it from Amazon straight to the customer (free shipping; the Amazon links are NOT
 # in this public repo, they live in the Cloudflare secret AMAZON_LINKS). source "salon" = sent from the salon.
 import json as _json
-SHOP_SETTINGS = {"nyTax": 0.08875, "salonShipFee": 10.00, "cardFee": 0.03}   # cardFee: separate card-processing line at checkout (Abe, Dec 11)   # salonShipFee: one postage charge per order with salon items (placeholder until real postage rates are set up)
+# Real postage (Abe, Dec 23): USPS Ground Advantage from Shippo + $2 for the box and packing ("packFee").
+# salonShipFee is only the fallback when Shippo can't be reached (or SHIPPO_KEY isn't set).
+# SHIP_BOX: estimated packed weight (lb) and box size (inches) per salon item - adjust if the salon's real boxes differ.
+SHIP_BOX = {
+    "brush": (0.5, 12, 4, 3), "wax-stick": (0.3, 6, 4, 2), "makeup-brush": (0.1, 6, 4, 2), "comb": (0.2, 9, 4, 2),
+    "head-17": (1.2, 12, 9, 9), "head-14": (1.0, 11, 8, 8), "stand": (3.0, 26, 6, 6),
+    "bag-black": (2.5, 18, 14, 6), "kallah": (5.0, 18, 14, 10), "test-dollar": (0.1, 6, 4, 2),
+}
+SALON_FROM = {"name": "Chani Kramer Wigs Salon", "street1": "1474 60th St", "city": "Brooklyn", "state": "NY",
+              "zip": "11219", "country": "US", "phone": "7186766003"}
+SHOP_SETTINGS = {"nyTax": 0.08875, "salonShipFee": 10.00, "packFee": 2.00, "shipService": "usps_ground_advantage",
+                 "shipFrom": SALON_FROM, "shipBox": {k: {"lb": w, "l": l, "w": wd, "h": h} for k, (w, l, wd, h) in SHIP_BOX.items()},
+                 "cardFee": 0.03}   # cardFee: separate card-processing line at checkout (Abe, Dec 11)
 CATALOG = [  # id (= image name), name, price, source, options [(option name, [(choice, price or None)])]
     ("lace-band", "Milano Lace Band", 25, "amazon", [("Color", [("Nude", None), ("Brown", None)])]),
     ("brush", "Wig Brush", 15, "salon", []),
@@ -710,7 +722,7 @@ def write_catalog():
     (OUT / "js" / "shop-catalog.json").write_text(_json.dumps(pub), encoding="utf-8")
 
 NOINDEX = '<meta name="robots" content="noindex, nofollow">\n</head>'
-SHOP_JS = '<script src="js/shop.js?v=20261223a"></script>\n'
+SHOP_JS = '<script src="js/shop.js?v=20261223b"></script>\n'
 
 # LAUNCH SWITCH for the card shop. False = /shop/ stays "Order on WhatsApp" only and the cart shop lives on the
 # hidden test pages (/shop-test/). True = /shop/ gets the cart + /shop/checkout/ (Abe's OK needed, plus the
@@ -827,7 +839,7 @@ def pay_page():
         + header("")
         + """<main class="sc-page marble"><h1 class="section-title">Pay online</h1>
 <section class="sc-box pay-box" data-paypage><p>Loading&hellip;</p></section></main>
-""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261223a"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
+""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261223b"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
 
 
 def web_orders():
