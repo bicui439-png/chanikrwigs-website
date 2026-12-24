@@ -17,7 +17,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261223b">
+<link rel="stylesheet" href="css/site.css?v=20261224a">
 <script>
 // Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
 // "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
@@ -213,6 +213,9 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
 .sc-totals{margin:16px 0 6px;font-size:17px}
 .sc-totals div{display:flex;justify-content:space-between;padding:3px 0}
 .sc-totals .grand{border-top:1px solid var(--charcoal);margin-top:6px;padding-top:8px;font-size:21px}
+.sc-totals .sc-debit{font-size:15px;opacity:.8}
+.sc-totals .sc-cardline{font-size:13px;opacity:.75;margin-top:4px}
+.sc-totals .sc-cardline a{color:inherit}
 .sc-msg{color:#a3332b;min-height:1.2em;font-size:16px}
 .sc-paybtn{width:100%;margin:8px 0 12px}
 .sc-paybtn[disabled]{opacity:.55;cursor:not-allowed}
@@ -312,7 +315,7 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
 </section>
 
 <section class="wc marble">
-  <p class="wc-intro">The products we use and trust every day. Add what you need to your cart and pay by card. Pick it up at the salon, or we'll ship it to you. A 3% card processing fee is added at checkout.</p>
+  <p class="wc-intro">The products we use and trust every day. Add what you need to your cart and pay by card. Pick it up at the salon, or we'll ship it to you. Credit cards add a 3% card processing fee at checkout. Debit cards have no fee.</p>
   <div class="sh-grid">
     <article class="sh-card" id="lace-band">
       <img src="img/shop-lace-band.webp?v=20261217i" alt="Milano Lace Band" width="720" height="900" loading="lazy">
@@ -590,9 +593,9 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9](4, 8)"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261223b"></script>
-<script src="js/live.js?v=20261223b"></script>
+<script src="js/site.js?v=20261224a"></script>
+<script src="js/live.js?v=20261224a"></script>
 <script>window.SHOP_BASE="shop/";window.SHOP_GALLERY={"bag-black": {"Small|Black": ["img/shop/bag-black-small.webp?v=20261217i", "img/shop/bag-black-small-1.webp?v=20261217i", "img/shop/bag-black-small-2.webp?v=20261217i", "img/shop/bag-black-small-3.webp?v=20261217i", "img/shop/bag-black-small-4.webp?v=20261217i", "img/shop/bag-black-small-5.webp?v=20261217i", "img/shop/bag-black-small-6.webp?v=20261217i"], "Small|Gray": ["img/shop/bag-gray-small.webp?v=20261217i", "img/shop/bag-gray-small-1.webp?v=20261217i", "img/shop/bag-gray-small-2.webp?v=20261217i", "img/shop/bag-gray-small-3.webp?v=20261217i", "img/shop/bag-gray-small-4.webp?v=20261217i", "img/shop/bag-gray-small-5.webp?v=20261217i"], "Large|Black": ["img/shop/bag-black-large.webp?v=20261217i", "img/shop/bag-black-large-1.webp?v=20261217i", "img/shop/bag-black-large-2.webp?v=20261217i", "img/shop/bag-black-large-3.webp?v=20261217i", "img/shop/bag-black-large-4.webp?v=20261217i", "img/shop/bag-black-large-5.webp?v=20261217i", "img/shop/bag-black-large-6.webp?v=20261217i"], "Large|Gray": ["img/shop/bag-gray-large.webp?v=20261217i", "img/shop/bag-gray-large-1.webp?v=20261217i", "img/shop/bag-gray-large-2.webp?v=20261217i", "img/shop/bag-gray-large-3.webp?v=20261217i", "img/shop/bag-gray-large-4.webp?v=20261217i", "img/shop/bag-gray-large-5.webp?v=20261217i", "img/shop/bag-gray-large-6.webp?v=20261217i"]}, "lace-band": {"Nude": ["img/shop-lace-band-nude.webp?v=20261217i", "img/shop/lace-nude-1.webp?v=20261217i", "img/shop/lace-both-1.webp?v=20261217i"], "Brown": ["img/shop-lace-band-brown.webp?v=20261217i", "img/shop/lace-brown-1.webp?v=20261217i", "img/shop/lace-both-1.webp?v=20261217i"]}, "crimper": {"": ["img/shop-crimper.webp?v=20261217i", "img/shop/crimper-1.webp?v=20261217i"]}, "brush": {"": ["img/shop-brush.webp?v=20261217i", "img/shop/brush-video.mp4?v=20261217i"]}, "flat-iron": {"": ["img/shop-flat-iron.webp?v=20261217i"]}, "makeup": {"": ["img/shop-makeup.webp?v=20261217i", "img/shop/makeup-1.webp?v=20261217i"]}, "chalk": {"": ["img/shop-chalk.webp?v=20261217i", "img/shop/chalk-1.webp?v=20261217i", "img/shop/chalk-2.webp?v=20261217i"]}, "mist": {"": ["img/shop-mist.webp?v=20261217i", "img/shop/mist-1.webp?v=20261217i"]}, "stand": {"": ["img/shop-stand.webp?v=20261217i", "img/shop/stand-1.webp?v=20261217i", "img/shop/stand-2.webp?v=20261217i", "img/shop/stand-3.webp?v=20261217i", "img/shop/stand-4.webp?v=20261217i"]}};window.SHOP_GALLERY_OPTS={"bag-black": ["Size", "Color"], "lace-band": ["Color"]};</script>
-<script src="js/shop.js?v=20261223b"></script>
+<script src="js/shop.js?v=20261224a"></script>
 </body>
 </html>

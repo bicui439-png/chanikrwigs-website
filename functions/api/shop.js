@@ -1,6 +1,8 @@
 // POST /api/shop  — website orders (Cloudflare Pages Function).
 //   {action:"quote", items, fulfilment, address:{state}}  -> prices from OUR price list (functions/_catalog.js)
-//   {action:"pay", ...quote fields, customer, address, card:{num,cvv,exp}}  -> charges the card through Sola, saves the order
+//   {action:"card", card:{num,exp,zip}}  -> saves the card at Sola (no charge) and says credit or debit -> {cardRef, bin}
+//   {action:"quote"|"pay", ..., cardRef}  -> with a checked card the total has the 3% fee only for a credit card
+//   {action:"pay", ...quote fields, customer, address, cardRef, cvv}  -> charges that card through Sola, saves the order
 // Settings (Cloudflare Pages > chanikrwigs > Settings > Variables and secrets):
 //   SOLA_KEY      secret - Sola API (transaction) key. Missing = TEST MODE: nothing is charged, orders are marked test.
 //   TEST_MODE     text - "1" = test mode even when SOLA_KEY is set (no card is charged).
@@ -11,6 +13,7 @@
 //   SHIPPO_KEY (secret) - Shippo live API token: real USPS postage for items sent from the salon. Missing = flat salonShipFee.
 import { CATALOG, SETTINGS } from "../_catalog.js";
 import { sendToSystem } from "../_system.js";
+import { checkCard, readCard, dropCard, feeApplies } from "../_pay.js";
 
 // Cloudflare Turnstile: the browser's token is checked with Cloudflare before any card is charged.
 async function humanCheck(env, token, ip) {
@@ -99,12 +102,15 @@ async function priceOrder(body, allowTest, env = {}) {
   }
   // NY sales tax on pickups and NY deliveries (shipping is taxable in NY); 0% outside NY
   const taxRate = state === "NY" ? SETTINGS.nyTax : 0;
-  // separate card-processing charge (Abe, Dec 11) - on items + shipping; NY taxes it like the sale itself
+  // separate card-processing charge (Abe, Dec 11) - on items + shipping, CREDIT cards only (Dec 24); NY taxes it like the sale
   const cardFeeRate = SETTINGS.cardFee || 0;
-  const cardFee = Math.round((subtotal + shipping) * cardFeeRate);
-  const tax = Math.round((subtotal + shipping + cardFee) * taxRate);
-  return { lines, subtotal, shipping, cardFee, cardFeeRate, tax, taxRate, total: subtotal + shipping + cardFee + tax, ship, state, shipReal };
+  const fee = Math.round((subtotal + shipping) * cardFeeRate);
+  const way = f => { const tax = Math.round((subtotal + shipping + f) * taxRate); return { cardFee: f, tax, total: subtotal + shipping + f + tax }; };
+  const credit = way(fee), debit = way(0);
+  return { lines, subtotal, shipping, cardFeeRate, taxRate, ship, state, shipReal, credit, debit, ...credit, creditTotal: credit.total, debitTotal: debit.total };
 }
+// the totals for one card: fee only on a credit card. No card checked yet = the credit-card price (the highest).
+const forCard = (q, bin) => (bin && !feeApplies(bin) ? { ...q, ...q.debit, cardBin: bin } : { ...q, ...q.credit, cardBin: bin || null });
 
 function checkDetails(body, q) {
   const c = body.customer || {}, a = body.address || {};
@@ -139,7 +145,7 @@ async function solaSale(env, q, det, card, id, ip) {
   const s = (n, v) => (v ? { [n]: v } : {});
   const req = {
     xKey: env.SOLA_KEY, xVersion: "5.0.0", xSoftwareName: "chanikrwigs.com", xSoftwareVersion: "1.0", xCommand: "cc:sale",
-    xAmount: (q.total / 100).toFixed(2), xTax: (q.tax / 100).toFixed(2), xCardNum: card.num, xCVV: card.cvv, xExp: card.exp,
+    xAmount: (q.total / 100).toFixed(2), xTax: (q.tax / 100).toFixed(2), xToken: card.token, xCVV: card.cvv,
     xInvoice: id, xDescription: "Website order " + id, xOrderID: id, xCustom01: "shop", xEmail: det.customer.email, xIP: ip || undefined,
     xBillFirstName: det.customer.first, xBillLastName: det.customer.last, xBillPhone: det.customer.phone,
     ...(q.ship ? { xShipFirstName: det.customer.first, xShipLastName: det.customer.last, xShipStreet: det.address.street,
@@ -160,11 +166,19 @@ export async function onRequestPost({ request, env, waitUntil }) {
   let body;
   try { body = await request.json(); } catch { return json({ ok: false, error: "Bad request." }, 400); }
   const test = !env.SOLA_KEY || env.TEST_MODE === "1";        // TEST_MODE=1 switches charging off without removing the key
+  const ip = request.headers.get("CF-Connecting-IP") || "";
+  if (body.action === "card") {
+    if (test) return json({ ok: false, error: "Card payments aren't switched on yet." }, 503);
+    const c = await checkCard(env, body.card, ip);
+    return c.error ? json({ ok: false, error: c.error }, 400) : json({ ok: true, cardRef: c.ref, bin: c.bin, masked: c.masked, type: c.type });
+  }
+  const card = !test && body.cardRef ? await readCard(env, body.cardRef) : null;
   let q;
-  try { q = await priceOrder(body, env.ALLOW_TEST_ITEM === "1", env); } catch (e) { return json({ ok: false, error: e.message }, 400); }
+  try { q = forCard(await priceOrder(body, env.ALLOW_TEST_ITEM === "1", env), card && card.bin); } catch (e) { return json({ ok: false, error: e.message }, 400); }
 
   if (body.action === "quote") {
-    const { lines, ...t } = q;
+    const { lines, credit, debit, ...t } = q;
+    if (body.cardRef && !test && !card) t.cardExpired = true;     // checked card timed out: ask for the card again
     const captcha = env.TURNSTILE_SECRET && env.TURNSTILE_SITEKEY ? env.TURNSTILE_SITEKEY : null;
     return json({ ok: true, test, captcha, ...t, lines: lines.map(({ source, ...l }) => l) });
   }
@@ -173,22 +187,21 @@ export async function onRequestPost({ request, env, waitUntil }) {
 
   let det;
   try { det = checkDetails(body, q); } catch (e) { return json({ ok: false, error: e.message }, 400); }
+  if (!test && !card) return json({ ok: false, error: "Please enter your card again.", cardAgain: true }, 400);
   if (body.expectedTotal !== q.total) return json({ ok: false, error: "Prices were updated. Please check the total and try again." }, 409);
-  const ip = request.headers.get("CF-Connecting-IP") || "";
   if (await tooMany(env, ip)) return json({ ok: false, error: "Too many tries. Please wait a while, or order on WhatsApp." }, 429);
   if (!(await humanCheck(env, body.turnstile, ip))) return json({ ok: false, error: "Please complete the quick security check above the Pay button and try again.", captchaFailed: true }, 403);
 
   const id = orderId();
   let payment = null;
   if (!test) {
-    const c = body.card || {};
-    if (!c.num || !c.cvv || !/^\d{4}$/.test(c.exp || "")) return json({ ok: false, error: "Please enter your card details." }, 400);
-    if (!/^\d{5}$/.test(c.zip || "")) return json({ ok: false, error: "Please enter the 5-digit ZIP code of your card's billing address." }, 400);
+    if (!body.cvv) return json({ ok: false, error: "Please enter the card's CVV.", cardAgain: true }, 400);
     let r;
-    try { r = await solaSale(env, q, det, c, id, ip); }
+    try { r = await solaSale(env, q, det, { token: card.token, cvv: body.cvv, zip: card.zip }, id, ip); }
     catch { return json({ ok: false, error: "We couldn't reach the card processor. You were not charged. Please try again." }, 502); }
-    if (r.xResult !== "A") return json({ ok: false, error: r.xResult === "D" ? "The card was declined: " + (r.xError || "please try another card.") : (r.xError || "The payment didn't go through. You were not charged.") }, 402);
-    payment = { ref: r.xRefNum, auth: r.xAuthCode, card: r.xMaskedCardNumber || "", type: r.xCardType || "" };
+    await dropCard(env, body.cardRef);                          // one card check = one try
+    if (r.xResult !== "A") return json({ ok: false, cardAgain: true, error: r.xResult === "D" ? "The card was declined: " + (r.xError || "please try another card.") : (r.xError || "The payment didn't go through. You were not charged.") }, 402);
+    payment = { ref: r.xRefNum, auth: r.xAuthCode, card: r.xMaskedCardNumber || card.masked, type: r.xCardType || card.type, bin: card.bin };
   } else if (body.card) {
     return json({ ok: false, error: "Card payments aren't switched on yet." }, 503);
   }

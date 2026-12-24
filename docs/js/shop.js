@@ -85,7 +85,7 @@ window.SHOP = window.SHOP || {
     try { cat = await (await fetch("js/shop-catalog.json", { cache: "no-store" })).json(); } catch {}
     const v = n => (form.elements[n] ? form.elements[n].value.trim() : "");
     const fulfilment = () => form.querySelector("input[name=fulfilment]:checked").value;
-    let quote = null, cardReady = false;
+    let quote = null, cardReady = false, card = null, cvvTok = "";   // card = checked card {cardRef, bin, masked}
 
     function drawLines() {
       const cart = load().filter(l => cat[l.id]);
@@ -111,20 +111,25 @@ window.SHOP = window.SHOP || {
     async function getQuote() {
       const cart = load().filter(l => cat[l.id]);
       if (!cart.length) return;
-      const d = await api("shop", { action: "quote", items: cart, fulfilment: fulfilment(), address: { street: v("street"), city: v("city"), state: v("state"), zip: v("zip") } });
+      const d = await api("shop", { action: "quote", items: cart, fulfilment: fulfilment(), address: { street: v("street"), city: v("city"), state: v("state"), zip: v("zip") }, cardRef: card ? card.cardRef : undefined });
+      if (d.ok && d.cardExpired) { forgetCard(); msg.textContent = "Please enter your card again."; }
       const t = $("[data-totals]", co);
       if (!d.ok) { t.innerHTML = ""; quote = null; msg.textContent = d.error || ""; payBtn.disabled = true; return; }
       quote = d; msg.textContent = "";
       t.innerHTML = `<div><span>Items</span><span>${money(d.subtotal)}</span></div>
         <div><span>${d.ship ? (d.shipping ? (d.shipReal ? "Shipping (USPS, from the salon)" : /^\d{5}$/.test(v("zip").trim()) ? "Shipping (items sent from the salon)" : "Shipping (enter your ZIP for the exact price)") : "Shipping, free") : "Pickup at the salon"}</span><span>${money(d.shipping)}</span></div>
-        ${d.cardFee ? `<div><span>Card processing (${+(d.cardFeeRate * 100).toFixed(2)}%)</span><span>${money(d.cardFee)}</span></div>` : ""}
+        ${d.cardFee ? `<div><span>Card processing (${+(d.cardFeeRate * 100).toFixed(2)}%${card ? "" : ", credit cards only"})</span><span>${money(d.cardFee)}</span></div>` : ""}
         <div><span>Sales tax${d.taxRate ? " (NY " + (d.taxRate * 100).toFixed(3).replace(/0+$/, "") + "%)" : ""}</span><span>${money(d.tax)}</span></div>
-        <div class="grand"><span>Total</span><span>${money(d.total)}</span></div>`;
+        <div class="grand"><span>${card || d.creditTotal === d.debitTotal ? "Total" : "Total with a credit card"}</span><span>${money(d.total)}</span></div>
+        ${!card && d.debitTotal < d.creditTotal ? `<div class="sc-debit"><span>Total with a debit card (no card fee)</span><span>${money(d.debitTotal)}</span></div>` : ""}
+        ${card ? `<div class="sc-cardline"><span>${card.bin === "credit" ? "Credit" : card.bin === "debit" ? "Debit" : ""} card ${esc(card.masked.slice(-8))}${card.bin === "credit" ? "" : ": no card fee"} &middot; <a href="#" data-newcard>use a different card</a></span></div>` : ""}`;
+      const nc = $("[data-newcard]", t);
+      if (nc) nc.addEventListener("click", e => { e.preventDefault(); forgetCard(); refresh(); });
       if (d.captcha) human(d.captcha);
       if (callToPay(d)) {
         cardBox.innerHTML = '<p class="sc-testnote"><b>Online card payment is opening soon.</b> Place your order now and we\'ll call you to take payment, and we\'ll get it ready as soon as it\'s paid.</p>';
       }
-      payBtn.textContent = (callToPay(d) ? "Place order: " : d.test ? "Place TEST order: " : "Pay ") + money(d.total);
+      payBtn.textContent = callToPay(d) ? "Place order: " + money(d.total) : d.test ? "Place TEST order: " + money(d.total) : card ? "Pay " + money(d.total) : "Continue";
       payBtn.disabled = !(cardReady || d.test);
     }
     // Cloudflare Turnstile (bot check) - only when the server has it switched on (quote.captcha = site key)
@@ -141,6 +146,11 @@ window.SHOP = window.SHOP || {
     }
     const humanReset = () => { tsToken = ""; if (tsId !== null && window.turnstile) try { turnstile.reset(tsId); } catch {} };
 
+    function forgetCard() {
+      card = null; cvvTok = "";
+      if (window.clearIfield) { try { clearIfield("card-number"); clearIfield("cvv"); } catch {} }
+      const row = $(".sc-card-row", co); if (row) row.hidden = false;
+    }
     function refresh() { drawLines(); clearTimeout(qTimer); qTimer = setTimeout(getQuote, 250); }
 
     $$("input[name=fulfilment]", form).forEach(r => r.addEventListener("change", () => { $("[data-ship]", form).hidden = fulfilment() !== "ship"; refresh(); }));
@@ -194,19 +204,30 @@ window.SHOP = window.SHOP || {
       };
       payBtn.disabled = true; const label = payBtn.textContent; payBtn.textContent = "Processing…";
       try {
-        if (!quote.test) {
+        if (!quote.test && !card) {
+          // step 1: check the card (nothing is charged) - Sola says credit or debit, then she sees her exact total
           if (!v("expm") || !v("expy")) throw new Error("Please choose the card's expiry month and year.");
+          if (!/^\d{5}$/.test(v("billzip"))) throw new Error("Please enter the 5-digit ZIP code of your card's billing address.");
+          payBtn.textContent = "Checking card…";
           await tokens().catch(() => { throw new Error("Please check the card number and CVV."); });
-          body.card = { num: v("xCardNum"), cvv: v("xCVV"), exp: v("expm") + v("expy"), zip: v("billzip") };
+          const c = await api("shop", { action: "card", card: { num: v("xCardNum"), exp: v("expm") + v("expy"), zip: v("billzip") } });
+          if (!c.ok) throw new Error(c.error);
+          card = c; cvvTok = v("xCVV");
+          const row = $(".sc-card-row", co); if (row) row.hidden = true;
+          await getQuote();
+          msg.textContent = "";
+          payBtn.disabled = false;
+          return;
         }
+        if (!quote.test) { body.cardRef = card.cardRef; body.cvv = cvvTok; }
         const d = await api("shop", body);
-        if (!d.ok) throw new Error(d.error);
+        if (!d.ok) { if (d.cardAgain) forgetCard(); throw new Error(d.error); }
         done(d, body);
       } catch (err) {
         msg.textContent = err.message || "Something went wrong.";
         humanReset();
-        payBtn.textContent = label; payBtn.disabled = false;
-        if (SHOP.ifieldsKey && window.clearIfield) { try { clearIfield("cvv"); } catch {} }
+        if (!card && SHOP.ifieldsKey && window.clearIfield) { try { clearIfield("cvv"); } catch {} }
+        payBtn.disabled = false; getQuote();
       }
     });
 
@@ -264,7 +285,7 @@ window.SHOP = window.SHOP || {
         <table>${o.lines.map(l => `<tr><td>${l.qty} &times; ${esc(l.name)}${Object.keys(l.options || {}).length ? " (" + Object.entries(l.options).map(([k, x]) => esc(k) + ": " + esc(x)).join(", ") + ")" : ""}</td>
           <td>${money(l.total)}</td><td><span class="wo-tag ${l.source}">${l.source === "amazon" ? "Amazon" : "from salon"}</span>
           ${l.amazon ? ` <a href="${esc(l.amazon)}" target="_blank" rel="noopener">Order on Amazon</a>` : ""}</td></tr>`).join("")}
-          <tr><td>Shipping ${money(o.shipping)}${o.cardFee ? " &middot; Card fee " + money(o.cardFee) : ""} &middot; Tax ${money(o.tax)}</td><td><b>${money(o.total)}</b></td><td>${o.payment ? "Card " + esc(o.payment.card) + " &middot; Sola ref " + esc(o.payment.ref) : ""}</td></tr></table>
+          <tr><td>Shipping ${money(o.shipping)}${o.cardFee ? " &middot; Card fee " + money(o.cardFee) : ""} &middot; Tax ${money(o.tax)}</td><td><b>${money(o.total)}</b></td><td>${o.payment ? (o.payment.bin && o.payment.bin !== "unknown" ? esc(o.payment.bin) + " " : "") + "card " + esc(o.payment.card) + " &middot; Sola ref " + esc(o.payment.ref) : ""}</td></tr></table>
         <p class="wo-sys">${sysLine(o, d.system)}</p>
         <div class="wo-actions">${STATUS.map(([k, label]) => `<button type="button" data-k="${esc(o.key)}" data-s="${k}" class="${o.status === k ? "on" : ""}">${label}</button>`).join("")}</div>
       </section>`).join("") : "<p>No website orders yet.</p>";

@@ -22,21 +22,34 @@
     if (d.paid) return say(`<h2>Already paid. Thank you!</h2><p>This payment (${esc(d.for)}) is already done.</p>`);
     say(`${d.test ? '<div class="sc-test">TEST: nothing will be charged</div>' : ""}
       <p class="pay-hi">Hi ${esc(d.name)},</p>
-      <div class="sc-totals">
-        <div><span>${esc(d.for)}${d.invoice ? " &middot; " + esc(d.invoice) : ""}</span><span>${money(d.amount)}</span></div>
-        ${d.cardFee ? `<div><span>Card processing (${+(d.cardFeeRate * 100).toFixed(2)}%)</span><span>${money(d.cardFee)}</span></div>` : ""}
-        <div class="grand"><span>Total</span><span>${money(d.total)}</span></div>
-      </div>
+      <div class="sc-totals" data-paytotals></div>
       <form data-payform novalidate>
         <label>Email for your receipt (optional)<input name="email" type="email" autocomplete="email"></label>
         <div data-card></div>
         <div class="sc-human" data-turnstile></div>
         <p class="sc-msg" data-msg role="alert"></p>
-        <button class="btn big sc-paybtn" data-paybtn disabled>${d.test ? "Place TEST payment" : "Pay " + money(d.total)}</button>
+        <button class="btn big sc-paybtn" data-paybtn disabled>${d.test ? "Place TEST payment" : "Continue"}</button>
         <p class="sc-fine">Secure card payment by Sola. Your card number goes straight to the card processor. The salon never sees it.</p>
       </form>`);
     const form = $("[data-payform]"), msg = $("[data-msg]"), btn = $("[data-paybtn]");
-    let ready = d.test, tsToken = "", tsId = null;
+    let ready = d.test, tsToken = "", tsId = null, card = null, cvvTok = "";
+    // totals: before the card is checked, both prices (3% card fee on credit cards only); after, the one for her card
+    function totals(t) {
+      $("[data-paytotals]").innerHTML = `<div><span>${esc(d.for)}${d.invoice ? " &middot; " + esc(d.invoice) : ""}</span><span>${money(d.amount)}</span></div>
+        ${t.cardFee ? `<div><span>Card processing (${+(d.cardFeeRate * 100).toFixed(2)}%${card ? "" : ", credit cards only"})</span><span>${money(t.cardFee)}</span></div>` : ""}
+        <div class="grand"><span>${card || !d.cardFee ? "Total" : "Total with a credit card"}</span><span>${money(t.total)}</span></div>
+        ${!card && d.cardFee ? `<div class="sc-debit"><span>Total with a debit card (no card fee)</span><span>${money(d.amount)}</span></div>` : ""}
+        ${card ? `<div class="sc-cardline"><span>${card.bin === "credit" ? "Credit" : card.bin === "debit" ? "Debit" : ""} card ${esc(String(card.masked).slice(-8))}${card.bin === "credit" ? "" : ": no card fee"} &middot; <a href="#" data-newcard>use a different card</a></span></div>` : ""}`;
+      const nc = $("[data-newcard]"); if (nc) nc.addEventListener("click", e => { e.preventDefault(); forget(); });
+      btn.textContent = d.test ? "Place TEST payment" : card ? "Pay " + money(t.total) : "Continue";
+    }
+    function forget() {
+      card = null; cvvTok = "";
+      if (window.clearIfield) try { clearIfield("card-number"); clearIfield("cvv"); } catch {}
+      const row = $(".sc-card-row"); if (row) row.hidden = false;
+      totals(d);
+    }
+    totals(d);
 
     if (d.captcha) {
       const sc = document.createElement("script");
@@ -72,16 +85,25 @@
     form.addEventListener("submit", async e => {
       e.preventDefault();
       if (!ready) return;
-      msg.textContent = ""; btn.disabled = true; const label = btn.textContent; btn.textContent = "Processing…";
+      msg.textContent = ""; btn.disabled = true; btn.textContent = "Processing…";
       try {
-        const body = { action: "pay", email: v("email"), turnstile: tsToken };
-        if (!d.test) {
+        if (!d.test && !card) {
+          // step 1: check the card (nothing is charged); Sola says credit or debit, then she sees her exact total
           if (!v("expm") || !v("expy")) throw new Error("Please choose the card's expiry month and year.");
+          if (!/^\d{5}$/.test(v("billzip"))) throw new Error("Please enter the 5-digit ZIP code of your card's billing address.");
+          btn.textContent = "Checking card…";
           await new Promise((ok, bad) => getTokens(() => ok(), () => bad(), 30000)).catch(() => { throw new Error("Please check the card number and CVV."); });
-          body.card = { num: v("xCardNum"), cvv: v("xCVV"), exp: v("expm") + v("expy"), zip: v("billzip") };
+          const c = await api({ action: "card", card: { num: v("xCardNum"), exp: v("expm") + v("expy"), zip: v("billzip") } });
+          if (!c.ok) throw new Error(c.error);
+          card = c; cvvTok = v("xCVV");
+          const row = $(".sc-card-row"); if (row) row.hidden = true;
+          totals(c); btn.disabled = false;
+          return;
         }
+        const body = { action: "pay", email: v("email"), turnstile: tsToken };
+        if (!d.test) { body.cardRef = card.cardRef; body.cvv = cvvTok; body.expectedTotal = card.total; }
         const r = await api(body);
-        if (!r.ok) throw new Error(r.error);
+        if (!r.ok) { if (r.cardAgain) forget(); throw new Error(r.error); }
         say(`<h2>${r.test ? "Test payment recorded" : "Thank you! Payment received."}</h2>
           <p>${esc(r.for)} &middot; ${r.test ? "nothing was charged" : "paid " + money(r.total)}</p>
           <p>Confirmation number <b>${esc(r.id)}</b>. Questions? Call 718-676-6003.</p>`);
@@ -89,8 +111,8 @@
       } catch (err) {
         msg.textContent = err.message || "Something went wrong.";
         tsToken = ""; if (tsId !== null && window.turnstile) try { turnstile.reset(tsId); } catch {}
-        if (window.clearIfield) try { clearIfield("cvv"); } catch {}
-        btn.textContent = label; btn.disabled = false;
+        if (!card && window.clearIfield) try { clearIfield("cvv"); } catch {}
+        totals(card || d); btn.disabled = false;
       }
     });
   })();

@@ -1,10 +1,11 @@
 // POST /api/pay - the "Pay online" page (/pay/?l=...). A customer pays a fixed amount the salon sent her.
 //   {action:"check", link}                         -> who / how much / card fee / already paid?
-//   {action:"pay", link, card:{num,cvv,exp,zip}, email, turnstile}
+//   {action:"card", link, card:{num,exp,zip}}       -> saves the card at Sola (no charge): credit or debit -> {cardRef, bin}
+//   {action:"pay", link, cardRef, cvv, email, turnstile}   -> 3% card fee only if it's a credit card
 // Uses the same Cloudflare settings as the shop: SOLA_KEY, TEST_MODE, ORDERS (KV), TURNSTILE_SITEKEY/_SECRET,
 // plus SYSTEM_PAYMENT_URL + WEBSITE_ORDER_KEY to put the payment into the salon system.
 import { SETTINGS } from "../_catalog.js";
-import { readLink, solaCharge, sendPayment, clean, revTime } from "../_pay.js";
+import { readLink, solaCharge, sendPayment, clean, revTime, checkCard, readCard, dropCard, feeApplies } from "../_pay.js";
 
 const json = (o, status = 200) => new Response(JSON.stringify(o), { status, headers: { "content-type": "application/json", "cache-control": "no-store" } });
 const fee = a => Math.round(a * (SETTINGS.cardFee || 0));
@@ -36,7 +37,18 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (l.expired) return json({ ok: false, error: "This payment link has expired. Please ask the salon for a new one." }, 410);
   const paidKey = "paidlink:" + l.sig;
   const paid = env.ORDERS ? await env.ORDERS.get(paidKey) : null;
-  const t = { amount: l.a, cardFee: fee(l.a), total: l.a + fee(l.a), cardFeeRate: SETTINGS.cardFee || 0 };
+  const ip = request.headers.get("CF-Connecting-IP") || "";
+  if (body.action === "card") {
+    if (test) return json({ ok: false, error: "Card payments aren't switched on yet." }, 503);
+    if (paid) return json({ ok: false, error: "This link was already paid. Thank you!" }, 409);
+    const c = await checkCard(env, body.card, ip);
+    if (c.error) return json({ ok: false, error: c.error }, 400);
+    const f = feeApplies(c.bin) ? fee(l.a) : 0;
+    return json({ ok: true, cardRef: c.ref, bin: c.bin, masked: c.masked, type: c.type, amount: l.a, cardFee: f, total: l.a + f });
+  }
+  const card = !test && body.cardRef ? await readCard(env, body.cardRef) : null;
+  const f = card && !feeApplies(card.bin) ? 0 : fee(l.a);       // no card checked yet = the credit-card price
+  const t = { amount: l.a, cardFee: f, total: l.a + f, cardFeeRate: SETTINGS.cardFee || 0, debitTotal: l.a };
 
   if (body.action === "check") {
     const captcha = env.TURNSTILE_SECRET && env.TURNSTILE_SITEKEY ? env.TURNSTILE_SITEKEY : null;
@@ -44,7 +56,6 @@ export async function onRequestPost({ request, env, waitUntil }) {
   }
   if (body.action !== "pay") return json({ ok: false, error: "Bad request." }, 400);
   if (paid) return json({ ok: false, error: "This link was already paid. Thank you!" }, 409);
-  const ip = request.headers.get("CF-Connecting-IP") || "";
   if (await tooMany(env, ip)) return json({ ok: false, error: "Too many tries. Please wait a while, or call the salon at 718-676-6003." }, 429);
   if (!(await humanCheck(env, body.turnstile, ip))) return json({ ok: false, error: "Please complete the quick security check above the Pay button and try again." }, 403);
   const email = clean(body.email, 120);
@@ -53,9 +64,9 @@ export async function onRequestPost({ request, env, waitUntil }) {
   const id = "P" + new Date(Date.now() - 5 * 3600e3).toISOString().slice(2, 10).replace(/-/g, "") + "-" + Math.random().toString(36).slice(2, 6).toUpperCase();
   let payment = null;
   if (!test) {
-    const c = body.card || {};
-    if (!c.num || !c.cvv || !/^\d{4}$/.test(c.exp || "")) return json({ ok: false, error: "Please enter your card details." }, 400);
-    if (!/^\d{5}$/.test(c.zip || "")) return json({ ok: false, error: "Please enter the 5-digit ZIP code of your card's billing address." }, 400);
+    if (!card) return json({ ok: false, error: "Please enter your card again.", cardAgain: true }, 400);
+    if (!body.cvv) return json({ ok: false, error: "Please enter the card's CVV.", cardAgain: true }, 400);
+    if (body.expectedTotal != null && body.expectedTotal !== t.total) return json({ ok: false, error: "The total changed. Please check it and try again.", cardAgain: true }, 409);
     if (env.ORDERS) {                                            // one payment at a time per link (stops a double tap paying twice)
       if (await env.ORDERS.get("paying:" + l.sig)) return json({ ok: false, error: "This payment is already being processed. Please wait a minute and refresh." }, 409);
       await env.ORDERS.put("paying:" + l.sig, "1", { expirationTtl: 120 });
@@ -64,14 +75,15 @@ export async function onRequestPost({ request, env, waitUntil }) {
     let r;
     try {
       r = await solaCharge(env, {
-        xAmount: (t.total / 100).toFixed(2), xCardNum: c.num, xCVV: c.cvv, xExp: c.exp, xBillZip: c.zip,
+        xAmount: (t.total / 100).toFixed(2), xToken: card.token, xCVV: body.cvv, xBillZip: card.zip,
         xInvoice: l.i || id, xDescription: clean("Pay link " + id + ": " + l.f, 250), xOrderID: id,
         xBillFirstName: first || undefined, xBillLastName: rest.join(" ") || undefined, xBillPhone: l.p || undefined,
         xEmail: email || undefined, xIP: ip || undefined, xCustom01: "paylink", xCustom02: id,
       });
     } catch { return json({ ok: false, error: "We couldn't reach the card processor. You were not charged. Please try again." }, 502); }
-    if (r.xResult !== "A") { if (env.ORDERS) await env.ORDERS.delete("paying:" + l.sig); return json({ ok: false, error: r.xResult === "D" ? "The card was declined: " + (r.xError || "please try another card.") : (r.xError || "The payment didn't go through. You were not charged.") }, 402); }
-    payment = { ref: r.xRefNum, auth: r.xAuthCode, card: r.xMaskedCardNumber || "", type: r.xCardType || "" };
+    await dropCard(env, body.cardRef);                           // one card check = one try
+    if (r.xResult !== "A") { if (env.ORDERS) await env.ORDERS.delete("paying:" + l.sig); return json({ ok: false, cardAgain: true, error: r.xResult === "D" ? "The card was declined: " + (r.xError || "please try another card.") : (r.xError || "The payment didn't go through. You were not charged.") }, 402); }
+    payment = { ref: r.xRefNum, auth: r.xAuthCode, card: r.xMaskedCardNumber || card.masked, type: r.xCardType || card.type, bin: card.bin };
   } else if (body.card) {
     return json({ ok: false, error: "Card payments aren't switched on yet." }, 503);
   }

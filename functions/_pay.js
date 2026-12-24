@@ -48,6 +48,42 @@ export async function solaCharge(env, req) {
   throw last;
 }
 
+// ---- Credit or debit? (Sola, Dec 23-24) ----
+// Step 1 "card": cc:save turns the iFields card-number token into a Sola token WITHOUT charging anything, and (once Sola
+// switches the setting on for merchant 67097) says xBinType CREDIT or DEBIT. The 3% card fee is added for CREDIT only.
+// Unknown type (setting not on yet, or not returned) = no fee, so a debit card is never charged a fee.
+// The Sola token stays on the server (KV, 30 min); the browser only gets a random reference.
+// Step 2 "pay": cc:sale with that token + the CVV token, for the total the customer saw.
+const CARD_MIN = 30;
+const binOf = r => { const b = String((r && r.xBinType) || "").toUpperCase(); return b === "CREDIT" ? "credit" : b === "DEBIT" ? "debit" : "unknown"; };
+export const feeApplies = bin => bin === "credit";
+
+export async function checkCard(env, card, ip) {
+  const c = card || {};
+  if (!c.num || !/^\d{4}$/.test(c.exp || "")) return { error: "Please enter your card number and expiry date." };
+  if (!/^\d{5}$/.test(c.zip || "")) return { error: "Please enter the 5-digit ZIP code of your card's billing address." };
+  if (env.ORDERS && ip) {                                    // max 8 card checks per 30 minutes per visitor
+    const k = "rlc:" + ip, n = +(await env.ORDERS.get(k)) || 0;
+    if (n >= 8) return { error: "Too many tries. Please wait a while, or call the salon at 718-676-6003." };
+    await env.ORDERS.put(k, String(n + 1), { expirationTtl: 1800 });
+  }
+  let r;
+  try { r = await solaCharge(env, { xCommand: "cc:save", xCardNum: c.num, xExp: c.exp, xZip: c.zip, xIP: ip || undefined }); }
+  catch { return { error: "We couldn't reach the card processor. Nothing was charged. Please try again." }; }
+  if (r.xResult !== "A" || !r.xToken) return { error: r.xError ? "Please check the card: " + r.xError : "Please check the card number and expiry date." };
+  const ref = crypto.randomUUID().replace(/-/g, "");
+  const saved = { token: r.xToken, bin: binOf(r), masked: r.xMaskedCardNumber || "", type: r.xCardType || "", zip: c.zip, at: Date.now() };
+  if (!env.ORDERS) return { error: "Card payment isn't available right now. Please call the salon at 718-676-6003." };
+  await env.ORDERS.put("card:" + ref, JSON.stringify(saved), { expirationTtl: CARD_MIN * 60 });
+  return { ref, bin: saved.bin, masked: saved.masked, type: saved.type };
+}
+
+export async function readCard(env, ref) {
+  if (!env.ORDERS || !/^[a-f0-9]{32}$/.test(String(ref || ""))) return null;
+  try { const s = await env.ORDERS.get("card:" + ref); return s ? JSON.parse(s) : null; } catch { return null; }
+}
+export const dropCard = (env, ref) => env.ORDERS ? env.ORDERS.delete("card:" + ref).catch(() => {}) : null;
+
 // Hands one paid link to the salon system (Ofir's route). Never throws; returns the payment with a fresh `system` field.
 export async function sendPayment(env, p) {
   if (p.test) return { ...p, system: { status: "test" } };

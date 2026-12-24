@@ -40,7 +40,7 @@ def head(title, desc, image=SHARE_IMG, image_w=1200, image_h=630):
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261223b">
+<link rel="stylesheet" href="css/site.css?v=20261224a">
 <script>
 // Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
 // "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
@@ -175,8 +175,8 @@ def footer():
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9]{4,8}"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261223b"></script>
-<script src="js/live.js?v=20261223b"></script>
+<script src="js/site.js?v=20261224a"></script>
+<script src="js/live.js?v=20261224a"></script>
 """
 
 
@@ -341,7 +341,7 @@ def book():
 </div>
 </main>
 """
-        + footer() + '<script src="js/book.js?v=20261223b"></script>\n</body>\n</html>\n')
+        + footer() + '<script src="js/book.js?v=20261224a"></script>\n</body>\n</html>\n')
 
 
 
@@ -722,7 +722,7 @@ def write_catalog():
     (OUT / "js" / "shop-catalog.json").write_text(_json.dumps(pub), encoding="utf-8")
 
 NOINDEX = '<meta name="robots" content="noindex, nofollow">\n</head>'
-SHOP_JS = '<script src="js/shop.js?v=20261223b"></script>\n'
+SHOP_JS = '<script src="js/shop.js?v=20261224a"></script>\n'
 
 # LAUNCH SWITCH for the card shop. False = /shop/ stays "Order on WhatsApp" only and the cart shop lives on the
 # hidden test pages (/shop-test/). True = /shop/ gets the cart + /shop/checkout/ (Abe's OK needed, plus the
@@ -777,7 +777,7 @@ def shop_test(live=False):
         if wa in html:
             html = html.replace(wa, btn + f'<a class="sc-wa" href="{wa_order(msg)}" target="_blank" rel="noopener">or order on WhatsApp</a>', 1)
     html = html.replace("Tap <b>Order on WhatsApp</b> and we'll confirm your order. Pick it up at the salon, or we'll ship it to you.",
-                        "Add what you need to your cart and pay by card. Pick it up at the salon, or we'll ship it to you. A 3% card processing fee is added at checkout.")
+                        "Add what you need to your cart and pay by card. Pick it up at the salon, or we'll ship it to you. Credit cards add a 3% card processing fee at checkout. Debit cards have no fee.")
     cart = f'<a class="sc-cart" href="{base}checkout/" data-cart-link>Cart <b data-cart-count>0</b></a>'
     html = html.replace("</body>", f'<script>window.SHOP_BASE="{base}";window.SHOP_GALLERY={_json.dumps(SHOP_GALLERY)};window.SHOP_GALLERY_OPTS={_json.dumps(SHOP_GALLERY_OPTS)};</script>\n' + SHOP_JS + "</body>", 1)
     html = boutique(html)
@@ -839,7 +839,7 @@ def pay_page():
         + header("")
         + """<main class="sc-page marble"><h1 class="section-title">Pay online</h1>
 <section class="sc-box pay-box" data-paypage><p>Loading&hellip;</p></section></main>
-""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261223b"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
+""" + footer().replace("<script src=\"js/live.js", '<script src="js/pay.js?v=20261224a"></script>\n<script src="js/live.js', 1) + "</body>\n</html>\n")
 
 
 def web_orders():

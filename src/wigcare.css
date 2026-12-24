@@ -78,6 +78,9 @@
 .sc-totals{margin:16px 0 6px;font-size:17px}
 .sc-totals div{display:flex;justify-content:space-between;padding:3px 0}
 .sc-totals .grand{border-top:1px solid var(--charcoal);margin-top:6px;padding-top:8px;font-size:21px}
+.sc-totals .sc-debit{font-size:15px;opacity:.8}
+.sc-totals .sc-cardline{font-size:13px;opacity:.75;margin-top:4px}
+.sc-totals .sc-cardline a{color:inherit}
 .sc-msg{color:#a3332b;min-height:1.2em;font-size:16px}
 .sc-paybtn{width:100%;margin:8px 0 12px}
 .sc-paybtn[disabled]{opacity:.55;cursor:not-allowed}

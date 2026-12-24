@@ -17,7 +17,7 @@
 <link rel="icon" href="img/favicon.png">
 <link rel="preload" href="fonts/adore-regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/overthinking.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=20261223b">
+<link rel="stylesheet" href="css/site.css?v=20261224a">
 <script>
 // Sentry: reports page errors (e.g. a booking form that breaks on a customer's phone) to the
 // "chanikrwigs" project. Errors only: no performance tracing, no session recordings, no personal data.
@@ -213,6 +213,9 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
 .sc-totals{margin:16px 0 6px;font-size:17px}
 .sc-totals div{display:flex;justify-content:space-between;padding:3px 0}
 .sc-totals .grand{border-top:1px solid var(--charcoal);margin-top:6px;padding-top:8px;font-size:21px}
+.sc-totals .sc-debit{font-size:15px;opacity:.8}
+.sc-totals .sc-cardline{font-size:13px;opacity:.75;margin-top:4px}
+.sc-totals .sc-cardline a{color:inherit}
 .sc-msg{color:#a3332b;min-height:1.2em;font-size:16px}
 .sc-paybtn{width:100%;margin:8px 0 12px}
 .sc-paybtn[disabled]{opacity:.55;cursor:not-allowed}
@@ -393,8 +396,8 @@ body.boutique{font-family:var(--sans);font-weight:300;color:var(--text)}
   <form class="chat-who chat-code" data-chat-code hidden><p data-code-msg>We texted you a 6-digit code. Please enter it:</p><input name="code" inputmode="numeric" autocomplete="one-time-code" placeholder="6-digit code" required maxlength="8" pattern="[0-9](4, 8)"><button>Verify</button><p class="fine"><a href="#" data-code-resend>Send a new code</a> &middot; <a href="#" data-code-change>Change number</a></p></form>
   <form class="chat-form" data-chat-form hidden><input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true"><input name="message" maxlength="800" placeholder="Type your message&hellip;" autocomplete="off" required><button aria-label="Send">&rarr;</button></form>
 </div>
-<script src="js/site.js?v=20261223b"></script>
-<script src="js/pay.js?v=20261223b"></script>
-<script src="js/live.js?v=20261223b"></script>
+<script src="js/site.js?v=20261224a"></script>
+<script src="js/pay.js?v=20261224a"></script>
+<script src="js/live.js?v=20261224a"></script>
 </body>
 </html>
