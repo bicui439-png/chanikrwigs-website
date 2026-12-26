@@ -52,9 +52,11 @@ export async function solaCharge(env, req) {
 // Step 1 "card": cc:save turns the iFields card-number token into a Sola token WITHOUT charging anything, and (once Sola
 // switches the setting on for merchant 67097) says xBinType CREDIT or DEBIT. The 3% card fee is added for CREDIT only.
 // Unknown type (setting not on yet, or not returned) = no fee, so a debit card is never charged a fee.
-// The Sola token stays on the server (KV, 30 min); the browser only gets a random reference.
+// The Sola token stays on the server (KV "cardtok:<ref>", 30 min); the browser only gets a random reference.
 // Step 2 "pay": cc:sale with that token + the CVV token, for the total the customer saw.
 const CARD_MIN = 30;
+// NOT "card:" - that prefix holds the Sola webhook payments, which the staff page lists and sends to the browser.
+const CARD_PREFIX = "cardtok:";
 const binOf = r => { const b = String((r && r.xBinType) || "").toUpperCase(); return b === "CREDIT" ? "credit" : b === "DEBIT" ? "debit" : "unknown"; };
 export const feeApplies = bin => bin === "credit";
 
@@ -74,15 +76,15 @@ export async function checkCard(env, card, ip) {
   const ref = crypto.randomUUID().replace(/-/g, "");
   const saved = { token: r.xToken, bin: binOf(r), masked: r.xMaskedCardNumber || "", type: r.xCardType || "", zip: c.zip, at: Date.now() };
   if (!env.ORDERS) return { error: "Card payment isn't available right now. Please call the salon at 718-676-6003." };
-  await env.ORDERS.put("card:" + ref, JSON.stringify(saved), { expirationTtl: CARD_MIN * 60 });
+  await env.ORDERS.put(CARD_PREFIX + ref, JSON.stringify(saved), { expirationTtl: CARD_MIN * 60 });
   return { ref, bin: saved.bin, masked: saved.masked, type: saved.type };
 }
 
 export async function readCard(env, ref) {
   if (!env.ORDERS || !/^[a-f0-9]{32}$/.test(String(ref || ""))) return null;
-  try { const s = await env.ORDERS.get("card:" + ref); return s ? JSON.parse(s) : null; } catch { return null; }
+  try { const s = await env.ORDERS.get(CARD_PREFIX + ref); return s ? JSON.parse(s) : null; } catch { return null; }
 }
-export const dropCard = (env, ref) => env.ORDERS ? env.ORDERS.delete("card:" + ref).catch(() => {}) : null;
+export const dropCard = (env, ref) => env.ORDERS ? env.ORDERS.delete(CARD_PREFIX + ref).catch(() => {}) : null;
 
 // Hands one paid link to the salon system (Ofir's route). Never throws; returns the payment with a fresh `system` field.
 export async function sendPayment(env, p) {
