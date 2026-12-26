@@ -115,19 +115,21 @@ window.salonApi = async function (path, opts = {}) {
 (function () {
   const boxes = document.querySelectorAll("[data-hours]");
   if (!boxes.length || !window.SITE || !SITE.live) return;
+  // Text from the salon system (closure reasons, notes, day names) is escaped before it goes into the page (audit #11)
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const t12 = hm => { const [h, m] = hm.split(":").map(Number); return `${((h + 11) % 12) + 1}${m ? ":" + String(m).padStart(2, "0") : ""} ${h < 12 ? "AM" : "PM"}`; };
   salonApi("/hours").then(h => {
     if (!h || !h.week || !h.week.length) return;
     const today = h.next_days && h.next_days[0];
     let now = "";
-    if (today) now = today.closed ? `<p class="now closed">Closed today${today.closed !== "Closed" ? ": " + today.closed : ""}</p>`
-      : `<p class="now open">Open today ${t12(today.open)} - ${t12(today.close)}${today.note ? " (" + today.note + ")" : ""}</p>`;
-    const rows = h.week.map(d => `<li><span>${d.day}</span><span>${d.open ? t12(d.open) + " - " + t12(d.close) : "Closed"}</span></li>`).join("");
+    if (today) now = today.closed ? `<p class="now closed">Closed today${today.closed !== "Closed" ? ": " + esc(today.closed) : ""}</p>`
+      : `<p class="now open">Open today ${t12(today.open)} - ${t12(today.close)}${today.note ? " (" + esc(today.note) + ")" : ""}</p>`;
+    const rows = h.week.map(d => `<li><span>${esc(d.day)}</span><span>${d.open ? t12(d.open) + " - " + t12(d.close) : "Closed"}</span></li>`).join("");
     // A day is a "special" closure when the salon is closed on a day it is normally open
     // (holiday, staff event) - the regular Fri/Sat closures are already in the weekly list.
     const normallyOpen = new Set(h.week.filter(d => d.open).map(d => d.day));
     const upcoming = (h.next_days || []).filter((d, i) => i > 0 && d.closed && normallyOpen.has(d.day))
-      .map(d => `<li class="special"><span>${new Date(d.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}</span><span>${d.closed === "Closed" ? "Closed" : "Closed: " + d.closed}</span></li>`).join("");
+      .map(d => `<li class="special"><span>${new Date(d.date + "T12:00:00").toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}</span><span>${d.closed === "Closed" ? "Closed" : "Closed: " + esc(d.closed)}</span></li>`).join("");
     boxes.forEach(b => { b.innerHTML = `<h3>Hours</h3>${now}<ul>${rows}${upcoming}</ul>`; b.hidden = false; });
   }).catch(() => {});
 })();

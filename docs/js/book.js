@@ -7,6 +7,8 @@
 (function () {
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  // Text from the salon system is escaped before it goes into the page (audit #11)
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
   // website card key -> the salon system's service name
   const SERVICES = {
@@ -152,7 +154,7 @@
     let res;
     try { res = await getSlots(date); }
     catch { box.innerHTML = `<span>We couldn't load times right now. Please try again, or call or WhatsApp us at ${PHONE}.</span>`; return; }
-    if (res.closed) { box.innerHTML = `<span>Sorry, the ${res.closed}. Please pick another day.</span>`; return; }
+    if (res.closed) { box.innerHTML = `<span>Sorry, the ${esc(res.closed)}. Please pick another day.</span>`; return; }
     box.innerHTML = res.slots.length ? "" : "<span>No open times this day. Please pick another day.</span>";
     res.slots.forEach(m => {
       const b = document.createElement("button"); b.className = "time"; b.textContent = fmtTime(m);
