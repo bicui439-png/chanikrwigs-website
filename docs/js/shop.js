@@ -286,6 +286,7 @@ window.SHOP = window.SHOP || {
           <td>${money(l.total)}</td><td><span class="wo-tag ${l.source}">${l.source === "amazon" ? "Amazon" : "from salon"}</span>
           ${l.amazon ? ` <a href="${esc(l.amazon)}" target="_blank" rel="noopener">Order on Amazon</a>` : ""}</td></tr>`).join("")}
           <tr><td>Shipping ${money(o.shipping)}${o.cardFee ? " &middot; Card fee " + money(o.cardFee) : ""} &middot; Tax ${money(o.tax)}</td><td><b>${money(o.total)}</b></td><td>${o.payment ? (o.payment.bin && o.payment.bin !== "unknown" ? esc(o.payment.bin) + " " : "") + "card " + esc(o.payment.card) + " &middot; Sola ref " + esc(o.payment.ref) : ""}</td></tr></table>
+        ${o.solaAmountMismatch ? `<p class="wo-warn"><b>Check this order:</b> Sola reported ${money(o.solaAmountMismatch.sola)}, the order says ${money(o.solaAmountMismatch.ours)}.</p>` : ""}
         <p class="wo-sys">${sysLine(o, d.system)}</p>
         <div class="wo-actions">${STATUS.map(([k, label]) => `<button type="button" data-k="${esc(o.key)}" data-s="${k}" class="${o.status === k ? "on" : ""}">${label}</button>`).join("")}</div>
       </section>`).join("") : "<p>No website orders yet.</p>";
@@ -333,7 +334,7 @@ window.SHOP = window.SHOP || {
       };
       const rows = d.payments.map(p => p.kind === "paylink"
         ? `<tr><td>${esc(new Date(p.when).toLocaleString("en-US"))}</td><td><b>${esc(p.name)}</b><br>${esc(p.for)}${p.invoice ? " &middot; " + esc(p.invoice) : ""}</td>
-            <td>${money(p.amount)}${p.cardFee ? "<br><small>+ fee " + money(p.cardFee) + "</small>" : ""}</td><td>Pay link ${p.test ? '<span class="wo-tag test">test</span>' : ""}${p.payment ? "<br><small>" + esc(p.payment.card) + " &middot; ref " + esc(p.payment.ref) + "</small>" : ""}</td><td>${sysP(p)}</td></tr>`
+            <td>${money(p.amount)}${p.cardFee ? "<br><small>+ fee " + money(p.cardFee) + "</small>" : ""}${p.solaAmountMismatch ? '<br><b class="wo-warn">Sola: ' + money(p.solaAmountMismatch.sola) + "</b>" : ""}</td><td>Pay link ${p.test ? '<span class="wo-tag test">test</span>' : ""}${p.payment ? "<br><small>" + esc(p.payment.card) + " &middot; ref " + esc(p.payment.ref) + "</small>" : ""}</td><td>${sysP(p)}</td></tr>`
         : `<tr><td>${esc(new Date(p.when).toLocaleString("en-US"))}</td><td><b>${esc(p.xName || [p.xBillFirstName, p.xBillLastName].filter(Boolean).join(" ") || "-")}</b><br>${esc(p.xDescription || p.xInvoice || "")}</td>
             <td>${esc(p.xAuthAmount || p.xAmount || "")}</td><td>${esc(p.xCommand || "")} &middot; ${esc(p.xResponseResult || p.xGatewayResult || p.xStatus || "")}${p.xEntryMethod ? " &middot; " + esc(p.xEntryMethod) : ""}<br><small>${esc(p.xMaskedAccountNum || p.xMaskedCardNumber || (p.xCardLastFour ? "…" + p.xCardLastFour : ""))} &middot; ref ${esc(p.xRefNum)}</small></td><td>From Sola${p.xSoftwareName ? " (" + esc(p.xSoftwareName) + ")" : ""}</td></tr>`).join("");
       box.innerHTML = `${d.hook ? "" : '<p class="wo-note">Sola\'s webhook isn\'t switched on yet, so only pay-link payments show here.</p>'}

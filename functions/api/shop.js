@@ -13,7 +13,7 @@
 //   SHIPPO_KEY (secret) - Shippo live API token: real USPS postage for items sent from the salon. Missing = flat salonShipFee.
 import { CATALOG, SETTINGS } from "../_catalog.js";
 import { sendToSystem } from "../_system.js";
-import { checkCard, readCard, dropCard, feeApplies } from "../_pay.js";
+import { checkCard, readCard, dropCard, feeApplies, chargeId, lockCharge, isDuplicate, ALREADY } from "../_pay.js";
 
 // Cloudflare Turnstile: the browser's token is checked with Cloudflare before any card is charged.
 async function humanCheck(env, token, ip) {
@@ -146,7 +146,7 @@ async function solaSale(env, q, det, card, id, ip) {
   const req = {
     xKey: env.SOLA_KEY, xVersion: "5.0.0", xSoftwareName: "chanikrwigs.com", xSoftwareVersion: "1.0", xCommand: "cc:sale",
     xAmount: (q.total / 100).toFixed(2), xTax: (q.tax / 100).toFixed(2), xToken: card.token, xCVV: card.cvv,
-    xInvoice: id, xDescription: "Website order " + id, xOrderID: id, xCustom01: "shop", xEmail: det.customer.email, xIP: ip || undefined,
+    xInvoice: id, xDescription: "Website order " + id, xOrderID: id, xAllowDuplicate: "False", xCustom01: "shop", xEmail: det.customer.email, xIP: ip || undefined,
     xBillFirstName: det.customer.first, xBillLastName: det.customer.last, xBillPhone: det.customer.phone,
     ...(q.ship ? { xShipFirstName: det.customer.first, xShipLastName: det.customer.last, xShipStreet: det.address.street,
       ...s("xShipStreet2", det.address.street2), xShipCity: det.address.city, xShipState: det.address.state, xShipZip: det.address.zip } : {}),
@@ -192,14 +192,16 @@ export async function onRequestPost({ request, env, waitUntil }) {
   if (await tooMany(env, ip)) return json({ ok: false, error: "Too many tries. Please wait a while, or order on WhatsApp." }, 429);
   if (!(await humanCheck(env, body.turnstile, ip))) return json({ ok: false, error: "Please complete the quick security check above the Pay button and try again.", captchaFailed: true }, 403);
 
-  const id = orderId();
+  const id = card ? chargeId("W", body.cardRef) : orderId();   // same checked card = same number at Sola (no double charge)
   let payment = null;
   if (!test) {
     if (!body.cvv) return json({ ok: false, error: "Please enter the card's CVV.", cardAgain: true }, 400);
+    if (!(await lockCharge(env, body.cardRef))) return json({ ok: false, error: ALREADY, already: true }, 409);
     let r;
     try { r = await solaSale(env, q, det, { token: card.token, cvv: body.cvv, zip: card.zip }, id, ip); }
     catch { return json({ ok: false, error: "We couldn't reach the card processor. You were not charged. Please try again." }, 502); }
     await dropCard(env, body.cardRef);                          // one card check = one try
+    if (r.xResult !== "A" && isDuplicate(r)) return json({ ok: false, error: ALREADY, already: true }, 409);
     if (r.xResult !== "A") return json({ ok: false, cardAgain: true, error: r.xResult === "D" ? "The card was declined: " + (r.xError || "please try another card.") : (r.xError || "The payment didn't go through. You were not charged.") }, 402);
     payment = { ref: r.xRefNum, auth: r.xAuthCode, card: r.xMaskedCardNumber || card.masked, type: r.xCardType || card.type, bin: card.bin };
   } else if (body.card) {

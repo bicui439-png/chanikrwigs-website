@@ -86,6 +86,26 @@ export async function readCard(env, ref) {
 }
 export const dropCard = (env, ref) => env.ORDERS ? env.ORDERS.delete(CARD_PREFIX + ref).catch(() => {}) : null;
 
+// ---- No double charge (security audit #6, Dec 26) ----
+// 1) The order / payment number comes FROM the card check, not a new random number per click. Two "Pay" requests for the
+//    same checked card reach Sola with the same number, card and amount, and Sola rejects the second one: by default Sola
+//    "rejects duplicate transactions within 10 minutes" (we also send xAllowDuplicate=False so it can't be switched off).
+// 2) A server-side lock per checked card stops the second request before it even reaches Sola (best effort: Cloudflare KV
+//    can be a few seconds behind between locations, which is why 1) is the real guarantee).
+export function chargeId(prefix, cardRef) {
+  const ymd = new Date(Date.now() - 5 * 3600e3).toISOString().slice(2, 10).replace(/-/g, "");   // New York-ish date
+  return prefix + ymd + "-" + String(cardRef).slice(0, 8).toUpperCase();
+}
+export async function lockCharge(env, cardRef) {
+  if (!env.ORDERS) return true;
+  const k = "charging:" + cardRef;
+  if (await env.ORDERS.get(k)) return false;
+  await env.ORDERS.put(k, "1", { expirationTtl: 600 });
+  return true;
+}
+export const isDuplicate = r => /duplicate/i.test(String((r && (r.xError || r.xStatus)) || ""));
+export const ALREADY = "This payment is already being processed. Please check your texts and email for a receipt before trying again, or call the salon at 718-676-6003.";
+
 // Hands one paid link to the salon system (Ofir's route). Never throws; returns the payment with a fresh `system` field.
 export async function sendPayment(env, p) {
   if (p.test) return { ...p, system: { status: "test" } };

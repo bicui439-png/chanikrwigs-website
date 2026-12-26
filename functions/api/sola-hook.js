@@ -41,7 +41,13 @@ export async function onRequestPost({ request, env }) {
   if (seen) {                                                    // our own pay link / shop order: just mark it confirmed by Sola
     if (seen.startsWith("pay:") || seen.startsWith("order:")) {
       const o = JSON.parse((await env.ORDERS.get(seen)) || "null");
-      if (o && !o.solaConfirmed) { o.solaConfirmed = new Date().toISOString(); await env.ORDERS.put(seen, JSON.stringify(o)); }
+      if (o && !o.solaConfirmed) {
+        o.solaConfirmed = new Date().toISOString();
+        // the amount Sola actually charged must match what we saved; a difference is flagged on the staff page
+        const sola = Math.round(parseFloat(fields.xAuthAmount || fields.xAmount || "") * 100);
+        if (Number.isFinite(sola) && o.total != null && sola !== o.total) o.solaAmountMismatch = { sola, ours: o.total };
+        await env.ORDERS.put(seen, JSON.stringify(o));
+      }
     }
     return new Response("ok");
   }
